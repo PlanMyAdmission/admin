@@ -1,43 +1,52 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { usePathname } from 'next/navigation';
-import Link from 'next/link';
-import { getUser, logout as authLogout } from '@/lib/auth';
+import { useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+
+import { getUser, logout as authLogout } from "@/lib/auth";
+
+const UNSET = Symbol();
+let _userCache = UNSET;
+function getUserSnapshot() {
+  if (typeof window === "undefined") return null;
+  if (_userCache === UNSET) _userCache = getUser();
+  return _userCache;
+}
+
 import {
   LayoutDashboard,
   Users,
   MessageSquare,
   BarChart2,
   LogOut,
-} from 'lucide-react';
+} from "lucide-react";
 
 const navItems = [
-  { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-  { name: 'Leads', href: '/leads', icon: Users },
-  { name: 'Chats', href: '/chats', icon: MessageSquare },
-  { name: 'Analytics', href: '/analytics', icon: BarChart2 },
+  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { name: "Leads", href: "/leads", icon: Users },
+  { name: "Chats", href: "/chats", icon: MessageSquare },
+  { name: "Analytics", href: "/analytics", icon: BarChart2 },
 ];
 
 export default function Sidebar() {
   const pathname = usePathname();
-  const [user, setUser] = useState(null);
-
-  useEffect(() => {
-    const currentUser = getUser();
-    setUser(currentUser);
-  }, []);
+  const user = useSyncExternalStore(
+    () => () => {},
+    getUserSnapshot,
+    () => null,
+  );
 
   const handleLogout = () => {
     authLogout();
-    window.location.href = '/login';
+    window.location.href = "/login";
   };
 
-  const isActive = (href) => pathname === href || pathname.startsWith(href + '/');
+  const isActive = (href) =>
+    pathname === href || pathname.startsWith(href + "/");
 
   return (
     <aside className="w-56 min-h-screen bg-[#111111] border-r border-[#222222] flex flex-col">
-      {/* Logo Section */}
       <div className="px-6 py-8 border-b border-[#222222]">
         <h1 className="text-white font-bold text-lg flex items-center gap-2">
           <div className="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center">
@@ -47,7 +56,6 @@ export default function Sidebar() {
         </h1>
       </div>
 
-      {/* Navigation */}
       <nav className="flex-1 px-4 py-6 space-y-2">
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -57,8 +65,8 @@ export default function Sidebar() {
               <div
                 className={`flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all ${
                   active
-                    ? 'bg-white/10 text-white'
-                    : 'text-[#888888] hover:text-white hover:bg-white/5'
+                    ? "bg-white/10 text-white"
+                    : "text-[#888888] hover:text-white hover:bg-white/5"
                 }`}
               >
                 <Icon size={20} />
@@ -69,7 +77,6 @@ export default function Sidebar() {
         })}
       </nav>
 
-      {/* User Section */}
       <div className="px-4 py-6 border-t border-[#222222] space-y-4">
         {user && (
           <div className="px-4 py-3 bg-white/5 rounded-lg">
@@ -77,7 +84,9 @@ export default function Sidebar() {
             <p className="text-sm text-white font-medium truncate">
               {user.email}
             </p>
-            <p className="text-xs text-[#888888] mt-1">{user.role || 'Admin'}</p>
+            <p className="text-xs text-[#888888] mt-1">
+              {user.role || "Admin"}
+            </p>
           </div>
         )}
         <button
