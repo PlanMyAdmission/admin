@@ -28,13 +28,13 @@ export default function ChatsPage() {
   };
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden">
+    <div className="flex h-full flex-col">
       <Header title="Chats" />
 
-      <main className="flex-1 overflow-auto px-8 py-8 bg-white">
-        <div className="mb-8">
+      <main className="flex-1 overflow-auto bg-white px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <div className="mb-6 rounded-2xl border border-[#e7e7e7] bg-gradient-to-r from-[#fafafa] to-[#f3f3f3] p-5 sm:mb-8 sm:p-6">
           <h2 className="text-2xl font-bold text-[#111111]">Chats</h2>
-          <p className="text-sm text-[#888888] mt-1">
+          <p className="mt-1 text-sm text-[#888888]">
             View all bot conversations and read transcripts.
           </p>
         </div>

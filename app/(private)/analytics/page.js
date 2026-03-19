@@ -39,14 +39,18 @@ const DONUT_COLORS = ["#111111", "#555555", "#888888", "#aaaaaa", "#d0d0d0"];
 
 function MetricCell({ label, value, sub, border = true }) {
   return (
-    <div className={`px-6 py-5 ${border ? "border-r border-[#e5e5e5]" : ""}`}>
+    <div
+      className={`rounded-xl border border-[#e5e5e5] bg-white px-4 py-4 sm:px-5 ${
+        border ? "" : ""
+      }`}
+    >
       <p className="text-xs font-medium text-[#888888] whitespace-nowrap">
         {label}
       </p>
-      <p className="text-2xl font-bold text-[#111111] mt-1 leading-none">
+      <p className="mt-1 text-2xl font-bold leading-none text-[#111111]">
         {value}
       </p>
-      {sub && <p className="text-xs text-[#888888] mt-1">{sub}</p>}
+      {sub && <p className="mt-1 text-xs text-[#888888]">{sub}</p>}
     </div>
   );
 }
@@ -119,9 +123,9 @@ export default function AnalyticsPage() {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col h-screen overflow-hidden">
+      <div className="flex h-full flex-col overflow-hidden">
         <Header title="Analytics" />
-        <main className="flex-1 overflow-auto px-8 py-8 bg-white space-y-6">
+        <main className="flex-1 overflow-auto bg-white px-4 py-6 sm:px-6 lg:px-8 lg:py-8 space-y-6">
           <div className="bg-white border border-[#e5e5e5] rounded-xl h-24 animate-pulse" />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {[...Array(3)].map((_, i) => (
@@ -137,73 +141,73 @@ export default function AnalyticsPage() {
   }
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden">
+    <div className="flex h-full flex-col overflow-hidden">
       <Header title="Analytics" />
 
-      <main className="flex-1 overflow-auto px-8 py-8 bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-          <div>
-            <h2 className="text-2xl font-bold text-[#111111]">Analytics</h2>
-            <p className="text-sm text-[#888888] mt-1">
-              Real metrics from your conversation data.
-            </p>
-          </div>
-          <div className="flex items-center gap-1 bg-[#f5f5f5] rounded-lg p-1">
-            {PERIODS.map((p) => (
-              <button
-                key={p.days}
-                onClick={() => setPeriod(p.days)}
-                className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
-                  period === p.days
-                    ? "bg-white text-[#111111] shadow-sm"
-                    : "text-[#888888] hover:text-[#111111]"
-                }`}
-              >
-                {p.label}
-              </button>
-            ))}
+      <main className="flex-1 overflow-auto bg-white px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <div className="mb-8 rounded-2xl border border-[#e7e7e7] bg-gradient-to-r from-[#fafafa] to-[#f3f3f3] p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-bold text-[#111111]">Analytics</h2>
+              <p className="text-sm text-[#888888] mt-1">
+                Real metrics from your conversation data.
+              </p>
+            </div>
+            <div className="flex w-full items-center gap-1 rounded-lg bg-[#f5f5f5] p-1 sm:w-auto">
+              {PERIODS.map((p) => (
+                <button
+                  key={p.days}
+                  onClick={() => setPeriod(p.days)}
+                  className={`flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors sm:flex-none ${
+                    period === p.days
+                      ? "bg-white text-[#111111] shadow-sm"
+                      : "text-[#888888] hover:text-[#111111]"
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
         <div className="space-y-6">
-          <div className="bg-white border border-[#e5e5e5] rounded-xl overflow-x-auto">
-            <div className="flex min-w-max">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+            <MetricCell
+              label="Conversations"
+              value={fmtNumber(s?.total_conversations)}
+              sub={`last ${period} days`}
+            />
+            <MetricCell
+              label="Avg Duration"
+              value={fmtDuration(s?.avg_duration_seconds)}
+            />
+            <MetricCell
+              label="Total Messages"
+              value={fmtNumber(s?.total_messages)}
+              sub={
+                s?.avg_messages_per_conversation > 0
+                  ? `${s.avg_messages_per_conversation} avg per chat`
+                  : null
+              }
+            />
+            {hasTokenData && (
               <MetricCell
-                label="Conversations"
-                value={fmtNumber(s?.total_conversations)}
-                sub={`last ${period} days`}
-              />
-              <MetricCell
-                label="Avg Duration"
-                value={fmtDuration(s?.avg_duration_seconds)}
-              />
-              <MetricCell
-                label="Total Messages"
-                value={fmtNumber(s?.total_messages)}
+                label="Total Tokens"
+                value={fmtNumber(s?.total_tokens)}
                 sub={
-                  s?.avg_messages_per_conversation > 0
-                    ? `${s.avg_messages_per_conversation} avg per chat`
+                  s?.avg_tokens_per_message > 0
+                    ? `${s.avg_tokens_per_message} avg per msg`
                     : null
                 }
               />
-              {hasTokenData && (
-                <MetricCell
-                  label="Total Tokens"
-                  value={fmtNumber(s?.total_tokens)}
-                  sub={
-                    s?.avg_tokens_per_message > 0
-                      ? `${s.avg_tokens_per_message} avg per msg`
-                      : null
-                  }
-                />
-              )}
-              <MetricCell
-                label="Active Leads"
-                value={fmtNumber(s?.active_leads)}
-                sub="Leads with captured user info"
-                border={false}
-              />
-            </div>
+            )}
+            <MetricCell
+              label="Active Leads"
+              value={fmtNumber(s?.active_leads)}
+              sub="Leads with captured user info"
+              border={false}
+            />
           </div>
 
           <div className="bg-white border border-[#e5e5e5] rounded-xl overflow-hidden">
