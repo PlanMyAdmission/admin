@@ -138,12 +138,6 @@ export default function Dashboard() {
                   Recent Leads
                 </h3>
               </div>
-              <Link
-                href="/leads"
-                className="flex items-center gap-1 text-xs text-[#888888] hover:text-[#111111] transition-colors"
-              >
-                View all <ArrowRight size={12} />
-              </Link>
             </div>
 
             {loading ? (

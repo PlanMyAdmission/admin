@@ -16,7 +16,6 @@ function getUserSnapshot() {
 
 import {
   LayoutDashboard,
-  Users,
   MessageSquare,
   BarChart2,
   LogOut,
@@ -24,7 +23,6 @@ import {
 
 const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { name: "Leads", href: "/leads", icon: Users },
   { name: "Chats", href: "/chats", icon: MessageSquare },
   { name: "Analytics", href: "/analytics", icon: BarChart2 },
 ];
