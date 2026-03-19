@@ -176,11 +176,6 @@ export default function AnalyticsPage() {
               <MetricCell
                 label="Avg Duration"
                 value={fmtDuration(s?.avg_duration_seconds)}
-                sub={
-                  s?.max_duration_seconds
-                    ? `max ${fmtDuration(s.max_duration_seconds)}`
-                    : null
-                }
               />
               <MetricCell
                 label="Total Messages"
@@ -203,9 +198,9 @@ export default function AnalyticsPage() {
                 />
               )}
               <MetricCell
-                label="Active Agents"
-                value={fmtNumber(s?.active_agents)}
-                sub="unique agents"
+                label="Active Leads"
+                value={fmtNumber(s?.active_leads)}
+                sub="Leads with captured user info"
                 border={false}
               />
             </div>
@@ -478,10 +473,6 @@ export default function AnalyticsPage() {
                     note: "first → last message",
                   },
                   {
-                    label: "Longest conversation",
-                    value: fmtDuration(s?.max_duration_seconds),
-                  },
-                  {
                     label: "Total messages exchanged",
                     value: fmtNumber(s?.total_messages),
                   },
@@ -508,8 +499,8 @@ export default function AnalyticsPage() {
                       ]
                     : []),
                   {
-                    label: "Unique agents active",
-                    value: fmtNumber(s?.active_agents),
+                    label: "Active leads",
+                    value: fmtNumber(s?.active_leads),
                   },
                 ].map(({ label, value, note }) => (
                   <tr key={label} className="hover:bg-[#fafafa]">
