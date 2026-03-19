@@ -64,6 +64,13 @@ const LOG_TYPE_LABELS = {
   tts_error: { label: "TTS error", color: "bg-red-100 text-red-700" },
 };
 
+const CLIENT_EVENT_LABELS = {
+  client_disclaimer_accepted: "User accepted disclaimer",
+  client_disclaimer_rejected: "User rejected disclaimer",
+  client_mic_permission_granted: "User granted microphone permission",
+  client_mic_permission_denied: "User denied microphone permission",
+};
+
 function LogBadge({ eventType }) {
   const meta = LOG_TYPE_LABELS[eventType] ?? {
     label: eventType,
@@ -188,9 +195,29 @@ function TranscriptPanel({ chatId, onClose }) {
   const [activeTab, setActiveTab] = useState("transcript");
 
   if (messages === null && loading) {
-    apiClient
-      .get(`/dashboard/chats/${chatId}/transcript`, { params: { limit: 100 } })
-      .then((res) => setMessages(res.data.data || []))
+    Promise.all([
+      apiClient.get(`/dashboard/chats/${chatId}/transcript`, {
+        params: { limit: 100 },
+      }),
+      apiClient.get(`/dashboard/chats/${chatId}/logs`, {
+        params: { limit: 300, sortOrder: "asc" },
+      }),
+    ])
+      .then(([transcriptRes, logsRes]) => {
+        const transcript = transcriptRes.data.data || [];
+        const clientEvents = (logsRes.data.data || [])
+          .filter((log) => log.event_type?.startsWith("client_"))
+          .map((log) => ({
+            id: `event-${log.id}`,
+            role: "system",
+            content: CLIENT_EVENT_LABELS[log.event_type] ?? log.content,
+            created_at: log.created_at,
+          }));
+        const merged = [...transcript, ...clientEvents].sort(
+          (a, b) => new Date(a.created_at) - new Date(b.created_at),
+        );
+        setMessages(merged);
+      })
       .catch(() => setError("Failed to load transcript."))
       .finally(() => setLoading(false));
   }
@@ -299,7 +326,28 @@ function TranscriptPanel({ chatId, onClose }) {
               {!loading &&
                 messages?.map((msg) => {
                   const isUser = msg.role === "user";
-                  if (msg.role === "system") return null;
+                  if (msg.role === "system") {
+                    return (
+                      <div key={msg.id} className="flex justify-center">
+                        <div className="max-w-[92%] rounded-xl px-3 py-2 bg-[#f7f7f7] border border-[#e5e5e5]">
+                          <p className="text-xs text-[#555555] text-center">
+                            {msg.content}
+                          </p>
+                          <p className="text-[10px] mt-1 text-[#aaaaaa] text-center">
+                            {msg.created_at
+                              ? new Date(msg.created_at).toLocaleTimeString(
+                                  "en-US",
+                                  {
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                  },
+                                )
+                              : ""}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  }
                   return (
                     <div
                       key={msg.id}
