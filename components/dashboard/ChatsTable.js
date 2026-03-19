@@ -405,9 +405,6 @@ export default function ChatsTable({
               <th className="px-5 py-3 text-left text-xs font-semibold text-[#888888] uppercase tracking-wide">
                 Agent
               </th>
-              <th className="px-5 py-3 text-left text-xs font-semibold text-[#888888] uppercase tracking-wide hidden md:table-cell">
-                Started
-              </th>
               <th className="px-5 py-3 text-left text-xs font-semibold text-[#888888] uppercase tracking-wide hidden lg:table-cell">
                 Last Activity
               </th>
@@ -447,18 +444,6 @@ export default function ChatsTable({
                   <td className="px-5 py-4">
                     <span className="font-mono text-xs text-[#888888]">
                       {chat.agent_id ? `${chat.agent_id.slice(0, 8)}…` : "—"}
-                    </span>
-                  </td>
-                  <td className="px-5 py-4 hidden md:table-cell">
-                    <span className="text-xs text-[#888888]">
-                      {chat.created_at
-                        ? new Date(chat.created_at).toLocaleString("en-US", {
-                            month: "short",
-                            day: "numeric",
-                            hour: "2-digit",
-                            minute: "2-digit",
-                          })
-                        : "—"}
                     </span>
                   </td>
                   <td className="px-5 py-4 hidden lg:table-cell">

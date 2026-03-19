@@ -106,7 +106,6 @@ export default function AnalyticsPage() {
 
   const s = analytics?.summary;
   const daily = analytics?.daily ?? [];
-  const hasTokenData = daily.some((d) => d.tokens > 0);
 
   const chartSeries = {
     conversations: {
@@ -115,7 +114,6 @@ export default function AnalyticsPage() {
       color: "#3b82f6",
     },
     messages: { key: "messages", label: "Total Messages", color: "#8b5cf6" },
-    tokens: { key: "tokens", label: "Total Tokens", color: "#10b981" },
   };
   const activeSeries = chartSeries[activeChart];
 
@@ -172,7 +170,7 @@ export default function AnalyticsPage() {
         </div>
 
         <div className="space-y-6">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <MetricCell
               label="Conversations"
               value={fmtNumber(s?.total_conversations)}
@@ -191,17 +189,6 @@ export default function AnalyticsPage() {
                   : null
               }
             />
-            {hasTokenData && (
-              <MetricCell
-                label="Total Tokens"
-                value={fmtNumber(s?.total_tokens)}
-                sub={
-                  s?.avg_tokens_per_message > 0
-                    ? `${s.avg_tokens_per_message} avg per msg`
-                    : null
-                }
-              />
-            )}
             <MetricCell
               label="Active Leads"
               value={fmtNumber(s?.active_leads)}
@@ -223,21 +210,19 @@ export default function AnalyticsPage() {
                 </p>
               </div>
               <div className="flex items-center gap-1 bg-[#f5f5f5] rounded-lg p-1">
-                {Object.entries(chartSeries)
-                  .filter(([k]) => k !== "tokens" || hasTokenData)
-                  .map(([k]) => (
-                    <button
-                      key={k}
-                      onClick={() => setActiveChart(k)}
-                      className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors capitalize ${
-                        activeChart === k
-                          ? "bg-white text-[#111111] shadow-sm"
-                          : "text-[#888888] hover:text-[#111111]"
-                      }`}
-                    >
-                      {k}
-                    </button>
-                  ))}
+                {Object.entries(chartSeries).map(([k]) => (
+                  <button
+                    key={k}
+                    onClick={() => setActiveChart(k)}
+                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors capitalize ${
+                      activeChart === k
+                        ? "bg-white text-[#111111] shadow-sm"
+                        : "text-[#888888] hover:text-[#111111]"
+                    }`}
+                  >
+                    {k}
+                  </button>
+                ))}
               </div>
             </div>
             <div className="px-2 pb-4">
@@ -487,21 +472,6 @@ export default function AnalyticsPage() {
                         ? s.avg_messages_per_conversation
                         : "—",
                   },
-                  ...(hasTokenData
-                    ? [
-                        {
-                          label: "Total tokens consumed",
-                          value: fmtNumber(s?.total_tokens),
-                        },
-                        {
-                          label: "Avg tokens per message",
-                          value:
-                            s?.avg_tokens_per_message > 0
-                              ? s.avg_tokens_per_message
-                              : "—",
-                        },
-                      ]
-                    : []),
                   {
                     label: "Active leads",
                     value: fmtNumber(s?.active_leads),
