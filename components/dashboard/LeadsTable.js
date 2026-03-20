@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import apiClient from "@/lib/api";
+import { DASHBOARD_ROUTES } from "@/lib/dashboardRoutes";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
 const STATUS_STYLES = {
@@ -18,6 +19,10 @@ function hasUserInfo(lead) {
 
 function sortLeads(leads) {
   return [...leads].sort((a, b) => {
+    const scoreA = Number(a.lead_score || 0);
+    const scoreB = Number(b.lead_score || 0);
+
+    if (scoreA !== scoreB) return scoreB - scoreA;
     if (hasUserInfo(a) === hasUserInfo(b)) return 0;
     return hasUserInfo(a) ? -1 : 1;
   });
@@ -99,13 +104,13 @@ export default function LeadsTable({
     if (!nextCursor) return;
     setIsLoadingMore(true);
     try {
-      const response = await apiClient.get("/dashboard/leads", {
+      const response = await apiClient.get(DASHBOARD_ROUTES.leads, {
         params: { cursor: nextCursor },
       });
       const data = response.data.data || [];
       setLeads((prev) => {
         const seen = new Set(prev.map((l) => l.id));
-        return [...prev, ...data.filter((l) => !seen.has(l.id))];
+        return sortLeads([...prev, ...data.filter((l) => !seen.has(l.id))]);
       });
       setNextCursor(response.data.pagination?.nextCursor ?? null);
     } catch {

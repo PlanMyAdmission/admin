@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import apiClient from "@/lib/api";
+import { DASHBOARD_ROUTES } from "@/lib/dashboardRoutes";
 import { useAuth } from "@/lib/useAuth";
 import Header from "@/components/layout/Header";
 import Stats from "@/components/dashboard/Stats";
@@ -55,8 +56,8 @@ export default function Dashboard() {
     setError(null);
     try {
       const [statsRes, chatsRes] = await Promise.all([
-        apiClient.get("/dashboard/stats"),
-        apiClient.get("/dashboard/chats", { params: { limit: 5 } }),
+        apiClient.get(DASHBOARD_ROUTES.stats),
+        apiClient.get(DASHBOARD_ROUTES.chats, { params: { limit: 5 } }),
       ]);
       setStats(statsRes.data);
       setChats(chatsRes.data.data || []);

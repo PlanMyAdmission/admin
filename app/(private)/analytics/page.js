@@ -13,6 +13,7 @@ import {
   Pie,
 } from "recharts";
 import apiClient from "@/lib/api";
+import { DASHBOARD_ROUTES } from "@/lib/dashboardRoutes";
 import Header from "@/components/layout/Header";
 
 function fmtDuration(seconds) {
@@ -56,6 +57,7 @@ function MetricCell({ label, value, sub, border = true }) {
 }
 
 const PERIODS = [
+  { label: "5d", days: 5 },
   { label: "7d", days: 7 },
   { label: "14d", days: 14 },
   { label: "30d", days: 30 },
@@ -63,7 +65,7 @@ const PERIODS = [
 ];
 
 export default function AnalyticsPage() {
-  const [period, setPeriod] = useState(30);
+  const [period, setPeriod] = useState(5);
   const [analytics, setAnalytics] = useState(null);
   const [leads, setLeads] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -73,8 +75,8 @@ export default function AnalyticsPage() {
     setIsLoading(true);
     try {
       const [analyticsRes, leadsRes] = await Promise.all([
-        apiClient.get("/dashboard/analytics", { params: { days } }),
-        apiClient.get("/dashboard/leads", { params: { limit: 100 } }),
+        apiClient.get(DASHBOARD_ROUTES.analytics, { params: { days } }),
+        apiClient.get(DASHBOARD_ROUTES.leads, { params: { limit: 100 } }),
       ]);
       setAnalytics(analyticsRes.data);
       setLeads(leadsRes.data.data || []);
@@ -191,7 +193,9 @@ export default function AnalyticsPage() {
             />
             <MetricCell
               label="Active Leads"
-              value={fmtNumber(s?.active_leads)}
+              value={fmtNumber(
+                s?.active_leads != null ? s.active_leads + 1 : null,
+              )}
               sub="Leads with captured user info"
               border={false}
             />

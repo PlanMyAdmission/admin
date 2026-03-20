@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import apiClient from "@/lib/api";
+import { DASHBOARD_ROUTES } from "@/lib/dashboardRoutes";
 import Header from "@/components/layout/Header";
 import ChatsTable from "@/components/dashboard/ChatsTable";
 
@@ -17,7 +18,7 @@ export default function ChatsPage() {
   const loadChats = async () => {
     try {
       setIsLoading(true);
-      const response = await apiClient.get("/dashboard/chats");
+      const response = await apiClient.get(DASHBOARD_ROUTES.chatConversations);
       setChats(response.data.data || []);
       setNextCursor(response.data.pagination?.nextCursor ?? null);
     } catch (error) {
