@@ -109,7 +109,6 @@ export default function LeadsTable({
       });
       setNextCursor(response.data.pagination?.nextCursor ?? null);
     } catch {
-      // no-op
     } finally {
       setIsLoadingMore(false);
     }

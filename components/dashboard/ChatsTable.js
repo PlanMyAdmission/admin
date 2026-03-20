@@ -233,7 +233,6 @@ function TranscriptPanel({ chatId, onClose }) {
     <div className="fixed inset-0 z-50 flex">
       <div className="flex-1 bg-black/30 backdrop-blur-sm" onClick={onClose} />
       <div className="w-full max-w-lg bg-white shadow-xl flex flex-col h-full">
-        {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#e5e5e5]">
           <div>
             <p className="text-sm font-semibold text-[#111111]">
@@ -273,7 +272,6 @@ function TranscriptPanel({ chatId, onClose }) {
           </div>
         </div>
 
-        {/* Tabs */}
         <div className="flex border-b border-[#e5e5e5]">
           <button
             onClick={() => setActiveTab("transcript")}
@@ -299,7 +297,6 @@ function TranscriptPanel({ chatId, onClose }) {
           </button>
         </div>
 
-        {/* Content */}
         <div className="flex-1 overflow-y-auto p-6">
           {activeTab === "transcript" ? (
             <div className="space-y-3">
