@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import apiClient from "@/lib/api";
 import { DASHBOARD_ROUTES } from "@/lib/dashboardRoutes";
+import { fetchAllLeads } from "@/lib/leads";
 import { useAuth } from "@/lib/useAuth";
 import Header from "@/components/layout/Header";
 import Stats from "@/components/dashboard/Stats";
@@ -42,6 +43,7 @@ function formatDateTime(iso) {
 export default function Dashboard() {
   const { isLoading: authLoading } = useAuth();
   const [stats, setStats] = useState(null);
+  const [leads, setLeads] = useState([]);
   const [chats, setChats] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -55,11 +57,13 @@ export default function Dashboard() {
     isRefresh ? setRefreshing(true) : setLoading(true);
     setError(null);
     try {
-      const [statsRes, chatsRes] = await Promise.all([
+      const [statsRes, chatsRes, allLeads] = await Promise.all([
         apiClient.get(DASHBOARD_ROUTES.stats),
         apiClient.get(DASHBOARD_ROUTES.chats, { params: { limit: 5 } }),
+        fetchAllLeads(),
       ]);
       setStats(statsRes.data);
+      setLeads(allLeads);
       setChats(chatsRes.data.data || []);
     } catch {
       setError("Failed to load dashboard data.");
@@ -125,7 +129,7 @@ export default function Dashboard() {
               ))}
             </div>
           ) : (
-            <Stats stats={stats} />
+            <Stats stats={stats} leads={leads} />
           )}
 
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">

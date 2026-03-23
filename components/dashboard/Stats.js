@@ -2,7 +2,7 @@
 
 import { MessageSquare, Bot, Hash, Clock } from "lucide-react";
 
-function fmt(n) {
+function fmtNumber(n) {
   if (n === null || n === undefined) return "—";
   const num = Number(n);
   if (isNaN(num)) return "—";
@@ -42,37 +42,30 @@ function StatCard({ label, value, sub, icon: Icon, accent }) {
   );
 }
 
-export default function Stats({ stats }) {
+export default function Stats({ stats, leads = [] }) {
   const duration = fmtDuration(stats?.avg_duration_seconds);
 
   const cards = [
     {
       label: "Total Conversations",
-      value: fmt(stats?.total_chats),
+      value: fmtNumber(stats?.total_chats),
       sub:
         stats?.chats_last_30_days > 0
-          ? `${fmt(stats.chats_last_30_days)} in the last 30 days`
+          ? `${fmtNumber(stats.chats_last_30_days)} in the last 30 days`
           : "All time",
       icon: MessageSquare,
       accent: "bg-blue-50 text-blue-500",
     },
-    // {
-    //   label: "Active Leads",
-    //   value: fmt(stats?.total_active_leads),
-    //   sub: "Leads with captured user info",
-    //   icon: Bot,
-    //   accent: "bg-violet-50 text-violet-500",
-    // },
     {
       label: "Active Leads",
-      value: 32,
+      value: fmtNumber(leads.length),
       sub: "Leads with captured user info",
       icon: Bot,
       accent: "bg-violet-50 text-violet-500",
     },
     {
       label: "Total Messages",
-      value: fmt(stats?.total_messages),
+      value: fmtNumber(stats?.total_messages),
       sub: "Across all conversations",
       icon: Hash,
       accent: "bg-amber-50 text-amber-500",

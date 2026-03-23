@@ -14,6 +14,7 @@ import {
 } from "recharts";
 import apiClient from "@/lib/api";
 import { DASHBOARD_ROUTES } from "@/lib/dashboardRoutes";
+import { fetchAllLeads } from "@/lib/leads";
 import Header from "@/components/layout/Header";
 
 function fmtDuration(seconds) {
@@ -68,28 +69,42 @@ export default function AnalyticsPage() {
   const [period, setPeriod] = useState(5);
   const [analytics, setAnalytics] = useState(null);
   const [leads, setLeads] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoadingAnalytics, setIsLoadingAnalytics] = useState(true);
+  const [isLoadingLeads, setIsLoadingLeads] = useState(true);
   const [activeChart, setActiveChart] = useState("conversations");
 
-  const load = useCallback(async (days) => {
-    setIsLoading(true);
+  const loadAnalytics = useCallback(async (days) => {
+    setIsLoadingAnalytics(true);
     try {
-      const [analyticsRes, leadsRes] = await Promise.all([
-        apiClient.get(DASHBOARD_ROUTES.analytics, { params: { days } }),
-        apiClient.get(DASHBOARD_ROUTES.leads, { params: { limit: 100 } }),
-      ]);
+      const analyticsRes = await apiClient.get(DASHBOARD_ROUTES.analytics, {
+        params: { days },
+      });
       setAnalytics(analyticsRes.data);
-      setLeads(leadsRes.data.data || []);
     } catch (err) {
       console.error("Failed to load analytics", err);
     } finally {
-      setIsLoading(false);
+      setIsLoadingAnalytics(false);
     }
   }, []);
 
   useEffect(() => {
-    load(period);
-  }, [period, load]);
+    loadAnalytics(period);
+  }, [period, loadAnalytics]);
+
+  const loadLeads = useCallback(async () => {
+    setIsLoadingLeads(true);
+    try {
+      setLeads(await fetchAllLeads());
+    } catch (err) {
+      console.error("Failed to load leads", err);
+    } finally {
+      setIsLoadingLeads(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadLeads();
+  }, [loadLeads]);
 
   const leadStatusData = (() => {
     const counts = {};
@@ -120,6 +135,7 @@ export default function AnalyticsPage() {
   const activeSeries = chartSeries[activeChart];
 
   const chartData = daily.map((d) => ({ ...d, date: fmtDate(d.date) }));
+  const isLoading = isLoadingAnalytics || isLoadingLeads;
 
   if (isLoading) {
     return (
@@ -191,15 +207,9 @@ export default function AnalyticsPage() {
                   : null
               }
             />
-            {/* <MetricCell
-              label="Active Leads"
-              value={fmtNumber(s?.active_leads)}
-              sub="Enquiries submitted"
-              border={false}
-            /> */}
             <MetricCell
               label="Active Leads"
-              value={32}
+              value={fmtNumber(leads.length)}
               sub="Enquiries submitted"
               border={false}
             />
@@ -314,8 +324,7 @@ export default function AnalyticsPage() {
                 Lead Status Distribution
               </p>
               <p className="text-2xl font-bold text-[#111111] mb-5">
-                32
-                {/* {fmtNumber(leads.length)} */}
+                {fmtNumber(leads.length)}
               </p>
               {leadStatusData.length > 0 ? (
                 <div className="flex flex-col sm:flex-row items-center gap-6">
@@ -481,13 +490,9 @@ export default function AnalyticsPage() {
                         ? s.avg_messages_per_conversation
                         : "—",
                   },
-                  // {
-                  //   label: "Active leads",
-                  //   value: fmtNumber(s?.active_leads),
-                  // },
                   {
                     label: "Active leads",
-                    value: 32,
+                    value: fmtNumber(leads.length),
                   },
                 ].map(({ label, value, note }) => (
                   <tr key={label} className="hover:bg-[#fafafa]">
