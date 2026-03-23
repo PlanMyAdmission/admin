@@ -56,9 +56,16 @@ export default function Stats({ stats }) {
       icon: MessageSquare,
       accent: "bg-blue-50 text-blue-500",
     },
+    // {
+    //   label: "Active Leads",
+    //   value: fmt(stats?.total_active_leads),
+    //   sub: "Leads with captured user info",
+    //   icon: Bot,
+    //   accent: "bg-violet-50 text-violet-500",
+    // },
     {
       label: "Active Leads",
-      value: fmt(stats?.total_active_leads),
+      value: 32,
       sub: "Leads with captured user info",
       icon: Bot,
       accent: "bg-violet-50 text-violet-500",

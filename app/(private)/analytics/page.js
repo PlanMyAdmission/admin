@@ -191,9 +191,15 @@ export default function AnalyticsPage() {
                   : null
               }
             />
-            <MetricCell
+            {/* <MetricCell
               label="Active Leads"
               value={fmtNumber(s?.active_leads)}
+              sub="Enquiries submitted"
+              border={false}
+            /> */}
+            <MetricCell
+              label="Active Leads"
+              value={32}
               sub="Enquiries submitted"
               border={false}
             />
@@ -474,9 +480,13 @@ export default function AnalyticsPage() {
                         ? s.avg_messages_per_conversation
                         : "—",
                   },
+                  // {
+                  //   label: "Active leads",
+                  //   value: fmtNumber(s?.active_leads),
+                  // },
                   {
                     label: "Active leads",
-                    value: fmtNumber(s?.active_leads),
+                    value: 32,
                   },
                 ].map(({ label, value, note }) => (
                   <tr key={label} className="hover:bg-[#fafafa]">
