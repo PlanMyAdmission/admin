@@ -4,6 +4,7 @@ import { useState } from "react";
 import { X, Download, MessageSquare, Activity, Monitor } from "lucide-react";
 import apiClient from "@/lib/api";
 import { DASHBOARD_ROUTES } from "@/lib/dashboardRoutes";
+import { downloadApiFile } from "@/lib/download";
 import LogsPanel from "./LogsPanel";
 import { CLIENT_EVENT_LABELS } from "./chatFormatters";
 
@@ -13,6 +14,7 @@ export default function TranscriptPanel({ chatId, onClose }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [activeTab, setActiveTab] = useState("transcript");
+  const [isExporting, setIsExporting] = useState(false);
 
   if (messages === null && loading) {
     Promise.all([
@@ -46,11 +48,18 @@ export default function TranscriptPanel({ chatId, onClose }) {
       .finally(() => setLoading(false));
   }
 
-  const handleExport = (format) => {
-    window.open(
-      `${apiClient.defaults.baseURL}${DASHBOARD_ROUTES.chatTranscriptExport(chatId)}?format=${format}`,
-      "_blank",
-    );
+  const handleExport = async (format) => {
+    setIsExporting(true);
+    try {
+      await downloadApiFile(DASHBOARD_ROUTES.chatTranscriptExport(chatId), {
+        params: { format },
+        fallbackFilename: `transcript-${chatId}.${format}`,
+      });
+    } catch (exportError) {
+      console.error("Failed to export transcript", exportError);
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   return (
@@ -69,17 +78,19 @@ export default function TranscriptPanel({ chatId, onClose }) {
               <div className="relative group">
                 <button className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#e5e5e5] rounded-lg hover:bg-[#f5f5f5] transition-colors">
                   <Download size={13} />
-                  Export
+                  {isExporting ? "Exporting…" : "Export"}
                 </button>
                 <div className="absolute right-0 top-full mt-1 bg-white border border-[#e5e5e5] rounded-lg shadow-lg overflow-hidden hidden group-hover:block z-10">
                   <button
                     onClick={() => handleExport("json")}
+                    disabled={isExporting}
                     className="block w-full text-left px-4 py-2 text-xs hover:bg-[#f5f5f5]"
                   >
                     JSON
                   </button>
                   <button
                     onClick={() => handleExport("csv")}
+                    disabled={isExporting}
                     className="block w-full text-left px-4 py-2 text-xs hover:bg-[#f5f5f5]"
                   >
                     CSV

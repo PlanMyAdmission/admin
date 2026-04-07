@@ -17,6 +17,7 @@ function getUserSnapshot() {
 import {
   LayoutDashboard,
   MessageSquare,
+  FileText,
   BarChart2,
   LogOut,
 } from "lucide-react";
@@ -24,6 +25,7 @@ import {
 const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Chats", href: "/chats", icon: MessageSquare },
+  { name: "Messages", href: "/messages", icon: FileText },
   { name: "Analytics", href: "/analytics", icon: BarChart2 },
 ];
 
