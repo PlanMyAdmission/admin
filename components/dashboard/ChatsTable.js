@@ -1,8 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Download } from "lucide-react";
 import apiClient from "@/lib/api";
 import { DASHBOARD_ROUTES } from "@/lib/dashboardRoutes";
+import { downloadApiFile } from "@/lib/download";
 import TranscriptPanel from "./chats/TranscriptPanel";
 import ChatsGrid from "./chats/ChatsGrid";
 
@@ -20,6 +22,7 @@ export default function ChatsTable({
   const [keyword, setKeyword] = useState("");
   const [appliedKeyword, setAppliedKeyword] = useState("");
   const [requestError, setRequestError] = useState("");
+  const [isDownloading, setIsDownloading] = useState(false);
 
   const minMessagesThreshold = useMemo(() => {
     const parsed = Number.parseInt(minMessages, 10);
@@ -116,6 +119,21 @@ export default function ChatsTable({
       setRequestError("Failed to reset the conversation list.");
     } finally {
       setIsSearching(false);
+    }
+  };
+
+  const handleDownload = async () => {
+    setIsDownloading(true);
+    try {
+      await downloadApiFile(DASHBOARD_ROUTES.chatConversationsExport, {
+        params: { format: "csv" },
+        fallbackFilename: `conversations-${new Date().toISOString().slice(0, 10)}.csv`,
+      });
+    } catch (err) {
+      console.error("Failed to download conversations", err);
+      setRequestError("Failed to download conversations.");
+    } finally {
+      setIsDownloading(false);
     }
   };
 
@@ -217,11 +235,22 @@ export default function ChatsTable({
                 </>
               ) : null}
             </p>
-            <p className="text-xs text-[#777777]">
-              Search uses normalized message text, so{" "}
-              <span className="font-semibold">be6</span> also matches{" "}
-              <span className="font-semibold">be 6</span>.
-            </p>
+            <div className="flex items-center gap-3">
+              <p className="text-xs text-[#777777]">
+                Search uses normalized message text, so{" "}
+                <span className="font-semibold">be6</span> also matches{" "}
+                <span className="font-semibold">be 6</span>.
+              </p>
+              <button
+                type="button"
+                onClick={handleDownload}
+                disabled={isDownloading}
+                className="flex items-center gap-1.5 rounded-lg border border-[#d9d9d9] bg-white px-3 py-1.5 text-xs font-medium text-[#111111] transition-colors hover:bg-[#f5f5f5] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <Download size={12} />
+                {isDownloading ? "Downloading…" : "Download CSV"}
+              </button>
+            </div>
           </div>
 
           {requestError ? (
