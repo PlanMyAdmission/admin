@@ -19,6 +19,7 @@ import {
   MessageSquare,
   FileText,
   BarChart2,
+  Lightbulb,
   LogOut,
 } from "lucide-react";
 
@@ -27,6 +28,7 @@ const navItems = [
   { name: "Chats", href: "/chats", icon: MessageSquare },
   { name: "Messages", href: "/messages", icon: FileText },
   { name: "Analytics", href: "/analytics", icon: BarChart2 },
+  { name: "Insights", href: "/insights", icon: Lightbulb },
 ];
 
 export default function Sidebar() {
