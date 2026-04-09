@@ -31,6 +31,9 @@ export default function ChatsGrid({
                 Score
               </th>
               <th className="px-5 py-3 text-left text-xs font-semibold text-[#888888] uppercase tracking-wide hidden lg:table-cell">
+                Rating
+              </th>
+              <th className="px-5 py-3 text-left text-xs font-semibold text-[#888888] uppercase tracking-wide hidden lg:table-cell">
                 Messages
               </th>
               <th className="px-5 py-3 text-left text-xs font-semibold text-[#888888] uppercase tracking-wide hidden lg:table-cell">
@@ -45,7 +48,7 @@ export default function ChatsGrid({
             {chats.length === 0 ? (
               <tr>
                 <td
-                  colSpan={7}
+                  colSpan={8}
                   className="px-5 py-8 text-center text-sm text-[#777777]"
                 >
                   No sessions match this filter.
@@ -134,6 +137,26 @@ export default function ChatsGrid({
                         <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#f5f5f5] text-[#999999]">
                           Pending
                         </span>
+                      )}
+                    </td>
+                    <td className="px-5 py-4 hidden lg:table-cell">
+                      {seg.user_info?.conversationRating ? (
+                        <span className="inline-flex items-center gap-0.5 text-xs">
+                          {Array.from({ length: 5 }, (_, i) => (
+                            <span
+                              key={i}
+                              className={
+                                i < seg.user_info.conversationRating
+                                  ? "text-amber-400"
+                                  : "text-[#e0e0e0]"
+                              }
+                            >
+                              ★
+                            </span>
+                          ))}
+                        </span>
+                      ) : (
+                        <span className="text-[10px] text-[#cccccc]">—</span>
                       )}
                     </td>
                     <td className="px-5 py-4 hidden lg:table-cell">

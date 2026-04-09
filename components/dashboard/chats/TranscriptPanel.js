@@ -1,7 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { X, Download, MessageSquare, Activity, Monitor } from "lucide-react";
+import {
+  X,
+  Download,
+  MessageSquare,
+  Activity,
+  Monitor,
+  Star,
+} from "lucide-react";
 import apiClient from "@/lib/api";
 import { DASHBOARD_ROUTES } from "@/lib/dashboardRoutes";
 import { downloadApiFile } from "@/lib/download";
@@ -11,6 +18,7 @@ import { CLIENT_EVENT_LABELS } from "./chatFormatters";
 export default function TranscriptPanel({ chatId, onClose }) {
   const [messages, setMessages] = useState(null);
   const [deviceInfo, setDeviceInfo] = useState(null);
+  const [conversationRating, setConversationRating] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [activeTab, setActiveTab] = useState("transcript");
@@ -43,6 +51,9 @@ export default function TranscriptPanel({ chatId, onClose }) {
         if (chatRes.data?.device_info) {
           setDeviceInfo(chatRes.data.device_info);
         }
+        if (chatRes.data?.user_info?.conversationRating) {
+          setConversationRating(chatRes.data.user_info.conversationRating);
+        }
       })
       .catch(() => setError("Failed to load transcript."))
       .finally(() => setLoading(false));
@@ -72,6 +83,24 @@ export default function TranscriptPanel({ chatId, onClose }) {
               Conversation Detail
             </p>
             <p className="text-xs text-[#888888] font-mono mt-0.5">{chatId}</p>
+            {conversationRating && (
+              <div className="flex items-center gap-0.5 mt-1">
+                {Array.from({ length: 5 }, (_, i) => (
+                  <Star
+                    key={i}
+                    size={12}
+                    className={
+                      i < conversationRating
+                        ? "text-amber-400 fill-amber-400"
+                        : "text-[#e0e0e0]"
+                    }
+                  />
+                ))}
+                <span className="text-[10px] text-[#888888] ml-1">
+                  User rating
+                </span>
+              </div>
+            )}
           </div>
           <div className="flex items-center gap-2">
             {activeTab === "transcript" && (
