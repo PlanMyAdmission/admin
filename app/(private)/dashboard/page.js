@@ -57,8 +57,9 @@ export default function Dashboard() {
     isRefresh ? setRefreshing(true) : setLoading(true);
     setError(null);
     try {
+      const agentId = "432dfda2-f957-4177-aa79-055add708051";
       const [statsRes, chatsRes, allLeads] = await Promise.all([
-        apiClient.get(DASHBOARD_ROUTES.stats),
+        apiClient.get(DASHBOARD_ROUTES.stats, { params: { agentId } }),
         apiClient.get(DASHBOARD_ROUTES.chats, { params: { limit: 5 } }),
         fetchAllLeads(),
       ]);
