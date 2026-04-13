@@ -462,10 +462,6 @@ export default function AnalyticsPage() {
                         ? s.avg_messages_per_conversation
                         : "—",
                   },
-                  {
-                    label: "Active leads",
-                    value: fmtNumber(leads.length),
-                  },
                 ].map(({ label, value, note }) => (
                   <tr key={label} className="hover:bg-[#fafafa]">
                     <td className="px-6 py-3 text-[#555555]">
