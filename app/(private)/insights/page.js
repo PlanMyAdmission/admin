@@ -14,7 +14,10 @@ import {
 } from "lucide-react";
 
 function timeAgo(iso) {
-  const diff = Date.now() - new Date(iso).getTime();
+  if (!iso) return "unknown";
+  const date = new Date(iso);
+  if (isNaN(date.getTime())) return "unknown";
+  const diff = Date.now() - date.getTime();
   const mins = Math.floor(diff / 60000);
   if (mins < 1) return "just now";
   if (mins < 60) return `${mins}m ago`;
@@ -216,24 +219,30 @@ export default function InsightsPage() {
 
         {reports.length > 1 && (
           <div className="mb-6 flex items-center gap-1 overflow-x-auto rounded-lg bg-[#f5f5f5] p-1">
-            {reports.map((r, i) => (
-              <button
-                key={r.id}
-                onClick={() => setActiveIdx(i)}
-                className={`shrink-0 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                  activeIdx === i
-                    ? "bg-white text-[#111111] shadow-sm"
-                    : "text-[#888888] hover:text-[#111111]"
-                }`}
-              >
-                {new Date(r.created_at).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  hour: "2-digit",
-                  minute: "2-digit",
-                })}
-              </button>
-            ))}
+            {reports.map((r, i) => {
+              const date = new Date(r.created_at);
+              const dateStr = isNaN(date.getTime())
+                ? "Unknown"
+                : date.toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  });
+              return (
+                <button
+                  key={r.id}
+                  onClick={() => setActiveIdx(i)}
+                  className={`shrink-0 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                    activeIdx === i
+                      ? "bg-white text-[#111111] shadow-sm"
+                      : "text-[#888888] hover:text-[#111111]"
+                  }`}
+                >
+                  {dateStr}
+                </button>
+              );
+            })}
           </div>
         )}
 
