@@ -351,35 +351,6 @@ export default function AnalyticsPage() {
                       />
                     </PieChart>
                   </ResponsiveContainer>
-                  <ul className="space-y-2 w-full">
-                    {leadStatusData.map((d) => {
-                      const total = leadStatusData.reduce(
-                        (s, x) => s + x.value,
-                        0,
-                      );
-                      const pct = Math.round((d.value / total) * 100);
-                      return (
-                        <li
-                          key={d.name}
-                          className="flex items-center gap-2 text-sm"
-                        >
-                          <span
-                            className="w-2.5 h-2.5 rounded-full shrink-0"
-                            style={{ background: d.fill }}
-                          />
-                          <span className="text-[#111111] capitalize truncate">
-                            {d.name}
-                          </span>
-                          <span className="ml-auto pl-3 font-semibold text-[#111111] shrink-0">
-                            {d.value}
-                            <span className="font-normal text-xs text-[#888888] ml-1">
-                              ({pct}%)
-                            </span>
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
                 </div>
               ) : (
                 <p className="text-sm text-[#888888] py-6 text-center">
