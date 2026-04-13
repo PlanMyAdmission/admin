@@ -327,7 +327,7 @@ export default function AnalyticsPage() {
               <p className="text-2xl font-bold text-[#111111] mb-5">
                 {fmtNumber(s?.active_leads)}
               </p>
-              {leadStatusData.length > 0 ? (
+              {/* {leadStatusData.length > 0 ? (
                 <div className="flex flex-col sm:flex-row items-center gap-6">
                   <ResponsiveContainer width={160} height={160}>
                     <PieChart>
@@ -356,7 +356,7 @@ export default function AnalyticsPage() {
                 <p className="text-sm text-[#888888] py-6 text-center">
                   No lead data available
                 </p>
-              )}
+              )} */}
             </div>
 
             <div className="bg-white border border-[#e5e5e5] rounded-xl p-6">
