@@ -210,8 +210,8 @@ export default function AnalyticsPage() {
             />
             <MetricCell
               label="Active Leads"
-              value={fmtNumber(leads.length)}
-              sub="Enquiries submitted"
+              value={fmtNumber(s?.active_leads)}
+              sub="Leads with captured user info"
               border={false}
             />
           </div>
