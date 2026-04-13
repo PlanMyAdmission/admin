@@ -76,8 +76,9 @@ export default function AnalyticsPage() {
   const loadAnalytics = useCallback(async (days) => {
     setIsLoadingAnalytics(true);
     try {
+      const agentId = "432dfda2-f957-4177-aa79-055add708051";
       const analyticsRes = await apiClient.get(DASHBOARD_ROUTES.analytics, {
-        params: { days },
+        params: { days, agentId },
       });
       setAnalytics(analyticsRes.data);
     } catch (err) {
