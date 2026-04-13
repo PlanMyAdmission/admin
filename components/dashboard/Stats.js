@@ -87,7 +87,7 @@ export default function Stats({ stats, leads = [] }) {
     },
     {
       label: "Active Leads",
-      value: fmtNumber(leads.length),
+      value: fmtNumber(stats?.total_active_leads),
       sub: "Leads with captured user info",
       icon: Bot,
       accent: "bg-violet-50 text-violet-500",
