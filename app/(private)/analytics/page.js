@@ -325,7 +325,7 @@ export default function AnalyticsPage() {
                 Lead Status Distribution
               </p>
               <p className="text-2xl font-bold text-[#111111] mb-5">
-                {fmtNumber(leads.length)}
+                {fmtNumber(s?.active_leads)}
               </p>
               {leadStatusData.length > 0 ? (
                 <div className="flex flex-col sm:flex-row items-center gap-6">
