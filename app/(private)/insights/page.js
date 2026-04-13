@@ -82,11 +82,6 @@ function QuestionCard({ items, icon: Icon, iconColor, title, badge }) {
                     {item.description}
                   </p>
                 )}
-                {item.count != null && (
-                  <span className="inline-block mt-1.5 text-xs text-[#aaaaaa]">
-                    ~{item.count} times
-                  </span>
-                )}
                 {item.sample_messages?.length > 0 && (
                   <div className="mt-2 space-y-1">
                     {item.sample_messages.map((msg, j) => (
