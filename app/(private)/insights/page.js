@@ -128,14 +128,17 @@ export default function InsightsPage() {
   const [reports, setReports] = useState([]);
   const [activeIdx, setActiveIdx] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [keywordData, setKeywordData] = useState(null);
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await apiClient.get(DASHBOARD_ROUTES.insights, {
-        params: { limit: 20 },
-      });
-      setReports(res.data?.data || []);
+      const [insightsRes, keywordsRes] = await Promise.all([
+        apiClient.get(DASHBOARD_ROUTES.insights, { params: { limit: 20 } }),
+        apiClient.get(DASHBOARD_ROUTES.keywords, { params: { limit: 1 } }),
+      ]);
+      setReports(insightsRes.data?.data || []);
+      setKeywordData(keywordsRes.data?.current || null);
     } catch (err) {
       console.error("Failed to load insights", err);
     } finally {
@@ -252,6 +255,54 @@ export default function InsightsPage() {
             <p className="text-xs text-[#aaaaaa] mt-3">
               Based on {report.chats_analyzed} conversations analyzed
             </p>
+            {keywordData && (
+              <div className="mb-6 rounded-xl border border-[#e5e5e5] bg-white overflow-hidden">
+                <div className="px-5 py-4 border-b border-[#f0f0f0]">
+                  <h3 className="text-sm font-semibold text-[#111111]">
+                    Keyword Cloud
+                  </h3>
+                  <p className="text-xs text-[#888888] mt-1">
+                    Most common topics from{" "}
+                    {keywordData.messages_analyzed.toLocaleString()} user
+                    messages
+                  </p>
+                </div>
+                <div className="px-5 py-6">
+                  <div className="flex flex-wrap gap-3 justify-center items-center min-h-[200px]">
+                    {(keywordData.keywords || [])
+                      .slice(0, 60)
+                      .map((kw, idx) => {
+                        const maxCount = keywordData.keywords[0]?.count || 1;
+                        const minCount =
+                          keywordData.keywords[keywordData.keywords.length - 1]
+                            ?.count || 1;
+                        const normalized =
+                          (kw.count - minCount) / (maxCount - minCount || 1);
+                        const fontSize = 12 + normalized * 24;
+                        const intensity = Math.floor(kw.weight * 255);
+                        const gray = 255 - intensity;
+                        const color = `rgb(${gray}, ${gray}, ${gray})`;
+
+                        return (
+                          <span
+                            key={idx}
+                            style={{
+                              fontSize: `${fontSize}px`,
+                              color: color,
+                              fontWeight:
+                                kw.count > maxCount * 0.7 ? "600" : "400",
+                            }}
+                            className="hover:text-black transition-colors cursor-default"
+                            title={`${kw.word}: ${kw.count} occurrences`}
+                          >
+                            {kw.word}
+                          </span>
+                        );
+                      })}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         )}
 
