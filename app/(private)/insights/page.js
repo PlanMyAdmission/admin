@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import apiClient from "@/lib/api";
 import { DASHBOARD_ROUTES } from "@/lib/dashboardRoutes";
 import Header from "@/components/layout/Header";
+import KeywordCloud from "@/components/dashboard/KeywordCloud";
 import {
   MessageSquare,
   AlertTriangle,
@@ -268,38 +269,7 @@ export default function InsightsPage() {
                   </p>
                 </div>
                 <div className="px-5 py-6">
-                  <div className="flex flex-wrap gap-3 justify-center items-center min-h-[200px]">
-                    {(keywordData.keywords || [])
-                      .slice(0, 60)
-                      .map((kw, idx) => {
-                        const maxCount = keywordData.keywords[0]?.count || 1;
-                        const minCount =
-                          keywordData.keywords[keywordData.keywords.length - 1]
-                            ?.count || 1;
-                        const normalized =
-                          (kw.count - minCount) / (maxCount - minCount || 1);
-                        const fontSize = 12 + normalized * 24;
-                        const intensity = Math.floor(kw.weight * 255);
-                        const gray = 255 - intensity;
-                        const color = `rgb(${gray}, ${gray}, ${gray})`;
-
-                        return (
-                          <span
-                            key={idx}
-                            style={{
-                              fontSize: `${fontSize}px`,
-                              color: color,
-                              fontWeight:
-                                kw.count > maxCount * 0.7 ? "600" : "400",
-                            }}
-                            className="hover:text-black transition-colors cursor-default"
-                            title={`${kw.word}: ${kw.count} occurrences`}
-                          >
-                            {kw.word}
-                          </span>
-                        );
-                      })}
-                  </div>
+                  <KeywordCloud keywords={keywordData.keywords || []} />
                 </div>
               </div>
             )}
