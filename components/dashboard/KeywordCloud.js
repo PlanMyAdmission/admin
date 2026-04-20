@@ -18,20 +18,29 @@ function getShade(weight) {
 function buildWords(keywords, width) {
   const list = (keywords || []).slice(0, MAX_WORDS);
   const maxCount = list[0]?.count || 1;
-  const minCount = list[list.length - 1]?.count || 1;
-  const minFont = width < 480 ? 14 : 16;
-  const maxFont = width < 480 ? 32 : width < 900 ? 42 : 52;
+  const wordDensityScale = clamp(
+    Math.sqrt(28 / Math.max(list.length, 28)),
+    0.72,
+    1,
+  );
+  const baseMinFont = width < 480 ? 11 : 12;
+  const baseMaxFont = width < 480 ? 22 : width < 900 ? 28 : 34;
+  const minFont = Math.max(10, Math.round(baseMinFont * wordDensityScale));
+  const maxFont = Math.max(
+    minFont + 8,
+    Math.round(baseMaxFont * wordDensityScale),
+  );
 
   return list.map((keyword, index) => {
-    const spread = maxCount - minCount || 1;
-    const normalized = (keyword.count - minCount) / spread;
+    const normalizedWeight = clamp(keyword.weight ?? keyword.count ?? 0, 0, 1);
+    const scaledWeight = Math.pow(normalizedWeight, 1.35);
 
     return {
       text: keyword.word,
       count: keyword.count,
-      weight: keyword.weight ?? normalized,
+      weight: normalizedWeight,
       fontSize: clamp(
-        minFont + normalized * (maxFont - minFont),
+        minFont + scaledWeight * (maxFont - minFont),
         minFont,
         maxFont,
       ),
