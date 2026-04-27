@@ -98,61 +98,62 @@ export default function EnquiriesPage() {
       </div>
 
       <div className={s.tableCard}>
-        <table className={s.table}>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Name</th>
-              <th>Mobile</th>
-              <th>Test Drive</th>
-              <th>Query</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {loading && enquiries.length === 0 ? (
-              Array.from({ length: 10 }).map((_, i) => (
-                <tr key={i}>
-                  {[110, 100, 100, 60, 180, 70].map((w, j) => (
-                    <td key={j}>
-                      <div className={s.skeleton} style={{ width: w }} />
-                    </td>
-                  ))}
-                </tr>
-              ))
-            ) : enquiries.length === 0 ? (
+        <div className={s.tableScroll}>
+          <table className={s.table}>
+            <thead>
               <tr>
-                <td colSpan={6} className={s.empty}>
-                  No enquiries found
-                </td>
+                <th>Date</th>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Test Drive</th>
+                <th>Query</th>
+                <th>Status</th>
               </tr>
-            ) : (
-              enquiries.map((e) => (
-                <tr key={e.id}>
-                  <td className={s.dateCell}>{fmtDateTime(e.created_at)}</td>
-                  <td className={s.nameCell}>{e.first_name}</td>
-                  <td>{e.mobile_phone}</td>
-                  <td>
-                    {e.test_drive_required ? (
-                      <span className={s.testDriveYes}>Yes</span>
-                    ) : (
-                      <span className={s.textMuted}>No</span>
-                    )}
-                  </td>
-                  <td className={s.queryCell}>
-                    {e.query_requirement ?? (
-                      <span className={s.textMuted}>—</span>
-                    )}
-                  </td>
-                  <td>
-                    <StatusBadge status={e.status} />
+            </thead>
+            <tbody>
+              {loading && enquiries.length === 0 ? (
+                Array.from({ length: 10 }).map((_, i) => (
+                  <tr key={i}>
+                    {[110, 100, 100, 60, 180, 70].map((w, j) => (
+                      <td key={j}>
+                        <div className={s.skeleton} style={{ width: w }} />
+                      </td>
+                    ))}
+                  </tr>
+                ))
+              ) : enquiries.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className={s.empty}>
+                    No enquiries found
                   </td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-
+              ) : (
+                enquiries.map((e) => (
+                  <tr key={e.id}>
+                    <td className={s.dateCell}>{fmtDateTime(e.createdAt)}</td>
+                    <td className={s.nameCell}>{e.first_name}</td>
+                    <td>{e.mobile_phone}</td>
+                    <td>
+                      {e.test_drive_required ? (
+                        <span className={s.testDriveYes}>Yes</span>
+                      ) : (
+                        <span className={s.textMuted}>No</span>
+                      )}
+                    </td>
+                    <td className={s.queryCell}>
+                      {e.query_requirement ?? (
+                        <span className={s.textMuted}>—</span>
+                      )}
+                    </td>
+                    <td>
+                      <StatusBadge status={e.status} />
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
         {hasMore && (
           <div className={s.footer}>
             <button

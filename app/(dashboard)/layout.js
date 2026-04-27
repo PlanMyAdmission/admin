@@ -79,6 +79,14 @@ export default function DashboardLayout({ children }) {
         </div>
       </aside>
 
+      {sidebarOpen && (
+        <div
+          className={s.sidebarOverlay}
+          onClick={() => setSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       <div className={s.main}>
         <header className={s.topbar}>
           <div className={s.topbarLeft}>

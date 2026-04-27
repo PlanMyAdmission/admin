@@ -102,82 +102,84 @@ export default function SessionsPage() {
       </div>
 
       <div className={s.tableCard}>
-        <table className={s.table}>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Channel</th>
-              <th>Messages</th>
-              <th>Rating</th>
-              <th>User</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {loading && chats.length === 0 ? (
-              Array.from({ length: 10 }).map((_, i) => (
-                <tr key={i}>
-                  {[130, 70, 40, 80, 150, 20].map((w, j) => (
-                    <td key={j}>
-                      <div className={s.skeleton} style={{ width: w }} />
-                    </td>
-                  ))}
-                </tr>
-              ))
-            ) : chats.length === 0 ? (
+        <div className={s.tableScroll}>
+          <table className={s.table}>
+            <thead>
               <tr>
-                <td colSpan={6} className={s.empty}>
-                  No sessions found
-                </td>
+                <th>Date</th>
+                <th>Channel</th>
+                <th>Messages</th>
+                <th>Rating</th>
+                <th>User</th>
+                <th></th>
               </tr>
-            ) : (
-              chats.map((c) => (
-                <tr
-                  key={c.id}
-                  className={s.row}
-                  onClick={() =>
-                    router.push(`/sessions/${c.id}?agent=${agentId}`)
-                  }
-                >
-                  <td className={s.dateCell}>
-                    {fmtDateTime(c.created_at, {
-                      day: "numeric",
-                      month: "short",
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })}
-                  </td>
-                  <td>
-                    <span
-                      className={`${s.badge} ${c.channel === "voice" ? s.badgeVoice : s.badgeWeb}`}
-                    >
-                      {c.channel === "voice" ? (
-                        <Phone size={10} />
-                      ) : (
-                        <MessageSquare size={10} />
-                      )}
-                      {c.channel}
-                    </span>
-                  </td>
-                  <td>{c.user_message_count}</td>
-                  <td>
-                    <StarRating rating={c.rating} />
-                  </td>
-                  <td className={s.userCell}>
-                    {c.phone_number ??
-                      c.user_info?.name ??
-                      c.user_info?.email ?? (
-                        <span className={s.textMuted}>Anonymous</span>
-                      )}
-                  </td>
-                  <td>
-                    <ChevronRight size={14} className={s.chevron} />
+            </thead>
+            <tbody>
+              {loading && chats.length === 0 ? (
+                Array.from({ length: 10 }).map((_, i) => (
+                  <tr key={i}>
+                    {[130, 70, 40, 80, 150, 20].map((w, j) => (
+                      <td key={j}>
+                        <div className={s.skeleton} style={{ width: w }} />
+                      </td>
+                    ))}
+                  </tr>
+                ))
+              ) : chats.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className={s.empty}>
+                    No sessions found
                   </td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+              ) : (
+                chats.map((c) => (
+                  <tr
+                    key={c.id}
+                    className={s.row}
+                    onClick={() =>
+                      router.push(`/sessions/${c.id}?agent=${agentId}`)
+                    }
+                  >
+                    <td className={s.dateCell}>
+                      {fmtDateTime(c.created_at, {
+                        day: "numeric",
+                        month: "short",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </td>
+                    <td>
+                      <span
+                        className={`${s.badge} ${c.channel === "voice" ? s.badgeVoice : s.badgeWeb}`}
+                      >
+                        {c.channel === "voice" ? (
+                          <Phone size={10} />
+                        ) : (
+                          <MessageSquare size={10} />
+                        )}
+                        {c.channel}
+                      </span>
+                    </td>
+                    <td>{c.user_message_count}</td>
+                    <td>
+                      <StarRating rating={c.rating} />
+                    </td>
+                    <td className={s.userCell}>
+                      {c.phone_number ??
+                        c.user_info?.name ??
+                        c.user_info?.email ?? (
+                          <span className={s.textMuted}>Anonymous</span>
+                        )}
+                    </td>
+                    <td>
+                      <ChevronRight size={14} className={s.chevron} />
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
         {hasMore && (
           <div className={s.footer}>
             <button

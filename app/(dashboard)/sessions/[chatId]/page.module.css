@@ -221,7 +221,9 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
 }
 
 .table {
@@ -318,4 +320,61 @@
   );
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
+}
+
+@media (max-width: 700px) {
+  .tableCard {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table {
+    min-width: 520px;
+  }
+
+  .bubble {
+    max-width: 90%;
+  }
+
+  .pre {
+    max-width: 220px;
+  }
+
+  .tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0;
+  }
+
+  .tab {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 400px) {
+  .bubble {
+    max-width: 95%;
+  }
+
+  .pre {
+    max-width: calc(100vw - 96px);
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .meta {
+    gap: 8px;
+  }
+
+  .metaItem,
+  .metaRating,
+  .ratingComment {
+    font-size: 12px;
+  }
 }

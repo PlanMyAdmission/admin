@@ -36,6 +36,13 @@
   overflow: hidden;
 }
 
+.tableScroll {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .table {
   width: 100%;
   border-collapse: collapse;
@@ -162,9 +169,8 @@
 }
 
 @media (max-width: 700px) {
-  .tableCard {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+  .tableScroll {
+    min-width: 0;
   }
 
   .table {
@@ -188,6 +194,7 @@
 
   .select {
     width: 100%;
+    min-width: 0;
   }
 }
 

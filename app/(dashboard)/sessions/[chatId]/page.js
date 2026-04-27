@@ -273,9 +273,7 @@ export default function ChatDetailPage() {
                       <span className={s.muted}>—</span>
                     )}
                   </td>
-                  <td className={s.muted}>
-                    {new Date(e.created_at).toLocaleTimeString()}
-                  </td>
+                  <td className={s.muted}>{fmtTime(e.created_at)}</td>
                 </tr>
               ))}
             </tbody>

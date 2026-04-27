@@ -79,6 +79,32 @@
   }
 }
 
+@media (max-width: 480px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .presets {
+    flex-wrap: wrap;
+  }
+
+  .presetBtn {
+    flex: 1;
+    text-align: center;
+    min-width: 0;
+  }
+
+  .table {
+    min-width: 360px;
+  }
+}
+
 .summaryCard {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -139,7 +165,9 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 .tableHeader {
