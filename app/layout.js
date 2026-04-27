@@ -1,20 +1,38 @@
-import { Inter } from "next/font/google";
+import { Oswald, Space_Grotesk } from "next/font/google";
+import { AuthProvider } from "@/lib/auth-context";
 import "./globals.css";
 
-const inter = Inter({
+const oswald = Oswald({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-oswald",
+  weight: ["400", "600", "700"],
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  weight: ["300", "400", "500", "600"],
 });
 
 export const metadata = {
-  title: "Admin Dashboard",
-  description: "Admin dashboard for managing bots",
+  title: {
+    template: "%s — DigiIQ Admin",
+    default: "DigiIQ Admin",
+  },
+  description: "Intelligent Agent Platform for Mahindra Electric.",
+  robots: { index: false, follow: false },
+  openGraph: {
+    siteName: "DigiIQ Admin",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="bg-white text-foreground">{children}</body>
+    <html lang="en" className={`${oswald.variable} ${spaceGrotesk.variable}`}>
+      <body>
+        <AuthProvider>{children}</AuthProvider>
+      </body>
     </html>
   );
 }
