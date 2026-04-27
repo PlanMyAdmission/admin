@@ -5,7 +5,7 @@ import { useParams, useSearchParams, useRouter } from "next/navigation";
 import { ArrowLeft, Phone, MessageSquare, Star } from "lucide-react";
 import { analyticsService } from "@/services/analytics.service";
 import { useApi } from "@/lib/api";
-import { fmtDateTime, fmtTime } from "@/lib/fmt";
+import { fmtDateTime, fmtTime, fmtMs } from "@/lib/fmt";
 import s from "./page.module.css";
 
 function Tab({ active, onClick, children }) {
@@ -227,9 +227,7 @@ export default function ChatDetailPage() {
                     <td>
                       <span className={s.eventTag}>{e.event_type}</span>
                     </td>
-                    <td>
-                      {e.duration_ms != null ? `${e.duration_ms}ms` : "—"}
-                    </td>
+                    <td>{fmtMs(e.duration_ms)}</td>
                     <td>
                       {e.payload ? (
                         <pre className={s.pre}>

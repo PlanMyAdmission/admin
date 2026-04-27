@@ -14,15 +14,20 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["300", "400", "500", "600"],
 });
 
+const ADMIN_DESCRIPTION =
+  "DigiIQ Admin for Mahindra Electric — manage the AI assistant, review live chat and voice sessions, track enquiries and monitor real-time performance analytics from a single dashboard.";
+
 export const metadata = {
   title: {
     template: "%s — DigiIQ Admin",
-    default: "DigiIQ Admin",
+    default: "DigiIQ Admin — Mahindra Electric",
   },
-  description: "Intelligent Agent Platform for Mahindra Electric.",
+  description: ADMIN_DESCRIPTION,
   robots: { index: false, follow: false },
   openGraph: {
     siteName: "DigiIQ Admin",
+    title: "DigiIQ Admin — Mahindra Electric",
+    description: ADMIN_DESCRIPTION,
     type: "website",
   },
 };

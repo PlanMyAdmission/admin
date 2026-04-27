@@ -18,6 +18,7 @@ import {
 import { analyticsService } from "@/services/analytics.service";
 import { agentService } from "@/services/agent.service";
 import { useApi } from "@/lib/api";
+import { fmtDate, fmtMs } from "@/lib/fmt";
 import s from "./page.module.css";
 
 const C = {
@@ -43,20 +44,6 @@ const TT = {
   labelStyle: { color: "#f0f0f2", marginBottom: 4 },
   cursor: { stroke: "rgba(255,255,255,0.08)" },
 };
-
-function fmtDate(d) {
-  if (!d) return "";
-  return new Date(String(d)).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-  });
-}
-
-function fmtMs(ms) {
-  if (ms == null) return "—";
-  if (ms >= 1000) return `${(ms / 1000).toFixed(1)}s`;
-  return `${Math.round(ms)}ms`;
-}
 
 function Sk({ w = 80, h = 14 }) {
   return <div className={s.skeleton} style={{ width: w, height: h }} />;
