@@ -6,6 +6,7 @@ import { MessageSquare, Phone, ChevronRight } from "lucide-react";
 import { analyticsService } from "@/services/analytics.service";
 import { agentService } from "@/services/agent.service";
 import { useApi } from "@/lib/api";
+import { fmtDateTime } from "@/lib/fmt";
 import s from "./page.module.css";
 
 function StarRating({ rating }) {
@@ -139,7 +140,7 @@ export default function SessionsPage() {
                   }
                 >
                   <td className={s.dateCell}>
-                    {new Date(c.created_at).toLocaleString("en-GB", {
+                    {fmtDateTime(c.created_at, {
                       day: "numeric",
                       month: "short",
                       hour: "2-digit",

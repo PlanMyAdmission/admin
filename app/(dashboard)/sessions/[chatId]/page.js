@@ -5,6 +5,7 @@ import { useParams, useSearchParams, useRouter } from "next/navigation";
 import { ArrowLeft, Phone, MessageSquare, Star } from "lucide-react";
 import { analyticsService } from "@/services/analytics.service";
 import { useApi } from "@/lib/api";
+import { fmtDateTime, fmtTime } from "@/lib/fmt";
 import s from "./page.module.css";
 
 function Tab({ active, onClick, children }) {
@@ -127,15 +128,7 @@ export default function ChatDetailPage() {
               )}
               {ch}
             </span>
-            <span className={s.metaItem}>
-              {new Date(detail.created_at).toLocaleString("en-GB", {
-                day: "numeric",
-                month: "short",
-                year: "numeric",
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
-            </span>
+            <span className={s.metaItem}>{fmtDateTime(detail.created_at)}</span>
             <span className={s.metaItem}>{detail.message_count} messages</span>
             {detail.rating != null && (
               <span className={s.metaRating}>
@@ -246,9 +239,7 @@ export default function ChatDetailPage() {
                         <span className={s.muted}>—</span>
                       )}
                     </td>
-                    <td className={s.muted}>
-                      {new Date(e.created_at).toLocaleTimeString()}
-                    </td>
+                    <td className={s.muted}>{fmtTime(e.created_at)}</td>
                   </tr>
                 ))
               )}

@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { CheckCircle, XCircle, Clock } from "lucide-react";
 import { enquiryService } from "@/services/enquiry.service";
 import { useApi } from "@/lib/api";
+import { fmtDateTime } from "@/lib/fmt";
 import s from "./page.module.css";
 
 const STATUS_OPTS = [
@@ -128,15 +129,7 @@ export default function EnquiriesPage() {
             ) : (
               enquiries.map((e) => (
                 <tr key={e.id}>
-                  <td className={s.dateCell}>
-                    {new Date(e.created_at).toLocaleString("en-GB", {
-                      day: "numeric",
-                      month: "short",
-                      year: "numeric",
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })}
-                  </td>
+                  <td className={s.dateCell}>{fmtDateTime(e.created_at)}</td>
                   <td className={s.nameCell}>{e.first_name}</td>
                   <td>{e.mobile_phone}</td>
                   <td>
