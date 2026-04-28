@@ -1,6 +1,6 @@
 import s from "./loading.module.css";
 
-export default function EnquiriesLoading() {
+export default function LeadsLoading() {
   return (
     <div className={s.page}>
       <div className={s.controls}>
@@ -10,11 +10,11 @@ export default function EnquiriesLoading() {
         {Array.from({ length: 12 }).map((_, i) => (
           <div key={i} className={s.row}>
             <div className={s.sk} style={{ width: 130 }} />
+            <div className={s.sk} style={{ width: 110 }} />
             <div className={s.sk} style={{ width: 90 }} />
             <div className={s.sk} style={{ width: 90 }} />
-            <div className={s.sk} style={{ width: 40 }} />
-            <div className={s.sk} style={{ width: 180 }} />
             <div className={s.sk} style={{ width: 60 }} />
+            <div className={s.sk} style={{ width: 70 }} />
           </div>
         ))}
       </div>

@@ -8,6 +8,7 @@ import {
   BarChart2,
   MessageSquare,
   ClipboardList,
+  FileText,
   LogOut,
   Menu,
 } from "lucide-react";
@@ -17,7 +18,8 @@ import s from "./layout.module.css";
 const NAV = [
   { label: "Dashboard", href: "/dashboard", icon: BarChart2 },
   { label: "Sessions", href: "/sessions", icon: MessageSquare },
-  { label: "Enquiries", href: "/enquiries", icon: ClipboardList },
+  { label: "Leads", href: "/leads", icon: ClipboardList },
+  { label: "Blogs", href: "/blogs", icon: FileText },
 ];
 
 export default function DashboardLayout({ children }) {
@@ -45,7 +47,7 @@ export default function DashboardLayout({ children }) {
         <div className={s.sidebarLogo}>
           <Image
             src="/logos/digiiq-logo.png"
-            alt="DigiIQ"
+            alt="PlanMyAdmission"
             width={160}
             height={28}
             style={{ height: "28px", width: "auto" }}
@@ -68,14 +70,7 @@ export default function DashboardLayout({ children }) {
           })}
         </nav>
         <div className={s.sidebarFooter}>
-          <Image
-            src="/mnm.png"
-            alt="Mahindra"
-            width={80}
-            height={18}
-            style={{ height: "18px", width: "auto" }}
-          />
-          <span className={s.sidebarFooterText}>Mahindra Electric</span>
+          <span className={s.sidebarFooterText}>PlanMyAdmission</span>
         </div>
       </aside>
 

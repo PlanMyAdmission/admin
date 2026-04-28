@@ -58,7 +58,7 @@ export default function LoginPage() {
         <div className={s.bp}>
           <Image
             src="/logos/digiiq-logo.png"
-            alt="DigiIQ"
+            alt="PlanMyAdmission"
             width={160}
             height={28}
             className={s.brandLogo}
@@ -71,21 +71,11 @@ export default function LoginPage() {
             <br />
             <span className={s.brandAccent}>Agent Platform</span>
             <br />
-            for Mahindra
+            for Higher Ed
           </h2>
         </div>
         <div className={`${s.bp} ${s.brandFooterRow}`}>
-          <Image
-            src="/mnm.png"
-            alt="Mahindra"
-            width={80}
-            height={18}
-            className={s.mnmLogo}
-            style={{ height: "18px", width: "auto" }}
-          />
-          <span className={s.brandFooterText}>
-            Mahindra &amp; Mahindra Ltd.
-          </span>
+          <span className={s.brandFooterText}>PlanMyAdmission</span>
         </div>
       </aside>
 
@@ -94,7 +84,7 @@ export default function LoginPage() {
           <div className={s.mobileLogo} aria-hidden="true">
             <Image
               src="/logos/digiiq-logo.png"
-              alt="DigiIQ"
+              alt="PlanMyAdmission"
               width={160}
               height={28}
               className={s.brandLogo}
@@ -118,7 +108,7 @@ export default function LoginPage() {
                   id="email"
                   type="email"
                   className={s.input}
-                  placeholder="you@mahindra.com"
+                  placeholder="you@planmyadmission.com"
                   autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}

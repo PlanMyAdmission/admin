@@ -1,4 +1,4 @@
-export const enquiryService = (apiFetch) => ({
+export const leadService = (apiFetch) => ({
   list: (params) => {
     const qs = params
       ? "?" +
@@ -8,6 +8,6 @@ export const enquiryService = (apiFetch) => ({
           ),
         )
       : "";
-    return apiFetch(`/enquiry${qs}`).then((r) => r.json());
+    return apiFetch(`/lead${qs}`).then((r) => r.json());
   },
 });

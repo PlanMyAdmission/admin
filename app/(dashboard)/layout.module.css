@@ -59,7 +59,7 @@
 .navItemActive {
   color: var(--purple-light);
   border-left-color: var(--purple);
-  background: rgba(155, 140, 239, 0.08);
+  background: rgba(244, 0, 118, 0.08);
   font-weight: 600;
 }
 
@@ -160,7 +160,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--purple-dark), #4a3fa0);
+  background: linear-gradient(135deg, var(--purple-dark), #8b004a);
   display: flex;
   align-items: center;
   justify-content: center;

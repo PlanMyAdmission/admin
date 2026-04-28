@@ -78,7 +78,7 @@ export default function SessionsPage() {
     if (!agentId) return;
     const fetchSessions = () => load(agentId, channel, null);
     fetchSessions();
-  }, [agentId, channel]);
+  }, [agentId, channel, load]);
 
   return (
     <div className={s.page}>

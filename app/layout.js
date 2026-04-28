@@ -15,18 +15,18 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 const ADMIN_DESCRIPTION =
-  "DigiIQ Admin for Mahindra Electric — manage the AI assistant, review live chat and voice sessions, track enquiries and monitor real-time performance analytics from a single dashboard.";
+  "PlanMyAdmission Admin — manage leads, review AI sessions, track blogs, and monitor real-time analytics from a single dashboard.";
 
 export const metadata = {
   title: {
-    template: "%s — DigiIQ Admin",
-    default: "DigiIQ Admin — Mahindra Electric",
+    template: "%s — PMA Admin",
+    default: "PMA Admin — PlanMyAdmission",
   },
   description: ADMIN_DESCRIPTION,
   robots: { index: false, follow: false },
   openGraph: {
-    siteName: "DigiIQ Admin",
-    title: "DigiIQ Admin — Mahindra Electric",
+    siteName: "PMA Admin",
+    title: "PMA Admin — PlanMyAdmission",
     description: ADMIN_DESCRIPTION,
     type: "website",
   },

@@ -23,7 +23,7 @@ import { fmtDate, fmtMs } from "@/lib/fmt";
 import s from "./page.module.css";
 
 const C = {
-  purple: "#9b8cef",
+  purple: "#f40076",
   yellow: "#fbbf24",
   green: "#4ade80",
   red: "#f87171",
