@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { CheckCircle, XCircle, Clock, Eye, Info } from "lucide-react";
 import { enquiryService } from "@/services/enquiry.service";
 import { useApi } from "@/lib/api";
@@ -49,14 +49,42 @@ function StatusBadge({ status }) {
 }
 
 function InfoTip({ text }) {
+  const btnRef = useRef(null);
+  const [pos, setPos] = useState(null);
+
+  const show = () => {
+    const rect = btnRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const gap = 10;
+    const width = Math.min(300, window.innerWidth - 24);
+    const left = Math.min(
+      Math.max(12, rect.left + rect.width / 2 - width / 2),
+      window.innerWidth - width - 12,
+    );
+    setPos({ top: rect.bottom + gap, left, width });
+  };
+
+  const hide = () => setPos(null);
+
   return (
     <span className={s.infoWrap}>
-      <button type="button" className={s.infoBtn} aria-label={text}>
+      <button
+        ref={btnRef}
+        type="button"
+        className={s.infoBtn}
+        aria-label={text}
+        onMouseEnter={show}
+        onMouseLeave={hide}
+        onFocus={show}
+        onBlur={hide}
+      >
         <Info size={12} />
       </button>
-      <span className={s.infoTooltip} role="tooltip">
-        {text}
-      </span>
+      {pos && (
+        <span className={s.infoTooltip} role="tooltip" style={pos}>
+          {text}
+        </span>
+      )}
     </span>
   );
 }
