@@ -22,6 +22,11 @@
   gap: 16px;
 }
 
+.listTopbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .tableCard {
   background: var(--surface);
   border: 1px solid var(--border);

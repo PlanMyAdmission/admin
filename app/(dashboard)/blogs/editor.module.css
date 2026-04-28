@@ -2,7 +2,6 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  max-width: 860px;
 }
 
 .topbar {
@@ -27,7 +26,9 @@
   font-size: 13px;
   cursor: pointer;
   text-decoration: none;
-  transition: color 0.15s, border-color 0.15s;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
 }
 
 .backBtn:hover {
@@ -51,7 +52,9 @@
   font-family: var(--font-space-grotesk, "Space Grotesk", sans-serif);
   font-size: 13px;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
 }
 
 .deleteBtn:hover:not(:disabled) {
@@ -75,7 +78,9 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.15s, transform 0.1s;
+  transition:
+    opacity 0.15s,
+    transform 0.1s;
 }
 
 .saveBtn:hover:not(:disabled) {
@@ -206,7 +211,9 @@
   border: 1px solid var(--border);
   border-radius: 11px;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
 }
 
 .toggleSlider::before {
@@ -218,7 +225,9 @@
   top: 2px;
   background: var(--text-muted);
   border-radius: 50%;
-  transition: transform 0.2s, background 0.2s;
+  transition:
+    transform 0.2s,
+    background 0.2s;
 }
 
 .toggle input:checked + .toggleSlider {
@@ -287,7 +296,9 @@
   font-family: var(--font-space-grotesk, "Space Grotesk", sans-serif);
   font-size: 12px;
   cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
 }
 
 .uploadBtn:hover:not(:disabled) {

@@ -4,21 +4,12 @@ import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  BarChart2,
-  MessageSquare,
-  ClipboardList,
-  FileText,
-  LogOut,
-  Menu,
-} from "lucide-react";
+import { ClipboardList, FileText, LogOut, Menu } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import s from "./layout.module.css";
 
 const NAV = [
-  { label: "Dashboard", href: "/dashboard", icon: BarChart2 },
-  { label: "Sessions", href: "/sessions", icon: MessageSquare },
-  { label: "Leads", href: "/leads", icon: ClipboardList },
+  { label: "Leads", href: "/dashboard", icon: ClipboardList },
   { label: "Blogs", href: "/blogs", icon: FileText },
 ];
 
