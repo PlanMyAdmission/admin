@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { Info } from "lucide-react";
 import {
   AreaChart,
   Area,
@@ -45,8 +46,56 @@ const TT = {
   cursor: { stroke: "rgba(255,255,255,0.08)" },
 };
 
+const DATA_START_NOTE =
+  "Some counts are available from April 28, 2026 onward because this data started being recorded recently.";
+
+const SUMMARY_CARDS = [
+  {
+    label: "Total Chats",
+    key: "total_chats",
+    help: `Unique chat records in the selected date range. ${DATA_START_NOTE}`,
+  },
+  {
+    label: "Total Sessions",
+    key: "total_sessions",
+    help: `Total conversations/sessions in the selected date range, including recurring visits. If the same user comes back multiple times, each visit is counted. ${DATA_START_NOTE}`,
+  },
+  {
+    label: "Avg First Token",
+    key: "avg_first_token",
+    help: "Average time from user input to the first generated text token for responses in the selected date range.",
+  },
+  {
+    label: "Avg VDB Search",
+    key: "avg_vdb_search",
+    help: "Average time spent searching the vector database before generating an answer in the selected date range.",
+  },
+];
+
 function Sk({ w = 80, h = 14 }) {
   return <div className={s.skeleton} style={{ width: w, height: h }} />;
+}
+
+function InfoTip({ text }) {
+  return (
+    <span className={s.infoWrap}>
+      <button type="button" className={s.infoBtn} aria-label={text}>
+        <Info size={12} />
+      </button>
+      <span className={s.infoTooltip} role="tooltip">
+        {text}
+      </span>
+    </span>
+  );
+}
+
+function TitleWithInfo({ children, help, className }) {
+  return (
+    <div className={`${s.titleWithInfo}${className ? " " + className : ""}`}>
+      <span>{children}</span>
+      <InfoTip text={help} />
+    </div>
+  );
 }
 
 export default function DashboardPage() {
@@ -157,27 +206,37 @@ export default function DashboardPage() {
       </div>
 
       <div className={s.summaryGrid}>
-        {[
-          { label: "Total Chats", val: vol?.total_chats },
-          { label: "Total Sessions", val: vol?.total_sessions },
-          {
-            label: "Avg First Token",
-            val: fmtMs(lat?.avg_first_text_token_ms),
-          },
-          { label: "Avg VDB Search", val: fmtMs(lat?.avg_vdb_search_ms) },
-        ].map(({ label, val }) => (
-          <div key={label} className={s.summaryCard}>
-            <span className={s.summaryLabel}>{label}</span>
-            <span className={s.summaryValue}>
-              {loading ? <Sk w={56} h={26} /> : (val ?? "—")}
-            </span>
-          </div>
-        ))}
+        {SUMMARY_CARDS.map(({ label, key, help }) => {
+          const val =
+            key === "total_chats"
+              ? vol?.total_chats
+              : key === "total_sessions"
+                ? vol?.total_sessions
+                : key === "avg_first_token"
+                  ? fmtMs(lat?.avg_first_text_token_ms)
+                  : fmtMs(lat?.avg_vdb_search_ms);
+
+          return (
+            <div key={label} className={s.summaryCard}>
+              <TitleWithInfo className={s.summaryLabel} help={help}>
+                {label}
+              </TitleWithInfo>
+              <span className={s.summaryValue}>
+                {loading ? <Sk w={56} h={26} /> : (val ?? "—")}
+              </span>
+            </div>
+          );
+        })}
       </div>
 
       <div className={s.chartsGrid}>
         <div className={s.chartCard}>
-          <div className={s.chartTitle}>Chats Over Time</div>
+          <TitleWithInfo
+            className={s.chartTitle}
+            help={`Unique chat records grouped by the selected time interval. ${DATA_START_NOTE}`}
+          >
+            Chats Over Time
+          </TitleWithInfo>
           <ResponsiveContainer width="100%" height={220}>
             <AreaChart
               data={series?.chats ?? []}
@@ -221,7 +280,12 @@ export default function DashboardPage() {
         </div>
 
         <div className={s.chartCard}>
-          <div className={s.chartTitle}>Sessions by Channel</div>
+          <TitleWithInfo
+            className={s.chartTitle}
+            help={`Conversation/session counts split by web and voice. Recurring visits by the same user are counted as separate sessions. ${DATA_START_NOTE}`}
+          >
+            Sessions by Channel
+          </TitleWithInfo>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart
               data={series?.sessions ?? []}
@@ -269,7 +333,12 @@ export default function DashboardPage() {
         </div>
 
         <div className={s.chartCard}>
-          <div className={s.chartTitle}>Avg Session Duration</div>
+          <TitleWithInfo
+            className={s.chartTitle}
+            help="Average connected session duration for the selected date range and time interval."
+          >
+            Avg Session Duration
+          </TitleWithInfo>
           <ResponsiveContainer width="100%" height={220}>
             <LineChart
               data={durationData}
@@ -311,7 +380,12 @@ export default function DashboardPage() {
         </div>
 
         <div className={s.chartCard}>
-          <div className={s.chartTitle}>Response Times</div>
+          <TitleWithInfo
+            className={s.chartTitle}
+            help="Average backend timings for first text token, first audio chunk, and vector database search."
+          >
+            Response Times
+          </TitleWithInfo>
           <ResponsiveContainer width="100%" height={220}>
             <LineChart
               data={series?.response_time ?? []}
@@ -379,7 +453,12 @@ export default function DashboardPage() {
       {tools.length > 0 && (
         <div className={s.tableCard}>
           <div className={s.tableHeader}>
-            <span className={s.tableTitle}>Tool Usage</span>
+            <TitleWithInfo
+              className={s.tableTitle}
+              help={`Counts and average duration for agent tool calls in the selected date range. ${DATA_START_NOTE}`}
+            >
+              Tool Usage
+            </TitleWithInfo>
           </div>
           <table className={s.table}>
             <thead>

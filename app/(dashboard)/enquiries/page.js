@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { CheckCircle, XCircle, Clock, Eye } from "lucide-react";
+import { CheckCircle, XCircle, Clock, Eye, Info } from "lucide-react";
 import { enquiryService } from "@/services/enquiry.service";
 import { useApi } from "@/lib/api";
 import { fmtDateTime } from "@/lib/fmt";
@@ -13,6 +13,9 @@ const STATUS_OPTS = [
   { value: "success", label: "Success" },
   { value: "failed", label: "Failed" },
 ];
+
+const DATA_START_NOTE =
+  "Enquiry records are available from April 28, 2026 onward because enquiry tracking started being recorded recently.";
 
 function StatusBadge({ status }) {
   const map = {
@@ -41,6 +44,19 @@ function StatusBadge({ status }) {
     <span className={`${s.badge} ${cls}`}>
       {icon}
       {label}
+    </span>
+  );
+}
+
+function InfoTip({ text }) {
+  return (
+    <span className={s.infoWrap}>
+      <button type="button" className={s.infoBtn} aria-label={text}>
+        <Info size={12} />
+      </button>
+      <span className={s.infoTooltip} role="tooltip">
+        {text}
+      </span>
     </span>
   );
 }
@@ -96,6 +112,10 @@ export default function EnquiriesPage() {
             </option>
           ))}
         </select>
+        <div className={s.dataNote}>
+          <InfoTip text={DATA_START_NOTE} />
+          <span>Data from April 28, 2026 onward</span>
+        </div>
       </div>
 
       <div className={s.tableCard}>
