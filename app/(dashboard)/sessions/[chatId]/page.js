@@ -38,6 +38,15 @@ function Bubble({ message: m }) {
   );
 }
 
+function displayUser(chat) {
+  const userInfo = chat?.user_info || {};
+  return (
+    [chat?.phone_number, userInfo.name, userInfo.phone, userInfo.email].find(
+      (value) => String(value || "").trim(),
+    ) || null
+  );
+}
+
 export default function ChatDetailPage() {
   const { chatId } = useParams();
   const searchParams = useSearchParams();
@@ -108,6 +117,7 @@ export default function ChatDetailPage() {
   }
 
   const ch = detail?.channel;
+  const userDisplay = displayUser(detail);
 
   return (
     <div className={s.page}>
@@ -141,9 +151,7 @@ export default function ChatDetailPage() {
                 )}
               </span>
             )}
-            {detail.phone_number && (
-              <span className={s.metaItem}>{detail.phone_number}</span>
-            )}
+            {userDisplay && <span className={s.metaItem}>{userDisplay}</span>}
           </div>
         )}
       </div>

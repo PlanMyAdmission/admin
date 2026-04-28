@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { CheckCircle, XCircle, Clock } from "lucide-react";
+import { CheckCircle, XCircle, Clock, Eye } from "lucide-react";
 import { enquiryService } from "@/services/enquiry.service";
 import { useApi } from "@/lib/api";
 import { fmtDateTime } from "@/lib/fmt";
@@ -49,6 +49,7 @@ export default function EnquiriesPage() {
   const { apiFetch } = useApi();
   const [status, setStatus] = useState("");
   const [enquiries, setEnquiries] = useState([]);
+  const [openQuery, setOpenQuery] = useState(null);
   const [hasMore, setHasMore] = useState(false);
   const [nextOffsetId, setNextOffsetId] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -141,7 +142,22 @@ export default function EnquiriesPage() {
                       )}
                     </td>
                     <td className={s.queryCell}>
-                      {e.query_requirement ?? (
+                      {e.query_requirement ? (
+                        <div className={s.queryWrap}>
+                          <span className={s.queryText}>
+                            {e.query_requirement}
+                          </span>
+                          <button
+                            type="button"
+                            className={s.iconBtn}
+                            title="Read full query"
+                            aria-label={`Read full query for ${e.first_name || "enquiry"}`}
+                            onClick={() => setOpenQuery(e)}
+                          >
+                            <Eye size={14} />
+                          </button>
+                        </div>
+                      ) : (
                         <span className={s.textMuted}>—</span>
                       )}
                     </td>
@@ -166,6 +182,41 @@ export default function EnquiriesPage() {
           </div>
         )}
       </div>
+      {openQuery && (
+        <div
+          className={s.modalBackdrop}
+          role="presentation"
+          onClick={() => setOpenQuery(null)}
+        >
+          <div
+            className={s.modal}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="query-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className={s.modalHeader}>
+              <div>
+                <h2 id="query-modal-title" className={s.modalTitle}>
+                  Enquiry Query
+                </h2>
+                <p className={s.modalMeta}>
+                  {openQuery.first_name || "Unknown"} ·{" "}
+                  {openQuery.mobile_phone || "No mobile"}
+                </p>
+              </div>
+              <button
+                type="button"
+                className={s.closeBtn}
+                onClick={() => setOpenQuery(null)}
+              >
+                Close
+              </button>
+            </div>
+            <div className={s.queryFull}>{openQuery.query_requirement}</div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

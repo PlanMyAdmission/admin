@@ -19,6 +19,15 @@ function StarRating({ rating }) {
   );
 }
 
+function displayUser(chat) {
+  const userInfo = chat?.user_info || {};
+  return (
+    [chat?.phone_number, userInfo.name, userInfo.phone, userInfo.email].find(
+      (value) => String(value || "").trim(),
+    ) || null
+  );
+}
+
 export default function SessionsPage() {
   const router = useRouter();
   const { apiFetch } = useApi();
@@ -165,11 +174,9 @@ export default function SessionsPage() {
                       <StarRating rating={c.rating} />
                     </td>
                     <td className={s.userCell}>
-                      {c.phone_number ??
-                        c.user_info?.name ??
-                        c.user_info?.email ?? (
-                          <span className={s.textMuted}>Anonymous</span>
-                        )}
+                      {displayUser(c) ?? (
+                        <span className={s.textMuted}>Anonymous</span>
+                      )}
                     </td>
                     <td>
                       <ChevronRight size={14} className={s.chevron} />
