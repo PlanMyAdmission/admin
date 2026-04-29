@@ -20,6 +20,7 @@ export function BlogEditor({ initial, onSave, onDelete, saving, deleting }) {
   );
   const [published, setPublished] = useState(initial?.published ?? false);
   const [bannerId, setBannerId] = useState(initial?.banner_id ?? null);
+  const blogId = initial?.id ?? null;
   const [saveError, setSaveError] = useState("");
   const [saveSuccess, setSaveSuccess] = useState("");
   const [showConfirm, setShowConfirm] = useState(false);
@@ -60,7 +61,7 @@ export function BlogEditor({ initial, onSave, onDelete, saving, deleting }) {
     }
   };
 
-  const bannerSrc = bannerId ? `${BASE}/blog/image/${bannerId}` : null;
+  const bannerSrc = bannerId && blogId ? `${BASE}/blog/image/${blogId}` : null;
 
   return (
     <div className={s.page}>
