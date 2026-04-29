@@ -20,6 +20,7 @@ export function BlogEditor({ initial, onSave, onDelete, saving, deleting }) {
   );
   const [published, setPublished] = useState(initial?.published ?? false);
   const [bannerId, setBannerId] = useState(initial?.banner_id ?? null);
+  const [bannerPreview, setBannerPreview] = useState(null);
   const blogId = initial?.id ?? null;
   const [saveError, setSaveError] = useState("");
   const [saveSuccess, setSaveSuccess] = useState("");
@@ -32,10 +33,15 @@ export function BlogEditor({ initial, onSave, onDelete, saving, deleting }) {
     const file = e.target.files?.[0];
     if (!file) return;
     e.target.value = "";
+    const localUrl = URL.createObjectURL(file);
     try {
       const id = await upload(file);
       setBannerId(id);
-    } catch {}
+      setBannerPreview(localUrl);
+    } catch (err) {
+      URL.revokeObjectURL(localUrl);
+      setSaveError(err?.message ?? "Upload failed");
+    }
   };
 
   const handleSave = async () => {
@@ -61,7 +67,9 @@ export function BlogEditor({ initial, onSave, onDelete, saving, deleting }) {
     }
   };
 
-  const bannerSrc = bannerId && blogId ? `${BASE}/blog/image/${blogId}` : null;
+  const bannerSrc =
+    bannerPreview ??
+    (bannerId && blogId ? `${BASE}/blog/image/${blogId}` : null);
 
   return (
     <div className={s.page}>

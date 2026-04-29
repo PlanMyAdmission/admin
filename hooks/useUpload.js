@@ -16,10 +16,14 @@ export function useUpload() {
       setUploading(true);
 
       try {
+        const ext = file.name.includes(".")
+          ? file.name.slice(file.name.lastIndexOf("."))
+          : "";
+        const uniqueName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}${ext}`;
         const initiateRes = await apiFetch("/storage/file/initiate", {
           method: "POST",
           body: JSON.stringify({
-            filename: file.name,
+            filename: uniqueName,
             size: file.size,
             mime_type: file.type,
           }),
