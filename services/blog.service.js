@@ -8,7 +8,7 @@ export const blogService = (apiFetch) => ({
           ),
         )
       : "";
-    return apiFetch(`/blog/list${qs}`).then((r) => r.json());
+    return apiFetch(`/blog/admin/list${qs}`).then((r) => r.json());
   },
 
   getById: (id) => apiFetch(`/blog/${id}`).then((r) => r.json()),
