@@ -1,0 +1,294 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 800px;
+}
+
+/* ── Back button ── */
+.backRow {
+  display: flex;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-family: var(--font-space-grotesk, "Space Grotesk", sans-serif);
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.backBtn:hover {
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ── Meta card ── */
+.metaCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.metaGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 100px;
+}
+
+.metaItemFull {
+  width: 100%;
+}
+
+.metaLabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.metaVal {
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* ── Rating ── */
+.ratingRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.starFilled {
+  color: var(--yellow);
+  fill: var(--yellow);
+}
+
+.starEmpty {
+  color: rgba(240, 240, 242, 0.2);
+}
+
+.ratingNum {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+/* ── User info key-values ── */
+.userInfoTable {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.userInfoRow {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.userInfoKey {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  min-width: 100px;
+  flex-shrink: 0;
+  text-transform: capitalize;
+}
+
+.userInfoVal {
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* ── Sessions ── */
+.sessionsCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sessionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sessionItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.sessionTime {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.sessionDuration {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1px 7px;
+  border-radius: 10px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.sessionMsgs {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ── Section label ── */
+.sectionLabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── Transcript ── */
+.transcript {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  max-width: 90%;
+}
+
+.bubbleUser {
+  background: rgba(244, 0, 118, 0.07);
+  border: 1px solid rgba(244, 0, 118, 0.14);
+  align-self: flex-end;
+}
+
+.bubbleAssistant {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  align-self: flex-start;
+}
+
+.bubbleRole {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.bubbleContent {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bubbleTime {
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0.6;
+  align-self: flex-end;
+}
+
+/* ── Badges ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badgeWeb {
+  background: rgba(99, 179, 237, 0.1);
+  color: #63b3ed;
+}
+
+.badgeVoice {
+  background: rgba(154, 117, 234, 0.12);
+  color: #a78bfa;
+}
+
+/* ── Empty / Skeleton ── */
+.empty {
+  padding: 32px 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.detailSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.skeletonLine {
+  height: 14px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.skeletonLine:nth-child(1) { width: 60%; }
+.skeletonLine:nth-child(2) { width: 40%; }
+.skeletonLine:nth-child(3) { width: 50%; }
+
+.bubbleSkeleton {
+  height: 56px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  animation: pulse 1.4s ease-in-out infinite;
+  max-width: 70%;
+}
+
+.bubbleSkeleton:nth-child(even) {
+  align-self: flex-end;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}

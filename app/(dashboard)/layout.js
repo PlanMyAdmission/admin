@@ -4,13 +4,20 @@ import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ClipboardList, FileText, LogOut, Menu } from "lucide-react";
+import {
+  ClipboardList,
+  FileText,
+  MessageSquare,
+  LogOut,
+  Menu,
+} from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import s from "./layout.module.css";
 
 const NAV = [
   { label: "Leads", href: "/dashboard", icon: ClipboardList },
   { label: "Blogs", href: "/blogs", icon: FileText },
+  { label: "Chats", href: "/chats", icon: MessageSquare },
 ];
 
 export default function DashboardLayout({ children }) {
