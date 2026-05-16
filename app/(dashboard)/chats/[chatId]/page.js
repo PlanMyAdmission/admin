@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Globe, Phone, Star } from "lucide-react";
 import { chatService } from "@/services/chat.service";
 import { useApi } from "@/lib/api";
-import { fmtDateTime, fmtMs } from "@/lib/fmt";
+import { fmtDateTime } from "@/lib/fmt";
 import s from "./page.module.css";
 
 function ChannelBadge({ channel }) {
@@ -34,41 +34,25 @@ function RatingStars({ rating }) {
   );
 }
 
-function UserInfoTable({ userInfo }) {
-  if (!userInfo || !Object.keys(userInfo).length) return null;
+function MetaPill({ label, value, mono = false }) {
   return (
-    <div className={s.userInfoTable}>
-      {Object.entries(userInfo).map(([k, v]) => (
-        <div key={k} className={s.userInfoRow}>
-          <span className={s.userInfoKey}>{k}</span>
-          <span className={s.userInfoVal}>{String(v)}</span>
-        </div>
-      ))}
+    <div className={s.metaPill}>
+      <span className={s.metaLabel}>{label}</span>
+      <span className={`${s.metaVal} ${mono ? s.metaMono : ""}`.trim()}>
+        {value}
+      </span>
     </div>
   );
 }
 
-function SessionsStrip({ sessions }) {
-  if (!sessions?.length) return null;
-  return (
-    <div className={s.sessionsCard}>
-      <div className={s.sectionLabel}>Connections</div>
-      <div className={s.sessionsList}>
-        {sessions.map((s_) => (
-          <div key={s_.id} className={s.sessionItem}>
-            <ChannelBadge channel={s_.channel} />
-            <span className={s.sessionTime}>
-              {fmtDateTime(s_.connected_at)}
-            </span>
-            {s_.duration_ms != null && (
-              <span className={s.sessionDuration}>{fmtMs(s_.duration_ms)}</span>
-            )}
-            <span className={s.sessionMsgs}>{s_.messages_sent} msg</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+function messageContent(content) {
+  if (content == null || content === "") return "[no content]";
+  if (typeof content === "string") return content;
+  return JSON.stringify(content, null, 2);
+}
+
+function chronological(messages) {
+  return [...(messages ?? [])].reverse();
 }
 
 export default function ChatDetailPage() {
@@ -82,75 +66,65 @@ export default function ChatDetailPage() {
   const [nextOffsetId, setNextOffsetId] = useState(null);
   const [loadingDetail, setLoadingDetail] = useState(true);
   const [loadingMsgs, setLoadingMsgs] = useState(false);
-  const sentinelRef = useRef(null);
-  const svc = chatService(apiFetch);
+  const [error, setError] = useState("");
+  const svc = useMemo(() => chatService(apiFetch), [apiFetch]);
 
   useEffect(() => {
+    let active = true;
     svc
       .getChatDetail(chatId)
       .then((res) => {
-        if (res?.data) setDetail(res.data);
+        if (!active) return;
+        if (res?.data) {
+          setDetail(res.data);
+          setError("");
+        } else {
+          setError(res?.message || "Unable to load chat details.");
+        }
       })
-      .catch(() => {})
-      .finally(() => setLoadingDetail(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chatId]);
+      .catch(() => {
+        if (active) setError("Unable to load chat details.");
+      })
+      .finally(() => {
+        if (active) setLoadingDetail(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [chatId, svc]);
 
   const loadMessages = useCallback(
-    (offsetId, append = false) => {
+    (offsetId, prepend = false) => {
       setLoadingMsgs(true);
+      setError("");
       const body = { limit: 50 };
       if (offsetId) body.offset_id = offsetId;
       svc
         .getChatMessages(chatId, body)
         .then((res) => {
           const d = res?.data;
-          if (!d) return;
-          setMessages((prev) =>
-            append ? [...prev, ...d.messages] : d.messages,
-          );
+          if (!d) {
+            setError(res?.message || "Unable to load messages.");
+            return;
+          }
+          const page = chronological(d.messages);
+          setMessages((prev) => (prepend ? [...page, ...prev] : page));
           setHasMore(d.has_more);
           setNextOffsetId(d.next_offset_id);
         })
-        .catch(() => {})
+        .catch(() => setError("Unable to load messages."))
         .finally(() => setLoadingMsgs(false));
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [chatId],
+    [chatId, svc],
   );
 
   useEffect(() => {
-    loadMessages(null, false);
+    const timer = window.setTimeout(() => loadMessages(null, false), 0);
+    return () => window.clearTimeout(timer);
   }, [loadMessages]);
-
-  const handleIntersect = useCallback(
-    (entries) => {
-      if (entries[0]?.isIntersecting && hasMore && !loadingMsgs) {
-        loadMessages(nextOffsetId, true);
-      }
-    },
-    [hasMore, loadingMsgs, nextOffsetId, loadMessages],
-  );
-
-  useEffect(() => {
-    const el = sentinelRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(handleIntersect, {
-      rootMargin: "200px",
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [handleIntersect]);
 
   return (
     <div className={s.page}>
-      <div className={s.backRow}>
-        <button className={s.backBtn} onClick={() => router.push("/chats")}>
-          <ArrowLeft size={15} />
-          Chats
-        </button>
-      </div>
-
       {loadingDetail ? (
         <div className={s.detailSkeleton}>
           {[...Array(3)].map((_, i) => (
@@ -159,77 +133,101 @@ export default function ChatDetailPage() {
         </div>
       ) : detail ? (
         <>
-          <div className={s.metaCard}>
-            <div className={s.metaGrid}>
-              <div className={s.metaItem}>
-                <span className={s.metaLabel}>Started</span>
-                <span className={s.metaVal}>
-                  {fmtDateTime(detail.created_at)}
+          <div className={s.headerStrip}>
+            <button
+              className={s.backPill}
+              onClick={() => router.push("/chats")}
+            >
+              <ArrowLeft size={13} />
+              Sessions
+            </button>
+            <ChannelBadge channel={detail.channel} />
+            <span className={s.headerMeta}>
+              {fmtDateTime(detail.created_at)}
+            </span>
+            <span className={s.headerDot}>·</span>
+            <span className={s.headerMeta}>
+              {detail.message_count ?? 0} messages
+            </span>
+            {detail.phone_number ? (
+              <>
+                <span className={s.headerDot}>·</span>
+                <span className={s.headerMeta}>{detail.phone_number}</span>
+              </>
+            ) : null}
+            {detail.rating != null ? (
+              <>
+                <span className={s.headerDot}>·</span>
+                <RatingStars rating={detail.rating} />
+              </>
+            ) : null}
+            {Object.entries(detail.user_info || {}).map(([k, v]) => (
+              <React.Fragment key={k}>
+                <span className={s.headerDot}>·</span>
+                <span className={s.headerMeta}>
+                  <span className={s.headerInfoKey}>{k}:</span> {String(v)}
                 </span>
-              </div>
-              <div className={s.metaItem}>
-                <span className={s.metaLabel}>Channel</span>
-                <ChannelBadge channel={detail.channel} />
-              </div>
-              {detail.phone_number && (
-                <div className={s.metaItem}>
-                  <span className={s.metaLabel}>Phone</span>
-                  <span className={s.metaVal}>{detail.phone_number}</span>
-                </div>
-              )}
-              <div className={s.metaItem}>
-                <span className={s.metaLabel}>Messages</span>
-                <span className={s.metaVal}>{detail.message_count}</span>
-              </div>
-              {detail.rating != null && (
-                <div className={s.metaItem}>
-                  <span className={s.metaLabel}>Rating</span>
-                  <RatingStars rating={detail.rating} />
-                </div>
-              )}
-              {detail.rating_comment && (
-                <div className={`${s.metaItem} ${s.metaItemFull}`}>
-                  <span className={s.metaLabel}>Comment</span>
-                  <span className={s.metaVal}>{detail.rating_comment}</span>
-                </div>
-              )}
-            </div>
-            <UserInfoTable userInfo={detail.user_info} />
+              </React.Fragment>
+            ))}
           </div>
 
-          <SessionsStrip sessions={detail.ws_sessions} />
+          <div className={s.tabs}>
+            <button className={`${s.tab} ${s.tabActive}`}>
+              Messages ({detail.message_count ?? messages.length})
+            </button>
+          </div>
+
+          {detail.rating_comment && (
+            <p className={s.commentText}>
+              <span className={s.commentKicker}>Rating comment</span>
+              {detail.rating_comment}
+            </p>
+          )}
+
+          <div className={s.transcript}>
+            {hasMore && (
+              <button
+                className={s.loadOlderBtn}
+                type="button"
+                onClick={() => loadMessages(nextOffsetId, true)}
+                disabled={loadingMsgs}
+              >
+                {loadingMsgs ? "Loading..." : "Load earlier messages"}
+              </button>
+            )}
+
+            {messages.map((m) => (
+              <div
+                key={m.id}
+                className={`${s.bubble} ${m.role === "user" ? s.bubbleUser : s.bubbleAssistant}`}
+              >
+                <div className={s.bubbleHeader}>
+                  <span className={s.bubbleRole}>
+                    {m.role === "user" ? "User" : "Assistant"}
+                  </span>
+                  <span className={s.bubbleTime}>
+                    {fmtDateTime(m.created_at)}
+                  </span>
+                </div>
+                <p className={s.bubbleContent}>{messageContent(m.content)}</p>
+              </div>
+            ))}
+
+            {loadingMsgs &&
+              [...Array(4)].map((_, i) => (
+                <div key={i} className={s.bubbleSkeleton} />
+              ))}
+
+            {!loadingMsgs && messages.length === 0 && (
+              <div className={s.empty}>No messages yet.</div>
+            )}
+          </div>
         </>
       ) : (
         <div className={s.empty}>Chat not found.</div>
       )}
 
-      <div className={s.sectionLabel}>Transcript</div>
-
-      <div className={s.transcript}>
-        {messages.map((m) => (
-          <div
-            key={m.id}
-            className={`${s.bubble} ${m.role === "user" ? s.bubbleUser : s.bubbleAssistant}`}
-          >
-            <span className={s.bubbleRole}>
-              {m.role === "user" ? "User" : "Assistant"}
-            </span>
-            <p className={s.bubbleContent}>{m.content}</p>
-            <span className={s.bubbleTime}>{fmtDateTime(m.created_at)}</span>
-          </div>
-        ))}
-
-        {loadingMsgs &&
-          [...Array(4)].map((_, i) => (
-            <div key={i} className={s.bubbleSkeleton} />
-          ))}
-
-        {!loadingMsgs && messages.length === 0 && (
-          <div className={s.empty}>No messages.</div>
-        )}
-      </div>
-
-      <div ref={sentinelRef} />
+      {error && <div className={s.errorMsg}>{error}</div>}
     </div>
   );
 }

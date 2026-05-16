@@ -15,6 +15,23 @@ const STATUS_OPTS = [
   { value: "lost", label: "Lost" },
 ];
 
+const SOURCE_OPTS = [
+  { value: "", label: "All sources" },
+  { value: "join_us", label: "Join Us form" },
+  { value: "ai_admission_evaluation", label: "AI Admission Evaluation" },
+  { value: "ai_university_matchmaker", label: "AI University Matchmaker" },
+  { value: "ai_essay_review", label: "AI Essay Review" },
+  { value: "chat_ceronica", label: "Chat" },
+];
+
+const SOURCE_LABEL = SOURCE_OPTS.reduce((acc, item) => {
+  if (item.value) acc[item.value] = item.label;
+  return acc;
+}, {});
+
+const formatSource = (value) =>
+  SOURCE_LABEL[value] || `${value || "—"}`.replace(/[_-]+/g, " ");
+
 const STATUS_CLS = {
   new: s.statusNew,
   contacted: s.statusContacted,
@@ -33,6 +50,7 @@ function StatusBadge({ status }) {
 export default function LeadsPage() {
   const { apiFetch } = useApi();
   const [leadStatus, setLeadStatus] = useState("");
+  const [source, setSource] = useState("");
   const [leads, setLeads] = useState([]);
   const [openDetails, setOpenDetails] = useState(null);
   const [hasMore, setHasMore] = useState(false);
@@ -41,10 +59,11 @@ export default function LeadsPage() {
   const sentinelRef = useRef(null);
 
   const load = useCallback(
-    (status, offsetId, append = false) => {
+    (filters, offsetId, append = false) => {
       setLoading(true);
       const params = { limit: 25 };
-      if (status) params.lead_status = status;
+      if (filters.leadStatus) params.lead_status = filters.leadStatus;
+      if (filters.source) params.source = filters.source;
       if (offsetId) params.offset_id = offsetId;
       leadService(apiFetch)
         .list(params)
@@ -66,16 +85,16 @@ export default function LeadsPage() {
     setLeads([]);
     setHasMore(false);
     setNextOffsetId(null);
-    load(leadStatus, null, false);
-  }, [leadStatus, load]);
+    load({ leadStatus, source }, null, false);
+  }, [leadStatus, source, load]);
 
   const handleIntersect = useCallback(
     (entries) => {
       if (entries[0]?.isIntersecting && hasMore && !loading) {
-        load(leadStatus, nextOffsetId, true);
+        load({ leadStatus, source }, nextOffsetId, true);
       }
     },
-    [hasMore, loading, leadStatus, nextOffsetId, load],
+    [hasMore, loading, leadStatus, source, nextOffsetId, load],
   );
 
   useEffect(() => {
@@ -97,6 +116,17 @@ export default function LeadsPage() {
           onChange={(e) => setLeadStatus(e.target.value)}
         >
           {STATUS_OPTS.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+        <select
+          className={s.select}
+          value={source}
+          onChange={(e) => setSource(e.target.value)}
+        >
+          {SOURCE_OPTS.map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}
             </option>
@@ -145,7 +175,7 @@ export default function LeadsPage() {
                     </td>
                     <td>{l.email ?? <span className={s.textMuted}>—</span>}</td>
                     <td>{l.phone ?? <span className={s.textMuted}>—</span>}</td>
-                    <td className={s.sourceCell}>{l.source}</td>
+                    <td className={s.sourceCell}>{formatSource(l.source)}</td>
                     <td className={s.sourceCell}>
                       {l.source_page ?? <span className={s.textMuted}>—</span>}
                     </td>

@@ -45,6 +45,15 @@ function UserInfoCell({ userInfo }) {
   );
 }
 
+function displayUser(chat) {
+  const userInfo = chat?.user_info || {};
+  return (
+    [chat?.phone_number, userInfo.name, userInfo.phone, userInfo.email].find(
+      (value) => String(value || "").trim(),
+    ) || null
+  );
+}
+
 export default function ChatsPage() {
   const { apiFetch } = useApi();
   const router = useRouter();
@@ -124,7 +133,7 @@ export default function ChatsPage() {
           <table className={s.table}>
             <thead>
               <tr>
-                <th>Date</th>
+                <th>Last Active</th>
                 <th>Channel</th>
                 <th>Messages</th>
                 <th>Rating</th>
@@ -138,7 +147,9 @@ export default function ChatsPage() {
                   className={s.clickableRow}
                   onClick={() => router.push(`/chats/${c.id}`)}
                 >
-                  <td className={s.dateCell}>{fmtDateTime(c.created_at)}</td>
+                  <td className={s.dateCell}>
+                    {fmtDateTime(c.updated_at ?? c.created_at)}
+                  </td>
                   <td>
                     <ChannelBadge channel={c.channel} />
                   </td>
@@ -147,7 +158,7 @@ export default function ChatsPage() {
                     <RatingCell rating={c.rating} />
                   </td>
                   <td className={s.userCell}>
-                    <UserInfoCell userInfo={c.user_info} />
+                    {displayUser(c) ?? <UserInfoCell userInfo={c.user_info} />}
                   </td>
                 </tr>
               ))}

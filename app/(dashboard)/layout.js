@@ -8,6 +8,7 @@ import {
   ClipboardList,
   FileText,
   MessageSquare,
+  Sparkles,
   LogOut,
   Menu,
 } from "lucide-react";
@@ -16,8 +17,9 @@ import s from "./layout.module.css";
 
 const NAV = [
   { label: "Leads", href: "/dashboard", icon: ClipboardList },
-  { label: "Blogs", href: "/blogs", icon: FileText },
+  { label: "AI Runs", href: "/tools", icon: Sparkles },
   { label: "Chats", href: "/chats", icon: MessageSquare },
+  { label: "Blogs", href: "/blogs", icon: FileText },
 ];
 
 export default function DashboardLayout({ children }) {
