@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, LogIn, Lock, Mail } from "lucide-react";
 import { useAuth, decodeToken } from "@/lib/auth-context";
-import Image from "next/image";
 import s from "./login.module.css";
 
 const GATEWAY = process.env.NEXT_PUBLIC_API_URL;
@@ -56,14 +55,7 @@ export default function LoginPage() {
     <div className={s.root}>
       <aside className={s.brandPanel} aria-hidden="true">
         <div className={s.bp}>
-          <Image
-            src="/logos/digiiq-logo.png"
-            alt="PlanMyAdmission"
-            width={160}
-            height={28}
-            className={s.brandLogo}
-            style={{ height: "28px", width: "auto" }}
-          />
+          <span className={s.brandName}>PlanMyAdmission</span>
         </div>
         <div className={`${s.bp} ${s.brandVisual}`}>
           <h2 className={s.brandHeading}>
@@ -82,14 +74,7 @@ export default function LoginPage() {
       <main className={s.formPanel}>
         <div className={s.formInner}>
           <div className={s.mobileLogo} aria-hidden="true">
-            <Image
-              src="/logos/digiiq-logo.png"
-              alt="PlanMyAdmission"
-              width={160}
-              height={28}
-              className={s.brandLogo}
-              style={{ height: "28px", width: "auto" }}
-            />
+            <span className={s.brandName}>PlanMyAdmission</span>
           </div>
           <div>
             <h1 className={s.formHeadingTitle}>Sign In</h1>

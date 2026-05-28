@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import {
   ClipboardList,
+  LayoutDashboard,
   FileText,
   MessageSquare,
   Sparkles,
@@ -16,7 +16,8 @@ import { useAuth } from "@/lib/auth-context";
 import s from "./layout.module.css";
 
 const NAV = [
-  { label: "Leads", href: "/dashboard", icon: ClipboardList },
+  { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Leads", href: "/leads", icon: ClipboardList },
   { label: "AI Runs", href: "/tools", icon: Sparkles },
   { label: "Chats", href: "/chats", icon: MessageSquare },
   { label: "Blogs", href: "/blogs", icon: FileText },
@@ -45,13 +46,7 @@ export default function DashboardLayout({ children }) {
         className={`${s.sidebar}${sidebarOpen ? " " + s.sidebarOpen : ""}`}
       >
         <div className={s.sidebarLogo}>
-          <Image
-            src="/logos/digiiq-logo.png"
-            alt="PlanMyAdmission"
-            width={160}
-            height={28}
-            style={{ height: "28px", width: "auto" }}
-          />
+          <span className={s.sidebarBrand}>PlanMyAdmission</span>
         </div>
         <nav className={s.sidebarNav}>
           {NAV.map(({ label, href, icon: Icon }) => {

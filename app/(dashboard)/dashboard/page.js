@@ -1,265 +1,166 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Eye } from "lucide-react";
-import { leadService } from "@/services/lead.service";
+import { analyticsService } from "@/services/analytics.service";
 import { useApi } from "@/lib/api";
-import { fmtDateTime } from "@/lib/fmt";
+import { fmtMs } from "@/lib/fmt";
+import DateRangeControls from "@/components/ui/DateRangeControls";
+import DashboardCharts from "@/components/dashboard/DashboardCharts";
 import s from "./page.module.css";
 
-const STATUS_OPTS = [
-  { value: "", label: "All statuses" },
-  { value: "new", label: "New" },
-  { value: "contacted", label: "Contacted" },
-  { value: "converted", label: "Converted" },
-  { value: "lost", label: "Lost" },
-];
+const DEFAULT_PRESET = 30;
 
-const SOURCE_OPTS = [
-  { value: "", label: "All sources" },
-  { value: "join_us", label: "Join Us form" },
-  { value: "ai_admission_evaluation", label: "AI Admission Evaluation" },
-  { value: "ai_university_matchmaker", label: "AI University Matchmaker" },
-  { value: "ai_essay_review", label: "AI Essay Review" },
-  { value: "chat_ceronica", label: "Chat" },
-];
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
 
-const SOURCE_LABEL = SOURCE_OPTS.reduce((acc, item) => {
-  if (item.value) acc[item.value] = item.label;
-  return acc;
-}, {});
+function daysAgoStr(days) {
+  const d = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
 
-const formatSource = (value) =>
-  SOURCE_LABEL[value] || `${value || "—"}`.replace(/[_-]+/g, " ");
-
-const STATUS_CLS = {
-  new: s.statusNew,
-  contacted: s.statusContacted,
-  converted: s.statusConverted,
-  lost: s.statusLost,
-};
-
-function StatusBadge({ status }) {
+function SummaryCard({ label, value, sub }) {
   return (
-    <span className={`${s.badge} ${STATUS_CLS[status] ?? s.statusNew}`}>
-      {status ?? "new"}
-    </span>
+    <div className={s.card}>
+      <div className={s.cardLabel}>{label}</div>
+      <div className={s.cardValue}>{value ?? "—"}</div>
+      {sub && <div className={s.cardSub}>{sub}</div>}
+    </div>
   );
 }
 
-export default function LeadsPage() {
+export default function DashboardPage() {
   const { apiFetch } = useApi();
-  const [leadStatus, setLeadStatus] = useState("");
-  const [source, setSource] = useState("");
-  const [leads, setLeads] = useState([]);
-  const [openDetails, setOpenDetails] = useState(null);
-  const [hasMore, setHasMore] = useState(false);
-  const [nextOffsetId, setNextOffsetId] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const sentinelRef = useRef(null);
 
-  const load = useCallback(
-    (filters, offsetId, append = false) => {
+  const [preset, setPreset] = useState(DEFAULT_PRESET);
+  const [from, setFrom] = useState(daysAgoStr(DEFAULT_PRESET));
+  const [to, setTo] = useState(todayStr());
+
+  const [summary, setSummary] = useState(null);
+  const [series, setSeries] = useState(null);
+  const [tools, setTools] = useState(null);
+  const [activeSessions, setActiveSessions] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const activeSessionsIntervalRef = useRef(null);
+
+  const fetchData = useCallback(
+    async (fromVal, toVal) => {
       setLoading(true);
-      const params = { limit: 25 };
-      if (filters.leadStatus) params.lead_status = filters.leadStatus;
-      if (filters.source) params.source = filters.source;
-      if (offsetId) params.offset_id = offsetId;
-      leadService(apiFetch)
-        .list(params)
-        .then((body) => {
-          const d = body?.data;
-          if (!d) return;
-          setLeads((prev) => (append ? [...prev, ...d.leads] : d.leads));
-          setHasMore(d.has_more);
-          setNextOffsetId(d.next_offset_id);
-        })
-        .catch(() => {})
-        .finally(() => setLoading(false));
+      const svc = analyticsService(apiFetch);
+      try {
+        const [summaryRes, seriesRes] = await Promise.all([
+          svc.getSummary({
+            from: new Date(fromVal).toISOString(),
+            to: new Date(toVal + "T23:59:59").toISOString(),
+            metrics: ["volume", "latency", "tools"],
+          }),
+          svc.getSeries({
+            from: new Date(fromVal).toISOString(),
+            to: new Date(toVal + "T23:59:59").toISOString(),
+            granularity: "day",
+            metrics: ["sessions", "chats", "duration", "response_time"],
+          }),
+        ]);
+        if (summaryRes?.data) {
+          setSummary(summaryRes.data);
+          setTools(summaryRes.data.tools ?? null);
+        }
+        if (seriesRes?.data) setSeries(seriesRes.data);
+      } catch (_) {}
+      setLoading(false);
     },
     [apiFetch],
   );
 
+  const fetchActiveSessions = useCallback(async () => {
+    try {
+      const res = await analyticsService(apiFetch).getActiveSessions();
+      if (res?.data) setActiveSessions(res.data);
+    } catch (_) {}
+  }, [apiFetch]);
+
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLeads([]);
-    setHasMore(false);
-    setNextOffsetId(null);
-    load({ leadStatus, source }, null, false);
-  }, [leadStatus, source, load]);
-
-  const handleIntersect = useCallback(
-    (entries) => {
-      if (entries[0]?.isIntersecting && hasMore && !loading) {
-        load({ leadStatus, source }, nextOffsetId, true);
-      }
-    },
-    [hasMore, loading, leadStatus, source, nextOffsetId, load],
-  );
+    fetchData(from, to);
+  }, [from, to, fetchData]);
 
   useEffect(() => {
-    const el = sentinelRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(handleIntersect, {
-      rootMargin: "200px",
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [handleIntersect]);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchActiveSessions();
+    activeSessionsIntervalRef.current = setInterval(fetchActiveSessions, 15000);
+    return () => clearInterval(activeSessionsIntervalRef.current);
+  }, [fetchActiveSessions]);
+
+  const handleRangeChange = ({ preset: p, from: f, to: t }) => {
+    setPreset(p);
+    setFrom(f);
+    setTo(t);
+  };
+
+  const vol = summary?.volume;
+  const lat = summary?.latency;
 
   return (
     <div className={s.page}>
-      <div className={s.controls}>
-        <select
-          className={s.select}
-          value={leadStatus}
-          onChange={(e) => setLeadStatus(e.target.value)}
-        >
-          {STATUS_OPTS.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
-          ))}
-        </select>
-        <select
-          className={s.select}
-          value={source}
-          onChange={(e) => setSource(e.target.value)}
-        >
-          {SOURCE_OPTS.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
-          ))}
-        </select>
+      <div className={s.toolbar}>
+        <DateRangeControls
+          preset={preset}
+          from={from}
+          to={to}
+          onChange={handleRangeChange}
+        />
       </div>
 
-      <div className={s.tableCard}>
-        <div className={s.tableScroll}>
-          <table className={s.table}>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Source</th>
-                <th>Page</th>
-                <th>Status</th>
-                <th>Details</th>
-              </tr>
-            </thead>
-            <tbody>
-              {loading && leads.length === 0 ? (
-                Array.from({ length: 10 }).map((_, i) => (
-                  <tr key={i}>
-                    {[110, 100, 140, 90, 80, 80, 70, 40].map((w, j) => (
-                      <td key={j}>
-                        <div className={s.skeleton} style={{ width: w }} />
-                      </td>
-                    ))}
-                  </tr>
-                ))
-              ) : leads.length === 0 ? (
-                <tr>
-                  <td colSpan={8} className={s.empty}>
-                    No leads found
-                  </td>
-                </tr>
-              ) : (
-                leads.map((l) => (
-                  <tr key={l.id}>
-                    <td className={s.dateCell}>{fmtDateTime(l.createdAt)}</td>
-                    <td className={s.nameCell}>
-                      {l.name ?? <span className={s.textMuted}>—</span>}
-                    </td>
-                    <td>{l.email ?? <span className={s.textMuted}>—</span>}</td>
-                    <td>{l.phone ?? <span className={s.textMuted}>—</span>}</td>
-                    <td className={s.sourceCell}>{formatSource(l.source)}</td>
-                    <td className={s.sourceCell}>
-                      {l.source_page ?? <span className={s.textMuted}>—</span>}
-                    </td>
-                    <td>
-                      <StatusBadge status={l.lead_status} />
-                    </td>
-                    <td className={s.detailsCell}>
-                      {l.details ? (
-                        <div className={s.detailsWrap}>
-                          <span className={s.detailsText}>
-                            {JSON.stringify(l.details)}
-                          </span>
-                          <button
-                            type="button"
-                            className={s.iconBtn}
-                            title="View details"
-                            aria-label={`View details for ${l.name || "lead"}`}
-                            onClick={() => setOpenDetails(l)}
-                          >
-                            <Eye size={14} />
-                          </button>
-                        </div>
-                      ) : (
-                        <span className={s.textMuted}>—</span>
-                      )}
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-        {loading && leads.length > 0 && (
-          <div className={s.loadingMore}>
-            {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className={s.skeletonRow}>
-                {[110, 100, 140, 90, 80, 80, 70, 40].map((w, j) => (
-                  <div key={j} className={s.skeleton} style={{ width: w }} />
-                ))}
-              </div>
-            ))}
-          </div>
-        )}
+      <div className={s.cards}>
+        <SummaryCard
+          label="Total Chats"
+          value={vol?.total_chats?.toLocaleString()}
+        />
+        <SummaryCard
+          label="Total Sessions"
+          value={vol?.total_sessions?.toLocaleString()}
+          sub={
+            vol?.sessions_by_channel
+              ? `Web: ${vol.sessions_by_channel.web?.total_sessions ?? 0} · Voice: ${vol.sessions_by_channel.voice?.total_sessions ?? 0}`
+              : null
+          }
+        />
+        <SummaryCard
+          label="Avg First Token"
+          value={
+            lat?.avg_first_text_token_ms != null
+              ? fmtMs(lat.avg_first_text_token_ms)
+              : null
+          }
+        />
+        <SummaryCard
+          label="Avg VDB Search"
+          value={
+            lat?.avg_vdb_search_ms != null ? fmtMs(lat.avg_vdb_search_ms) : null
+          }
+        />
+        <SummaryCard
+          label="Active Sessions"
+          value={activeSessions?.total ?? "—"}
+          sub={
+            activeSessions?.by_channel
+              ? `Web: ${activeSessions.by_channel.web ?? 0} · Voice: ${activeSessions.by_channel.voice ?? 0}`
+              : null
+          }
+        />
       </div>
 
-      {hasMore && <div ref={sentinelRef} style={{ height: 1 }} />}
-
-      {openDetails && (
-        <div
-          className={s.modalBackdrop}
-          role="presentation"
-          onClick={() => setOpenDetails(null)}
-        >
-          <div
-            className={s.modal}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="details-modal-title"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className={s.modalHeader}>
-              <div>
-                <h2 id="details-modal-title" className={s.modalTitle}>
-                  Lead Details
-                </h2>
-                <p className={s.modalMeta}>
-                  {openDetails.name || "Unknown"} ·{" "}
-                  {openDetails.email || openDetails.phone || "No contact"}
-                </p>
-              </div>
-              <button
-                type="button"
-                className={s.closeBtn}
-                onClick={() => setOpenDetails(null)}
-              >
-                Close
-              </button>
-            </div>
-            <div className={s.detailsFull}>
-              {JSON.stringify(openDetails.details, null, 2)}
-            </div>
-          </div>
+      {loading && !series && (
+        <div className={s.skeletonGrid}>
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className={s.skeletonChart} />
+          ))}
         </div>
       )}
+
+      {series && <DashboardCharts series={series} tools={tools} />}
     </div>
   );
 }

@@ -22,10 +22,14 @@
   border-bottom: 1px solid var(--border);
 }
 
-.sidebarLogo img {
-  display: block;
-  height: 28px;
-  width: auto;
+.sidebarBrand {
+  font-family: var(--font-oswald, "Oswald", sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--purple-light);
+  white-space: nowrap;
 }
 
 .sidebarNav {
