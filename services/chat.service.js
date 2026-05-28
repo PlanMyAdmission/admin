@@ -16,4 +16,10 @@ export const chatService = (apiFetch) => ({
       method: "POST",
       body: JSON.stringify(body),
     }).then((r) => r.json()),
+
+  getChatPerfEvents: (chatId, body) =>
+    apiFetch(`/chat-admin/analytics/chats/${chatId}/perf-events`, {
+      method: "POST",
+      body: JSON.stringify(body),
+    }).then((r) => r.json()),
 });
