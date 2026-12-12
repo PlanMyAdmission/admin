@@ -110,3 +110,9 @@
   color: var(--color-text-primary);
   text-decoration: underline;
 }
+
+@media (pointer: coarse) {
+  .legal a {
+    padding-block: var(--space-2);
+  }
+}

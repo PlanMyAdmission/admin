@@ -72,3 +72,10 @@
 .strengthWord[data-complete] {
   color: var(--color-success-text);
 }
+
+@media (pointer: coarse) {
+  .aside,
+  .reveal {
+    padding-block: var(--space-2);
+  }
+}

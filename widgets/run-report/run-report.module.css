@@ -61,6 +61,12 @@
   color: var(--color-accent-text);
 }
 
+@media (pointer: coarse) {
+  .university {
+    padding-block: var(--space-2);
+  }
+}
+
 .university:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
