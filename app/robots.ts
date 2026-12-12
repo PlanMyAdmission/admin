@@ -5,6 +5,10 @@ import { SITE_URL } from '@/shared/config/site';
 const disallow = [
   '/api/',
   '/account',
+  '/leads',
+  '/overview',
+  '/results',
+  '/team',
   '/auth/',
   '/forgot-password',
   '/reset-password',

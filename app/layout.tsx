@@ -8,9 +8,8 @@ import {
   SITE_NAME,
   SITE_TITLE,
   SITE_URL,
+  THEME_COLOR,
 } from '@/shared/config/site';
-import { THEME_BOOT_SCRIPT } from '@/shared/lib/theme';
-import { ThemeSync } from '@/shared/ui/theme/ThemeSync';
 import './tokens/index.css';
 import './globals.css';
 
@@ -69,7 +68,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
+  colorScheme: 'light',
+  themeColor: THEME_COLOR,
 };
 
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
@@ -79,14 +79,8 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
     <html
       lang={locale}
       className={`${manrope.variable} ${geist.variable} ${geistMono.variable}`}
-      data-theme="dark"
-      suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
-      </head>
       <body>
-        <ThemeSync />
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

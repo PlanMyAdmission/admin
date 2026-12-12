@@ -1,34 +1,34 @@
-import { UserRound, type LucideIcon } from 'lucide-react';
+import {
+  FileText,
+  House,
+  Users,
+  UsersRound,
+  type LucideIcon,
+} from 'lucide-react';
 
-import { ACCOUNT_HREF } from '@/entities/user';
+import { HOME_PATH } from '@/shared/config/site';
 
 export type NavEntry = {
   key: string;
   label: string;
   href: string;
   Icon: LucideIcon;
+  adminOnly?: boolean;
 };
 
-export type NavGroup = {
-  label: string | null;
-  entries: NavEntry[];
-};
-
-export const NAV_GROUPS: readonly NavGroup[] = [
+export const NAV_ENTRIES: readonly NavEntry[] = [
+  { key: 'overview', label: 'Overview', href: HOME_PATH, Icon: House },
+  { key: 'leads', label: 'Leads', href: '/leads', Icon: Users },
+  { key: 'results', label: 'AI results', href: '/results', Icon: FileText },
   {
-    label: null,
-    entries: [
-      { key: 'account', label: 'Account', href: ACCOUNT_HREF, Icon: UserRound },
-    ],
+    key: 'team',
+    label: 'Team',
+    href: '/team',
+    Icon: UsersRound,
+    adminOnly: true,
   },
 ];
 
 export function isEntryPath(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
-}
-
-export function sectionLabel(pathname: string): string | undefined {
-  return NAV_GROUPS.flatMap((group) => group.entries).find((entry) =>
-    isEntryPath(pathname, entry.href),
-  )?.label;
 }

@@ -1,0 +1,30 @@
+.split {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+}
+
+.main,
+.aside {
+  min-width: 0;
+}
+
+.aside {
+  border-left: var(--border-hairline-width) solid var(--color-border-soft);
+}
+
+.main > * + *,
+.aside > * + * {
+  border-top: var(--border-hairline-width) solid var(--color-border-soft);
+}
+
+@container admin (max-width: 60rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aside {
+    border-top: var(--border-hairline-width) solid var(--color-border-soft);
+    border-left: 0;
+  }
+}

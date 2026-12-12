@@ -42,18 +42,16 @@ under [A widget may contain another widget](#a-widget-may-contain-another-widget
 | Layer       | Holds                                               | Example                                                 |
 | ----------- | --------------------------------------------------- | ------------------------------------------------------- |
 | `app/`      | routing, layouts, BFF handlers                      | `app/(workspace)/(dashboard)/account/security/page.tsx` |
-| `views/`    | one slice per route, composing widgets and features | `views/account/`, `views/leads/` (planned)              |
-| `widgets/`  | composed blocks used by more than one view          | `widgets/app-shell/`, `widgets/lead-table/` (planned)   |
+| `views/`    | one slice per route, composing widgets and features | `views/account/`, `views/leads/`                        |
+| `widgets/`  | composed blocks used by more than one view          | `widgets/app-shell/`, `widgets/lead-table/`             |
 | `features/` | a user scenario: form, mutation, its local state    | `features/password-change/`                             |
-| `entities/` | domain model, types, queries                        | `entities/user/`, `entities/lead/` (planned)            |
+| `entities/` | domain model, types, queries                        | `entities/user/`, `entities/lead/`                      |
 | `shared/`   | UI kit, clients, session, utilities, config         | `shared/ui/action/Button.tsx`                           |
 
-Today the only entity is `user`. `entities/lead` and `entities/tool-run`, and the Leads, Tool
-runs, Team and Overview views, are planned and not built yet; the examples below that name them
-describe where they will go.
+The entities are `user`, `lead` and `tool-run`.
 
-The distinction that matters most: **`entities/lead` (planned) owns the lead type and the
-queries that read leads. `features/lead-status-change` (planned) owns the control and the call
+The distinction that matters most: **`entities/lead` owns the lead type and the
+queries that read leads. `features/lead-update` owns the control and the call
 that moves a lead to a new status.**
 Features import entities. Entities never import features. Almost every "where does this go"
 question resolves against that one rule.
@@ -64,7 +62,7 @@ Every slice in `views/`, `widgets/`, `features/`, and `entities/` is a folder wi
 `index.ts` that is its **only** public surface:
 
 ```
-features/lead-status-change/
+features/lead-update/
   api/          calls through a shared client
   model/        hooks, state, validation. No JSX.
   ui/           components + co-located .module.css
@@ -91,7 +89,7 @@ beside `index` on every layer that has slices.
 
 ### Entities that know about each other: `@x`
 
-Some domain types genuinely belong to more than one entity: a tool run (planned) is run for a
+Some domain types genuinely belong to more than one entity: a tool run is run for a
 lead and carries it. The rule against sideways imports still holds, and the
 exception is explicit rather than silent. An entity that another entity may read publishes a
 file per reader under `@x/`, named after the reader and exporting only what that reader
@@ -102,7 +100,7 @@ entities/lead/@x/tool-run.ts   export { type Lead }
 entities/tool-run/model/…      import … from '@/entities/lead/@x/tool-run'
 ```
 
-No entity uses `@x` yet; the example is the planned `lead` and `tool-run` pair.
+No entity uses `@x` yet; the example shows how `lead` and `tool-run` would.
 
 The file is the contract. Grepping `@x/` lists every cross-entity dependency in the codebase,
 and a new one is a new file a reviewer sees, not an import that slips into a model. Only
@@ -110,8 +108,8 @@ entities use `@x`; a feature or view that needs two entities imports both barrel
 
 ### A widget may contain another widget
 
-A widget is a large block, and a large block is often made of smaller ones: the planned
-Overview could combine `widgets/series-chart` with the planned `widgets/lead-table`. So a widget may import another widget, always through that widget's `index.ts` (or its
+A widget is a large block, and a large block is often made of smaller ones: the
+Overview could use one that contains `widgets/lead-table`. So a widget may import another widget, always through that widget's `index.ts` (or its
 `server.ts` and `client.ts`), and never in a circle. This is the explicit public API strategy the
 Feature-Sliced Design guide gives for cross-imports on the widgets layer
 ([Cross-imports](https://feature-sliced.design/docs/guides/issues/cross-imports)). Composing the
@@ -146,9 +144,9 @@ entire URL surface instead of forty files of mixed JSX and data fetching.
 
 The rule above is one slice per route, and the exception is a set of segments that share a
 layout and a stylesheet. `views/account/` is the case: one `AccountLayout` with its
-`SegmentTabs`, three section pages (Profile, Security, Appearance), their loading states, and one
-`account.module.css` they all draw from. The planned lead detail route follows the same shape:
-one layout naming the lead, with tabs for its runs and its notes.
+`SegmentTabs`, two section pages (Profile, Security), their loading states, and one
+`account.module.css` they all draw from. The lead detail route follows the same shape:
+one layout naming the lead, with tabs for its history and its AI results.
 Splitting it into a slice per segment would either duplicate that stylesheet or push it into
 `shared/`, where a single route's styling does not belong.
 
@@ -179,8 +177,8 @@ from.
 ## Naming
 
 - Folders are kebab-case: `password-change`, `app-shell`, `auth-shell`.
-- Components are PascalCase files with co-located CSS Modules: `ThemePicker.tsx` +
-  `theme-pick.module.css`, or `LeadTable.tsx` + `LeadTable.module.css`.
+- Components are PascalCase files with co-located CSS Modules: `LeadTable.tsx` +
+  `LeadTable.module.css`.
 - Segment folders are always `api`, `model`, `ui`.
 - No file is named `utils.ts`. Name it for what it does.
 
@@ -188,7 +186,7 @@ from.
 
 CSS Modules only, per the portfolio frontend rules. No utility-class framework, no inline
 style objects for anything reusable. Color, spacing, radius, and motion come from
-`app/tokens/`, one file per concern behind `index.css`; theme files hold roles and never a
+`app/tokens/`, one file per concern behind `index.css`; `theme.css` holds roles and never a
 component's colour. The semantic, type, and
 layout layers are the admin's own. A console needs a denser type scale and state colours that a
 marketing site never did. No hard-coded hex values in slice CSS.

@@ -3,7 +3,6 @@
 import { captureException } from '@sentry/nextjs';
 import { useEffect } from 'react';
 
-import { ThemeSync } from '@/shared/ui/theme/ThemeSync';
 import './tokens/index.css';
 import './globals.css';
 import styles from './global-error.module.css';
@@ -22,7 +21,6 @@ export default function GlobalError({
   return (
     <html lang="en" className={styles.root}>
       <body className={styles.body}>
-        <ThemeSync />
         <title>Something went wrong | Plan My Admission Admin</title>
         <main className={styles.panel}>
           <span className={styles.code}>Error</span>

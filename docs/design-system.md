@@ -1,6 +1,6 @@
 # Admin design contract
 
-The admin uses the density of a working application: Manrope for display, Geist for UI, carbon backgrounds and signal blue, with warm off-white text.
+The admin uses the density of a working application: Manrope for display, Geist for UI, white surfaces, navy text accents and coral for the main action.
 
 ## Overall composition
 
@@ -10,7 +10,7 @@ Page sections share the workspace background. Dividers separate major tasks. Rai
 
 Use a single scrolling page for ordinary settings. A split view may own the available height with independently scrolling panes. Tables and code blocks own horizontal scrolling; the shell never does. Reading and settings widths are named tokens. Full-width sections still use a shared horizontal gutter.
 
-The current `IconButton`, `CodeSnippet`, and `NoValue` primitives are retained. These consolidate repeated patterns without changing page identity.
+The current `IconButton` and `NoValue` primitives are retained. These consolidate repeated patterns without changing page identity.
 
 ## Typography
 
@@ -32,9 +32,9 @@ Longer prose uses the reading line-height token, 1.7. Mono is reserved for code 
 
 ## Surfaces and color
 
-In the dark theme the shell is carbon-1000, the workspace carbon-950, raised controls carbon-850, and selected surfaces carbon-750. Primary text is bone-50, supporting text mist-200, and metadata mist-300. Keep the warm off-white rather than introducing pure-white body text. Light and Warm map the same roles onto the paper and bone ramps; components name the role (`--color-bg-raised`, `--color-text-muted`) and never the ramp, as described under Themes in `architecture.md`.
+The shell is mist, the workspace is white. Text is near black, then two slates. Components name the role (`--color-bg-raised`, `--color-text-muted`) and never the primitive, as described under Theme in `architecture.md`.
 
-Primary actions use signal-500 with bone text. Blue identifies focus, links, and selected emphasis where needed. Status colors retain their semantic meaning. Charts may use the existing signal ramp. A decorative blue treatment should not make every control look selected.
+Primary actions are coral with white text, one per screen. Navy identifies focus, links and selected emphasis. Status colors retain their semantic meaning.
 
 Structural dividers use the soft border token; control boundaries use the normal border; hovered and strongly selected boundaries use the strong border. Shadows belong to overlays and small raised controls. Avoid a shadow around every section.
 
@@ -65,7 +65,7 @@ the major heading size, may include one line of supporting context, and may carr
 secondary route-wide action. On narrow containers it drops to the compact page-heading size.
 Do not put both title compositions on one page.
 
-An object route, such as the planned lead detail, uses the object's name in `WorkspaceHeader`.
+An object route, such as a lead, uses the object's name in `WorkspaceHeader`.
 The selected tab names the section. A section may repeat its own name only when that label introduces a distinct task or
 editor inside the route, not merely to restate navigation.
 
@@ -113,7 +113,7 @@ hide a failure, pending state, or primary action to make a row fit.
 ### Timestamps
 
 Every timestamp renders through `DateTime` in `shared/ui/data`, in the viewer's time zone.
-Tables of records and history, such as the planned Leads and Tool runs tables, show the full
+Tables of records and history, such as the Leads and AI results tables, show the full
 date and time (`DateTime withTime`), so rows line up with the page's date range and with exports;
 hovering one shows how long ago it was. Live lists, such as the account's sessions, use
 `DateTime recent`: `5 minutes ago` within today, then `Yesterday, 18:40`, then `28 Nov, 14:32`,
@@ -175,14 +175,8 @@ above it. Every tab row in the workspace is a set of route segments, never a sea
 click shows the tab's own `loading.tsx` at once. A section's layout renders `SegmentTabs`, which
 reads the open tab with `useSelectedLayoutSegment()`: the first tab is the section's own path and
 the others are segments under it, and `keep` carries search parameters that outlive a tab, such
-as a date range. `views/account` is the working example, and the planned lead detail route will
+as a date range. `views/account` is the working example, and the lead detail route does
 carry its runs and notes tabs the same way.
-
-`Segmented` is for two to five mutually exclusive, immediate local choices. It is not route
-navigation and it does not submit a form by itself. Use a select when space is limited or the
-choice set is longer. Use radio fields when each option needs a description or when the choice
-is part of a form that should be reviewed before saving. A segmented group occupies the default
-36px control tier and becomes 44px on coarse pointers.
 
 ### Empty, loading, error, and success states
 
@@ -244,26 +238,10 @@ for small, reversible filters. On narrow screens, preserve horizontal scrolling 
 is essential. Convert to list rows only when each record remains understandable without column
 alignment.
 
-### Modals and drawers
+### Modals
 
-Use `Modal` for a short, self-contained decision or form that does not need page context. Use
-`Drawer` for a long form, repeatable fields, or an editor that needs vertical scrolling. Use a
-page for browsing, comparison, or a multi-step flow. Do not change surface type halfway through
-one flow.
-
-A drawer has three sizes: `narrow` (`--layout-drawer-narrow-width`, 28rem) for reading something
-beside the page it came from, `standard` (34rem) for
-forms, and `wide` (42rem) for editors with side-by-side fields. Content that brings its own
-padding and scrolling opens the drawer `flush`, so the body adds no
-padding of its own and the content lines up with the heading and footer.
-
-Both overlays have one heading, an optional consequence-oriented description, and one scrolling
-body. A drawer's actions sit in its footer. A modal's actions end its body in the shared form
-`actions` row, at the default control size, so every modal lays them out the same way. Actions
-align to the end in cancel then confirm order. A destructive
-confirmation names the affected object. Escape and backdrop dismissal are available unless the
-operation cannot safely be interrupted. Native dialog behavior owns focus containment and focus
-return.
+A modal holds a short task that interrupts the page: a reason, an invite, a role change. Its actions end
+the body in the shared form footer. Anything long enough to scroll belongs on its own page.
 
 ### Responsive stacking
 
@@ -287,7 +265,6 @@ tier, and no new component introduces an unrelated touch height.
 | Bounded settings group       | `SettingsGroup`, `SettingsCard`, `SettingRow` |
 | Primary and secondary action | `Button` or the compatible `PanelButton`      |
 | Icon-only action             | `IconButton`                                  |
-| Immediate local choice       | `Segmented`                                   |
 | Empty collection or panel    | `EmptyState`                                  |
 | Route tabs                   | `Tabs`, `TabsSkeleton`                        |
 | Split-view pane header       | `head` in `pane.module.css`                   |
@@ -297,7 +274,6 @@ tier, and no new component introduces an unrelated touch height.
 | Scoped message               | `Callout`                                     |
 | Loading geometry             | `Skeleton`, `SkeletonText`, `SkeletonControl` |
 | Short contained task         | `Modal`                                       |
-| Long scrolling editor        | `Drawer`                                      |
 
 List rows stay semantic and local to their owning slice until a second consumer proves that
 the same behavior and anatomy are reusable. Data tables share `DataTable`; each slice owns only
@@ -305,25 +281,23 @@ its column list and cells. Shared tokens and the rules above still govern their 
 
 ## Page-specific work
 
-Account Appearance holds the theme picker from `features/theme-pick`, whose previews are real themes rather than drawings of them. Finalization of the foundation does not imply that every existing page has completed visual review. Review each page at desktop and narrow widths before declaring its layout finished.
+Finalization of the foundation does not imply that every existing page has completed visual review. Review each page at desktop and narrow widths before declaring its layout finished.
 
 There is no component reference route. `app/tokens/` and this document are the foundation; review changes against the real pages rather than a showcase that has to be kept in step with them.
 
 ## Structural consistency
 
-`WorkspaceHeader` owns title alignment, sticky positioning, action placement, and mobile wrapping for every workspace page. Actions follow the title. On an object route, such as the planned lead detail, the header carries only the object's name and the section's own actions, such as a range picker.
+`WorkspaceHeader` owns title alignment, sticky positioning, action placement, and mobile wrapping for every workspace page. Actions follow the title. On an object route, such as a lead, the header carries only the object's name and the section's own actions, such as a range picker.
 
 Sidebar groups are separated with space. Only the active destination has a raised state.
 
 This composition follows the emphasis on predictable headers and quieter navigation described in Linear’s March 2026 refresh: https://linear.app/now/behind-the-latest-design-refresh.
 
-Drawers align to the workspace bounds, including when navigation resizes. They retain native modal focus handling and use one left separator, with the outside corners following the workspace.
-
 The neutral carbon ramp removes the previous green-blue cast while preserving signal blue and warm bone text. Vercel’s semantic color roles informed the separation of background, control, border, and text tokens: https://vercel.com/geist/colors. Raycast’s current redesign was also reviewed: https://www.raycast.com/blog/the-new-raycast.
 
 ## Page width ownership
 
-The Account pages (Profile, Security, Appearance) use the settings page width. The whole section owns the width constraint, not individual forms. Headers, fields, status, and actions consequently share an alignment boundary. Lists and analytics, such as the planned Leads, Tool runs and Overview pages, use the available workspace width. Long prose keeps its reading measure. Every page starts from the shared gutter. Drawers and modals use the overlay gutter and an overlay size container so their internal layouts respond to the panel, not the browser.
+The Account pages (Profile, Security) use the settings page width. The whole section owns the width constraint, not individual forms. Headers, fields, status, and actions consequently share an alignment boundary. Lists and analytics, such as the planned Leads, Tool runs and Overview pages, use the available workspace width. Long prose keeps its reading measure. Every page starts from the shared gutter. Drawers and modals use the overlay gutter and an overlay size container so their internal layouts respond to the panel, not the browser.
 
 ## Applied reference findings
 

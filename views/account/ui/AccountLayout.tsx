@@ -39,7 +39,6 @@ export function AccountLayout({ children }: { children: ReactNode }) {
           tabs={[
             { segment: null, label: 'Profile' },
             { segment: 'security', label: 'Security' },
-            { segment: 'appearance', label: 'Appearance' },
           ]}
         />
         {children}

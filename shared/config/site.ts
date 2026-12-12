@@ -14,10 +14,10 @@ export const MARKETING_URL = 'https://planmyadmission.com';
 
 export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? null;
 
-export const THEME_COLOR = '#0d0f10';
-export const BACKGROUND_COLOR = '#090b0c';
+export const THEME_COLOR = '#f3f6fb';
+export const BACKGROUND_COLOR = '#ffffff';
 
 export const PRIVACY_URL = `${MARKETING_URL}/privacy`;
 export const TERMS_URL = `${MARKETING_URL}/terms`;
 
-export const HOME_PATH = '/account';
+export const HOME_PATH = '/overview';

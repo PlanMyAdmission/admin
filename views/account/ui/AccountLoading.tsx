@@ -63,14 +63,3 @@ export function AccountSecurityLoading() {
     </>
   );
 }
-
-export function AccountAppearanceLoading() {
-  return (
-    <SettingsGroup heading={PANELS.theme.title}>
-      <SettingsCard>
-        <SettingRow description={PANELS.theme.description} />
-        <SkeletonControl width="16rem" size="small" />
-      </SettingsCard>
-    </SettingsGroup>
-  );
-}

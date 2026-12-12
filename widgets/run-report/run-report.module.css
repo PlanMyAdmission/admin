@@ -1,0 +1,113 @@
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+}
+
+.summary p {
+  flex: 1 1 18rem;
+  max-width: var(--layout-measure);
+  color: var(--color-text-muted);
+}
+
+.score {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-heading-large);
+  line-height: var(--line-height-heading-large);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent-text);
+}
+
+.notes,
+.matches {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--layout-measure);
+  list-style: none;
+}
+
+.notes li,
+.matches li {
+  display: grid;
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.notes li + li,
+.matches li + li {
+  padding-top: var(--space-4);
+  border-top: var(--border-hairline-width) solid var(--color-border-soft);
+}
+
+.notes q {
+  color: var(--color-text-muted);
+}
+
+.term {
+  font-weight: var(--font-weight-medium);
+}
+
+.matchHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.university {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-accent-text);
+}
+
+.university:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.place {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-text-subtle);
+}
+
+.fileActions {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.fileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--layout-control-height-small);
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-control);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-accent-text);
+}
+
+.fileLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.viewer {
+  width: 100%;
+  height: min(48rem, 80dvh);
+  border: var(--border-hairline-width) solid var(--color-border-soft);
+  border-radius: var(--radius-panel);
+  background: var(--color-bg-sunken);
+}
+
+.document {
+  max-height: min(36rem, 70dvh);
+  padding: var(--space-5);
+  overflow: auto;
+  border: var(--border-hairline-width) solid var(--color-border-soft);
+  border-radius: var(--radius-panel);
+  line-height: var(--line-height-reading);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

@@ -14,7 +14,6 @@ const SOURCE_DIRS = [
   'shared',
   'edition',
 ];
-const THEMES = ['dark', 'light', 'warm'];
 const TEXT_CONTRAST = 4.5;
 const UI_CONTRAST = 3;
 
@@ -62,44 +61,14 @@ function layer(name) {
   return entry.blocks[0].values;
 }
 
-const base = new Map([
-  ...layer('primitives.css'),
-  ...layer('fixed.css'),
-  ...layer('foundation.css'),
-]);
-const shared = layer('themes/shared.css');
-const dark = layer('themes/dark.css');
-const light = layer('themes/light.css');
-const warm = layer('themes/warm.css');
+const base = new Map([...layer('primitives.css'), ...layer('foundation.css')]);
+const theme = layer('theme.css');
 
-const darkNames = [...dark.keys()].sort();
-const lightNames = [...light.keys()].sort();
-for (const name of darkNames) {
-  if (!light.has(name)) fail(`${name} is set by dark.css but not light.css`);
-}
-for (const name of lightNames) {
-  if (!dark.has(name)) fail(`${name} is set by light.css but not dark.css`);
-}
-for (const name of warm.keys()) {
-  if (!name.startsWith('--color-bg-')) {
-    fail(`warm.css may only change surfaces, not ${name}`);
-  }
-  if (!light.has(name)) fail(`warm.css sets ${name}, which light.css lacks`);
-}
-for (const name of shared.keys()) {
-  if (dark.has(name)) fail(`${name} is in shared.css and dark.css`);
-  if (base.has(name)) fail(`${name} is in shared.css and a base layer`);
-}
-for (const name of dark.keys()) {
-  if (base.has(name)) fail(`${name} is in dark.css and a base layer`);
+for (const name of theme.keys()) {
+  if (base.has(name)) fail(`${name} is in theme.css and a base layer`);
 }
 
-function tokensFor(theme) {
-  const tokens = new Map([...base, ...shared, ...dark]);
-  if (theme !== 'dark') for (const [k, v] of light) tokens.set(k, v);
-  if (theme === 'warm') for (const [k, v] of warm) tokens.set(k, v);
-  return tokens;
-}
+const tokens = new Map([...base, ...theme]);
 
 function sourceFiles(dir) {
   return readdirSync(dir).flatMap((entry) => {
@@ -112,8 +81,7 @@ function sourceFiles(dir) {
 const sources = SOURCE_DIRS.map((dir) => join(ROOT, dir))
   .filter((dir) => existsSync(dir))
   .flatMap((dir) => sourceFiles(dir));
-const declared = new Set(tokensFor('dark').keys());
-for (const name of light.keys()) declared.add(name);
+const declared = new Set(tokens.keys());
 for (const path of sources) {
   const text = readFileSync(path, 'utf8');
   for (const match of text.matchAll(/(--[\w-]+)['"]?\s*:/g)) {
@@ -240,25 +208,18 @@ const PAIRS = [
 const UI_PAIRS = SURFACES.map((ground) => ['--color-focus-ring', ground]);
 
 const report = [];
-for (const theme of THEMES) {
-  const tokens = tokensFor(theme);
-  const check = ([fg, ground, fill], minimum) => {
-    let background = resolve(tokens, ground);
-    if (fill) background = over(resolve(tokens, fill), background);
-    const ratio = contrast(over(resolve(tokens, fg), background), background);
-    const label = fill
-      ? `${fg} on ${fill} over ${ground}`
-      : `${fg} on ${ground}`;
-    report.push(
-      `${theme.padEnd(5)}  ${ratio.toFixed(2).padStart(5)}  ${label}`,
-    );
-    if (ratio < minimum) {
-      fail(`${theme}: ${label} is ${ratio.toFixed(2)}:1, below ${minimum}:1`);
-    }
-  };
-  for (const pair of PAIRS) check(pair, TEXT_CONTRAST);
-  for (const pair of UI_PAIRS) check(pair, UI_CONTRAST);
-}
+const check = ([fg, ground, fill], minimum) => {
+  let background = resolve(tokens, ground);
+  if (fill) background = over(resolve(tokens, fill), background);
+  const ratio = contrast(over(resolve(tokens, fg), background), background);
+  const label = fill ? `${fg} on ${fill} over ${ground}` : `${fg} on ${ground}`;
+  report.push(`${ratio.toFixed(2).padStart(5)}  ${label}`);
+  if (ratio < minimum) {
+    fail(`${label} is ${ratio.toFixed(2)}:1, below ${minimum}:1`);
+  }
+};
+for (const pair of PAIRS) check(pair, TEXT_CONTRAST);
+for (const pair of UI_PAIRS) check(pair, UI_CONTRAST);
 
 if (process.argv.includes('--report')) console.log(report.join('\n'));
 
@@ -268,5 +229,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  `Tokens: ${THEMES.length} themes, ${dark.size} themed roles, ${PAIRS.length + UI_PAIRS.length} contrast pairs each, all pass.`,
+  `Tokens: ${theme.size} roles, ${PAIRS.length + UI_PAIRS.length} contrast pairs, all pass.`,
 );

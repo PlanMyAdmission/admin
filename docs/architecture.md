@@ -69,7 +69,7 @@ dim colour, meta at 12px regular in the dimmest.
 | Small button, row action    | 13 / 20     | medium   |         |
 
 `h1` to `h4` carry a safe default size and line height in `globals.css`. Composition primitives
-apply the more specific role. Drawer, modal, `Band`, and settings-group titles use
+apply the more specific role. Modal, `Band`, and settings-group titles use
 `heading-small`; the compact page-title default uses `heading-medium`; bounded settings titles
 use `heading-large`; and `WorkspaceHeader` uses the control pair for contextual chrome.
 
@@ -82,7 +82,7 @@ which made repeated sections loud. The interior grammar now settles them at 18 /
 
 None of the references uses uppercase in product UI, and all-caps text reads 10 to 20% slower.
 Labels, group labels, and table headers are sentence case, and monospace is for code, keys,
-and IDs, never labels. The uppercase eyebrows that remain (`Stat` labels, table headers, drawer
+and IDs, never labels. The uppercase eyebrows that remain (`Stat` labels, table headers
 field labels) predate this rule and are removed page by page.
 
 ### Controls: one height per density
@@ -105,165 +105,40 @@ the app has one header height rather than one per surface. A pane header is ther
 header takes the height through `head` in `pane.module.css` and draws its rule inside it, so
 headers in adjacent panes share one divider whatever they contain.
 
-### Surfaces: perceptual steps, not hex steps
+### Surfaces
 
-Adjacent planes are spaced by a constant OKLCH lightness delta, because equal L steps read as
-equal brightness steps. Radix's dark app background sits at L 0.178 and its next surface a
-delta of 0.035 above it; both numbers are adopted here. `--color-carbon-*` is a uniform ramp
-at delta L 0.0177, and the semantic tokens sample every second step.
+The shell is `--color-bg-deep`, the workspace and everything on it is white. Sections separate with
+borders and space, not with tints. `--color-bg-sunken` is for wells such as a document viewer.
 
-| Token               | Value     | L      | Role                                 |
-| ------------------- | --------- | ------ | ------------------------------------ |
-| `--color-bg-deep`   | `#090909` | 0.1398 | body, sidebar, inputs, tracks, wells |
-| `--color-bg-sunken` | `#0d0d0e` | 0.1595 | code blocks                          |
-| `--color-bg-plane`  | `#111112` | 0.1781 | the content plane                    |
-| `--color-bg-raised` | `#19191b` | 0.2143 | cards and panels                     |
-| `--color-bg-high`   | `#222225` | 0.2532 | popovers and menus                   |
+### Borders, text and states
 
-The previous ramp put five named surfaces inside a 1.14:1 window, so the sidebar measured
-1.026:1 against the content it sat beside and cards measured 1.041:1 against the page. No
-call sites changed: the role each token already played was right, only its value was wrong.
+Four border strengths mix `--color-ink` with transparent: `--color-border-shell`, `--color-border-soft` for
+separators, `--color-border` for controls, and `--color-border-strong` for hover and strong selection. Text has
+three tiers: primary, muted and subtle. `--color-state-subtle`, `--color-state-hover` and
+`--color-state-active` are the fills for rest, hover and selected.
 
-A finding worth keeping: even at correct spacing, adjacent dark surfaces reach only 1.03:1 to
-1.11:1 of WCAG contrast. Radix's own step 1 to step 2 is 1.072:1. Elevation alone cannot carry
-section separation in a dark interface. Borders and type do that work, and the surface ramp
-only supports them.
+Every status tone has `-wash` for a resting fill, `-wash-strong` for a badge, and `-line` for a border. Nothing
+outside `app/tokens/` writes a raw `rgb()` tint.
 
-The light ramps keep the same five roles and the same rule of equal OKLCH steps, but the step is
-smaller because the top of the scale is capped at white. Light (`--color-paper-*`) sits on the
-carbon hue at chroma 0.003, so both neutral themes carry the same faint cool bias, and steps by
-0.0175 until raised and high meet at white. Warm (`--color-bone-*`) sits on the bone hue at
-chroma 0.008 and steps by 0.02, so its content plane is `--color-bone-25`, the off-white the dark
-theme already uses for text.
+### Theme
 
-| Role     | Light     | L      | Warm      | L     |
-| -------- | --------- | ------ | --------- | ----- |
-| `deep`   | `#f0f0f2` | 0.955  | `#e8e6e0` | 0.925 |
-| `sunken` | `#f6f6f8` | 0.9725 | `#eeede7` | 0.945 |
-| `plane`  | `#fbfbfe` | 0.99   | `#f5f3ee` | 0.965 |
-| `raised` | `#ffffff` | 1      | `#fcfaf4` | 0.985 |
-| `high`   | `#ffffff` | 1      | `#fffdf8` | 0.995 |
+The admin has one theme, light, in Plan My Admission's navy and coral. Coral marks the one main action on
+a screen; navy carries links, focus and selection.
 
-Raised and high are both white in Light, so popovers separate from cards by border and
-`--shadow-raised`, which is real on light grounds (`--color-ink` at 12%) where on dark it is
-nearly invisible.
-
-### Borders and text
-
-Four border alphas over white, measured against the content plane: `--color-border-shell` at
-6% (1.15:1) for the shell's own edge, `--color-border-soft` at 8% (1.22:1) for separators,
-`--color-border` at 15% (1.53:1) for interactive edges, and `--color-border-strong`
-at 25% (2.22:1) for hovered and strongly selected edges. The soft token carries the large
-majority of border declarations, including every `Band` rule. These sit below the Radix border
-steps the first tokenization targeted; the September 2026 refresh traded separator contrast for
-a quieter surface, and the numbers above are what shipped rather than what Radix recommends.
-
-On the light themes the same four borders mix `--color-ink` instead of white, at the alpha that
-reproduces each dark ratio against the light content plane: 6.5%, 9%, 19.5% and 33.5%. The state
-fills do the same at 4.5%, 8% and 15%. One alpha set serves Light and Warm; the two planes land
-within 0.4 points of each other.
-
-Text is three tiers that are actually three: primary at 16.86:1 on the content plane, muted at
-9.46:1, subtle at 5.64:1. Primary to muted is 1.78:1 apart, matching the separation between
-Radix steps 12 and 11. The old muted and subtle were 60% and 50% white, 1.36:1 apart, which is
-one tier wearing two names.
-
-### State fills
-
-Three tokens replace eight ad hoc `rgb(255 255 255 / n%)` values that ranged from 2% to 10%
-and spanned 1.04:1 to 1.28:1, a window too narrow to encode three states.
-`--color-state-subtle` (4%) is inset and rest, `--color-state-hover` (7%) is hover,
-`--color-state-active` (12%) is selected and pressed.
-
-Semantic tones follow one ladder, so a badge, a callout, and a danger button share their
-tints instead of each picking its own alpha. Every tone has `-wash` (10%) for a resting fill,
-`-wash-strong` (15%) for a badge or a hover fill, and `-line` (35%) for a border; danger adds
-`-line-strong` (55%) for the hovered edge of a destructive button. Warning mixes
-`--color-warning`, danger mixes `--color-danger`, and success mixes `--color-success-300`,
-because the darker success step disappears at 15% on the dark ground. Nothing outside
-`app/tokens/` writes a raw `rgb()` tint.
-
-### Themes
-
-The admin has three themes: Dark, Light and Warm. Account Appearance offers a fourth choice, System, which
-resolves to Dark or Light from the device's `prefers-color-scheme`. The choice is a per-device
-preference, so it lives in `localStorage` under `pma-admin-theme` and never reaches the backend or
-the BFF.
-
-**Tokens name a role, never a theme.** Components read `--color-text-primary`,
-`--color-bg-raised`, `--color-border-soft`, `--color-accent-text` and never a primitive, which is
-what lets one stylesheet serve three themes. The tokens live in `app/tokens/`, one concern per
-file, and `index.css` imports them in cascade order (Next recommends `@import` when order
-matters, and the theme blocks have equal specificity, so order is what decides):
+**Tokens name a role.** Components read `--color-text-primary`, `--color-bg-raised` or
+`--color-accent-text`, never a primitive. The tokens live in `app/tokens/`, and `index.css` is the only
+file layouts import:
 
 ```
 app/tokens/
-  index.css            the only file layouts import
-  primitives.css       carbon, paper, bone, slate, mist, signal, human, danger, success, ink
-  fixed.css            colours that ignore the theme: the customer-site stand-ins, chip-light
-  foundation.css       type, space, layout, radius, motion, and their media queries
-  themes/shared.css    roles every theme derives the same way: actions, tints, control aliases
-  themes/dark.css      :root and [data-theme='dark'], every ground-dependent role
-  themes/light.css     [data-theme='light'] and [data-theme='warm'], the same roles for light
-  themes/warm.css      [data-theme='warm'], the five surfaces and nothing else
+  primitives.css    navy, coral, slate, mist, amber, danger, success, ink
+  foundation.css    type, space, layout, radius, motion, and their media queries
+  theme.css         every colour role
 ```
 
-`dark.css` and `light.css` each set the complete list of ground-dependent roles, so neither
-theme inherits a value meant for the other. `warm.css` is a declared delta on Light, limited to
-`--color-bg-*`. Primitive ramps stay complete scales even where a step has no caller yet; a ramp
-with gaps cannot be stepped through. The theme rules match any element carrying `data-theme`,
-not just the root, so derived tokens recompute inside a themed subtree and the previews in
-Account Appearance are real themes rather than drawings of them.
-
-`npm run check:tokens` (`scripts/check-tokens.mjs`, run in CI) enforces this shape rather than
-leaving it to review. It parses the token files with PostCSS and fails if `dark.css` and `light.css` set different roles, if `warm.css` touches anything but surfaces, if a role is
-defined in two layers, or if any stylesheet or component reads a custom property nothing
-defines. It then resolves every theme and measures 44 pairs per theme against WCAG: the three
-text tiers on all five surfaces, accent and status text on the content planes, status text on
-its own wash as a badge or callout draws it, button labels on their fills, selection, and the
-focus ring at 3:1. `--report` prints every ratio.
-
-| Role                   | Dark          | Light and Warm               |
-| ---------------------- | ------------- | ---------------------------- |
-| `--color-text-primary` | 16.86:1       | 18.27, 17.02                 |
-| `--color-text-muted`   | 9.46:1        | 10.61, 9.88                  |
-| `--color-text-subtle`  | 5.64:1        | 6.87, 6.40                   |
-| `--color-accent-text`  | `signal-300`  | `signal-700`, 6.98 and 6.50  |
-| `--color-danger-text`  | `danger-300`  | `danger-700`, 6.33 and 5.89  |
-| `--color-warning-text` | `human-200`   | `human-700`, 5.84 and 5.44   |
-| `--color-success-text` | `success-200` | `success-700`, 6.39 and 5.95 |
-
-The dark status pastels are unreadable on any light ground, so each status tone has a dark step
-for light themes. Fills that are data rather than text (`--color-success-fill`,
-`--color-warning-fill`, `--color-neutral-fill`, `--color-stage-*`) are separate tokens from the
-text tones because the two need different contrast.
-
-**The theme is resolved before paint, by an attribute rather than by `light-dark()`.** CSS
-`light-dark()` would let System work without script, but it needs Chrome 123 and Safari 17.5,
-and Next 16's default browser targets are Chrome 111 and Safari 16.4. Where it is unsupported
-every colour it produces fails at once, and it cannot carry the non-colour differences (shadow
-strength) a theme also has. Instead `THEME_BOOT_SCRIPT` in `shared/lib/theme.ts` runs inline in
-the root layout's `<head>`, reads the stored choice, resolves System with `matchMedia`, sets
-`data-theme` on `<html>` and writes the `theme-color` meta, all before the first paint. The
-meta takes the computed `--color-bg-deep` rather than a second copy of the hex: React hoists the
-root stylesheets above the script, and a parser-inserted script waits for the stylesheets before
-it, so the token has its value when the script reads it. Where it has none (development serves
-CSS through script), `ThemeSync` writes the meta after hydration. This is
-the pattern in Next's own guide, `preventing-flash-before-hydration.md`. The script is
-`applyTheme.toString()`, so the boot path and the runtime path are one function. The server
-renders `data-theme="dark"` as the no-script default, and `<html>` carries
-`suppressHydrationWarning` because the script changes it before React hydrates.
-
-A cookie was rejected: reading `cookies()` in the root layout makes every route dynamic, and
-the server has no use for the value. `ThemeSync`, mounted in the root layout and in
-`global-error`, re-applies the theme in `useLayoutEffect` (React clears unmanaged `<html>`
-attributes on the development remount), follows the OS while the choice is System, and follows
-other tabs through the `storage` event. A switch sets `data-theme-switching` for one frame, which
-`globals.css` uses to suppress transitions, so components do not fade between palettes.
-
-**Fixed contexts do not follow the theme.** The colours in `fixed.css` are primitives and
-identical in every theme. Script that needs a colour reads the computed token and redraws when
-`watchAppliedTheme` in `shared/lib/theme.ts` reports a change.
+`npm run check:tokens` (`scripts/check-tokens.mjs`) fails if a role is defined twice, if a stylesheet or
+component reads a custom property nothing defines, or if a text or focus pair falls below WCAG AA.
+`--report` prints every ratio.
 
 ### Relative timestamps
 
@@ -326,12 +201,9 @@ A seconds label could not stay truthful on a 30s tick, and the minute floor also
 drift between the browser clock and the server's. Beyond a minute, the label says `ago` or `in`
 as the data does.
 
-### Overlays: drawer or modal
+### Overlays
 
-**Modal is the default. A drawer is for a form long enough to scroll.** The test comes from
-Carbon: a modal suits a small set of editable fields, and once there are enough fields to
-require scrolling the work belongs in a side panel. So the deciding variable is length. Today
-both overlays in the app, Edit profile and Change password on the account pages, are modals.
+Every overlay is a `Modal`, a native `<dialog>` opened with `useDialog`.
 
 ## Response contract
 
@@ -528,7 +400,7 @@ rather than getting it in.
 ## Shared interface foundation
 
 The shared control system lives in `shared/ui/action/Button.tsx` and
-`Button.module.css`. Primary actions use signal blue with warm bone text. Secondary
+`Button.module.css`. Primary actions are coral with white text. Secondary
 controls use a raised surface and a visible boundary. Quiet actions have no
 resting boundary; destructive actions retain a semantic red treatment. The
 existing `PanelButton`, `ActionButton`, `LinkButton`, and auth submit control use
@@ -541,7 +413,7 @@ scale. Auth fields reuse the field control CSS with a taller input size.
 `Field` connects direct child controls with matching IDs to their hint and error
 text; composite controls must supply their own accessible descriptions.
 
-Drawers and dialogs share `useDialog`, using the native modal top layer for focus
+Dialogs use `useDialog`, using the native modal top layer for focus
 containment, background inertness, and nested overlays. Escape dismisses only the
 top modal. Closing or unmounting restores the previously focused control where
 it still exists. Mobile navigation hides closed links from keyboard navigation,

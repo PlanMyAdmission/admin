@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 
 import {
   BACKGROUND_COLOR,
+  HOME_PATH,
   SITE_DESCRIPTION,
   SITE_NAME,
   THEME_COLOR,
@@ -12,7 +13,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: SITE_NAME,
     short_name: SITE_NAME,
     description: SITE_DESCRIPTION,
-    start_url: '/account',
+    start_url: HOME_PATH,
     scope: '/',
     display: 'standalone',
     background_color: BACKGROUND_COLOR,

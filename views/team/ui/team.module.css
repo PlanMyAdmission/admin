@@ -1,0 +1,20 @@
+.table {
+  font-size: var(--font-size-control);
+}
+
+.name,
+.email {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.name {
+  font-weight: var(--font-weight-medium);
+}
+
+.email {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-text-subtle);
+}

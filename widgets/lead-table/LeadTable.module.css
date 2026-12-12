@@ -1,0 +1,66 @@
+.name,
+.value,
+.detail {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-accent-text);
+}
+
+a.name:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.detail {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-text-subtle);
+}
+
+.wide {
+  font-size: var(--font-size-control);
+}
+
+.narrow {
+  display: none;
+  list-style: none;
+}
+
+.narrow li {
+  border-bottom: var(--border-hairline-width) solid var(--color-border-soft);
+}
+
+.card {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+
+.cardMain {
+  min-width: 0;
+}
+
+.cardEnd {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+}
+
+@container admin (max-width: 40rem) {
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: block;
+  }
+}

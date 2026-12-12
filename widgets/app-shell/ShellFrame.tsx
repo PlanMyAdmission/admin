@@ -13,6 +13,7 @@ export async function ShellFrame({ children }: { children: ReactNode }) {
       name={displayName(viewer)}
       email={viewer.email}
       initials={initialsOf(viewer)}
+      admin={viewer.role === 'admin'}
       collapsed={jar.get(SIDEBAR_COOKIE)?.value === 'true'}
     >
       {children}
