@@ -297,7 +297,7 @@ The neutral carbon ramp removes the previous green-blue cast while preserving si
 
 ## Page width ownership
 
-The Account pages (Profile, Security) use the settings page width. The whole section owns the width constraint, not individual forms. Headers, fields, status, and actions consequently share an alignment boundary. Lists and analytics, such as the planned Leads, Tool runs and Overview pages, use the available workspace width. Long prose keeps its reading measure. Every page starts from the shared gutter. Drawers and modals use the overlay gutter and an overlay size container so their internal layouts respond to the panel, not the browser.
+The Account pages (Profile, Security) use the settings page width. The whole section owns the width constraint, not individual forms. Headers, fields, status, and actions consequently share an alignment boundary. Lists and analytics, such as Leads, AI results and Overview, use the available workspace width. Long prose keeps its reading measure. Every page starts from the shared gutter. Modals use the overlay gutter and an overlay size container so their internal layouts respond to the panel, not the browser.
 
 ## Applied reference findings
 
