@@ -1,0 +1,112 @@
+name: Deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DEPLOY_PATH: /opt/apps/pma/admin
+  REGISTRY_IMAGE: ghcr.io/planmyadmission/admin
+  SSH_TARGET: ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}
+  NEXT_PUBLIC_SITE_URL: https://admin.planmyadmission.com
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format:check
+      - run: npm run spellcheck
+  build-image:
+    needs: quality
+    if: github.event_name == 'push' && github.repository_owner == 'PlanMyAdmission'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.REGISTRY_IMAGE }}:latest
+            ${{ env.REGISTRY_IMAGE }}:sha-${{ github.sha }}
+          build-args: |
+            NEXT_PUBLIC_SITE_URL=${{ env.NEXT_PUBLIC_SITE_URL }}
+            NEXT_PUBLIC_GOOGLE_CLIENT_ID=${{ vars.NEXT_PUBLIC_GOOGLE_CLIENT_ID }}
+            NEXT_PUBLIC_SUPPORT_EMAIL=${{ vars.NEXT_PUBLIC_SUPPORT_EMAIL }}
+            NEXT_PUBLIC_SENTRY_DSN=${{ vars.NEXT_PUBLIC_SENTRY_DSN }}
+            CI_COMMIT_SHA=${{ github.sha }}
+          secrets: |
+            sentry_auth_token=${{ secrets.SENTRY_AUTH_TOKEN }}
+          cache-from: type=registry,ref=${{ env.REGISTRY_IMAGE }}:cache
+          cache-to: type=registry,ref=${{ env.REGISTRY_IMAGE }}:cache,mode=max
+
+  deploy:
+    needs: build-image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Connect to the VM
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          install -m 600 /dev/stdin ~/.ssh/id_ed25519 <<< "$SSH_KEY"
+          install -m 600 /dev/stdin ~/.ssh/known_hosts <<< "$SSH_KNOWN_HOSTS"
+      - name: Send the stack and its encrypted config
+        run: |
+          ssh "$SSH_TARGET" "mkdir -p '$DEPLOY_PATH'"
+          scp docker-compose.prod.yml env/prod.sops.env "$SSH_TARGET:$DEPLOY_PATH/"
+          ssh "$SSH_TARGET" "cd '$DEPLOY_PATH' && umask 077 && sops decrypt --output prod.env prod.sops.env"
+      - name: Log the VM in to the registry
+        env:
+          REGISTRY_TOKEN: ${{ github.token }}
+        run: |
+          ssh "$SSH_TARGET" "docker login ghcr.io -u '$GITHUB_ACTOR' --password-stdin" <<< "$REGISTRY_TOKEN"
+      - name: Start
+        run: |
+          ssh "$SSH_TARGET" bash -euo pipefail <<EOF
+          cd '$DEPLOY_PATH'
+          export REGISTRY_IMAGE='$REGISTRY_IMAGE'
+          export COMPOSE_FILE=docker-compose.prod.yml COMPOSE_ENV_FILES=prod.env
+          docker compose pull
+          docker compose up -d --wait --remove-orphans
+          docker image prune -af --filter 'until=168h'
+          EOF

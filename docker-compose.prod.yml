@@ -9,7 +9,7 @@ x-healthcheck: &healthcheck-defaults
 services:
   web:
     restart: unless-stopped
-    image: ${GITLAB_REGISTRY_IMAGE:?Set GITLAB_REGISTRY_IMAGE}/web:latest
+    image: ${REGISTRY_IMAGE:?Set REGISTRY_IMAGE}:latest
     env_file:
       - ./prod.env
     environment:
