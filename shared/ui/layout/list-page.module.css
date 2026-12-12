@@ -1,0 +1,22 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  width: 100%;
+  padding: var(--layout-section-padding) var(--layout-gutter) var(--space-12);
+}
+
+.page > section {
+  min-width: 0;
+}
+
+.foot {
+  composes: foot from '@/shared/ui/layout/collection-foot.module.css';
+}
+
+.truncate {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

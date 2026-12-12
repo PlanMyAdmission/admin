@@ -1,0 +1,57 @@
+.root {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.root::after {
+  content: '';
+  position: absolute;
+  right: var(--space-2);
+  width: 0.3125rem;
+  height: 0.3125rem;
+  border-right: var(--border-hairline-width) solid var(--color-text-muted);
+  border-bottom: var(--border-hairline-width) solid var(--color-text-muted);
+  transform: translateY(-0.0625rem) rotate(45deg);
+  pointer-events: none;
+}
+
+.root select {
+  appearance: none;
+  width: auto;
+  max-width: 12rem;
+  height: var(--layout-control-height-small);
+  padding: 0 var(--space-6) 0 var(--space-2);
+  font: inherit;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-ui);
+  cursor: pointer;
+}
+
+.root select:hover {
+  color: var(--color-text-primary);
+  background: var(--color-state-hover);
+}
+
+.root select:focus {
+  outline: none;
+  color: var(--color-text-primary);
+  background: var(--color-state-hover);
+}
+
+.root option {
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
+}
+
+.root[data-boxed] select {
+  height: var(--layout-control-height-compact);
+  border: var(--border-hairline-width) solid var(--color-border-soft);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-sunken);
+}

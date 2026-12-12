@@ -1,0 +1,7 @@
+[data-theme='warm'] {
+  --color-bg-deep: var(--color-bone-200);
+  --color-bg-sunken: var(--color-bone-75);
+  --color-bg-plane: var(--color-bone-25);
+  --color-bg-raised: var(--color-bone-10);
+  --color-bg-high: var(--color-bone-0);
+}

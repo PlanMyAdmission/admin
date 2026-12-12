@@ -1,40 +1,189 @@
-:root {
-  --bg: #09090c;
-  --panel: #0e1018;
-  --surface: #13151e;
-  --surface-input: #0c0e15;
-  --purple: #f40076;
-  --purple-light: #f7339a;
-  --purple-dark: #c1005d;
-  --purple-border: rgba(244, 0, 118, 0.22);
-  --text: #f0f0f2;
-  --text-muted: rgba(240, 240, 242, 0.42);
-  --border: rgba(255, 255, 255, 0.06);
-  --radius: 10px;
-  --green: #4ade80;
-  --yellow: #fbbf24;
-  --red: #f87171;
-  --sidebar-w: 260px;
-}
-
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html,
-body {
+html {
   height: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-space-grotesk, "Space Grotesk", sans-serif);
-  font-size: 15px;
-  line-height: 1.5;
+  overscroll-behavior-x: none;
+  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--tracking-body);
+  color: var(--color-text-primary);
+  background: var(--color-bg-deep);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--font-size-heading-medium);
+  line-height: var(--line-height-heading-medium);
+}
+
+h2 {
+  font-size: var(--font-size-body-large);
+  line-height: var(--line-height-body-large);
+}
+
+h3 {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+h4 {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lucide {
+  stroke-width: var(--icon-stroke-width);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+input,
+select {
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-control);
+}
+
+textarea {
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-control);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: var(--border-emphasis-width) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+:where(a, button, [role='button'], [tabindex]):focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+::selection {
+  color: var(--color-selection-text);
+  background: var(--color-selection-bg);
+}
+
+[data-theme-switching] *,
+[data-theme-switching] *::before,
+[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(app-header),
+::view-transition-group(page-composer) {
+  animation: none;
+  z-index: 20;
+}
+
+::view-transition-old(app-header),
+::view-transition-old(page-composer) {
+  display: none;
+}
+
+::view-transition-new(app-header),
+::view-transition-new(page-composer) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+button,
+input,
+select,
+textarea {
+  accent-color: var(--color-accent);
+}
+button:disabled {
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  button,
+  input,
+  select,
+  textarea {
+    forced-color-adjust: auto;
+  }
+  :focus-visible {
+    outline: 2px solid Highlight;
+  }
 }

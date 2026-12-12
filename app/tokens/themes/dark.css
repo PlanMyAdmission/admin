@@ -1,0 +1,55 @@
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg-deep: var(--color-carbon-1000);
+  --color-bg-sunken: var(--color-carbon-975);
+  --color-bg-plane: var(--color-carbon-950);
+  --color-bg-raised: var(--color-carbon-850);
+  --color-bg-high: var(--color-carbon-750);
+
+  --color-state-subtle: rgb(255 255 255 / 4%);
+  --color-state-hover: rgb(255 255 255 / 7%);
+  --color-state-active: rgb(255 255 255 / 12%);
+
+  --color-text-primary: var(--color-bone-50);
+  --color-text-muted: var(--color-mist-200);
+  --color-text-subtle: var(--color-mist-300);
+
+  --color-border-shell: rgb(255 255 255 / 6%);
+  --color-border-soft: rgb(255 255 255 / 8%);
+  --color-border: rgb(255 255 255 / 15%);
+  --color-border-strong: rgb(255 255 255 / 25%);
+
+  --color-accent: var(--color-signal-400);
+  --color-accent-text: var(--color-signal-300);
+  --color-accent-text-soft: var(--color-signal-200);
+
+  --color-danger-text: var(--color-danger-300);
+  --color-success-text: var(--color-success-200);
+  --color-warning-text: var(--color-human-200);
+
+  --color-success-fill: var(--color-success-300);
+  --color-warning-fill: var(--color-human-300);
+  --color-neutral-fill: var(--color-slate-200);
+
+  --color-stage-transcriber: var(--color-signal-200);
+  --color-stage-model: var(--color-signal-500);
+  --color-stage-voice: var(--color-signal-350);
+
+  --color-wave-trace: var(--color-mist-100);
+  --color-wave-trace-accent: var(--color-signal-300);
+
+  --color-orb-ring: var(--color-signal-200);
+  --color-orb-band: var(--color-signal-400);
+
+  --color-chip-on-dark: var(--color-chip-light);
+  --color-mark-mono: currentcolor;
+
+  --color-focus-ring: var(--color-signal-400);
+  --color-selection-bg: var(--color-signal-400);
+
+  --color-overlay: color-mix(in srgb, var(--color-bg-deep) 60%, transparent);
+  --shadow-raised: 0 1rem 3rem
+    color-mix(in srgb, var(--color-bg-deep) 32%, transparent);
+}

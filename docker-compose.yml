@@ -1,0 +1,25 @@
+name: pma-admin-dev
+
+services:
+  web:
+    image: node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32
+    working_dir: /app
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - '3001:3000'
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+    environment:
+      - NODE_ENV=development
+    env_file:
+      - .env
+    networks:
+      - pma-dev-shared
+
+networks:
+  pma-dev-shared:
+    external: true
+
+volumes:
+  node_modules:

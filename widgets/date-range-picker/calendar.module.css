@@ -1,0 +1,186 @@
+.root {
+  position: relative;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-small);
+  line-height: 1;
+}
+
+.months {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.month {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.monthCaption {
+  display: flex;
+  align-items: center;
+  height: 2rem;
+}
+
+.captionLabel {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  font-weight: var(--font-weight-medium);
+}
+
+.nav {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 2rem;
+}
+
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-ui);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.navButton:hover:not([aria-disabled='true']) {
+  background: var(--color-state-hover);
+  color: var(--color-text-primary);
+}
+.navButton[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.3;
+}
+.navButton:focus-visible {
+  outline: var(--border-emphasis-width) solid var(--color-focus-ring);
+  outline-offset: calc(-1 * var(--border-emphasis-width));
+}
+
+.chevron {
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: currentColor;
+}
+
+.grid {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.weekday {
+  width: 2.25rem;
+  height: 1.75rem;
+  padding: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-meta);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+}
+
+.day {
+  position: relative;
+  isolation: isolate;
+  width: 2.25rem;
+  height: 2.125rem;
+  padding: 0;
+  text-align: center;
+}
+
+.dayButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.dayButton:hover:not(:disabled) {
+  background: var(--color-state-hover);
+}
+.dayButton:focus-visible {
+  outline: var(--border-emphasis-width) solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+.dayButton:disabled {
+  cursor: default;
+}
+
+.today .dayButton {
+  font-weight: var(--font-weight-medium);
+}
+.today::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0.125rem;
+  width: 0.1875rem;
+  height: 0.1875rem;
+  margin-left: -0.09375rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.disabled,
+.outside {
+  color: var(--color-text-subtle);
+}
+.disabled {
+  opacity: 0.45;
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+.rangeMiddle::before,
+.rangeStart::before,
+.rangeEnd::before {
+  content: '';
+  position: absolute;
+  inset: 0.25rem 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+}
+.rangeStart::before {
+  left: 50%;
+}
+.rangeEnd::before {
+  right: 50%;
+}
+.rangeStart.rangeEnd::before {
+  content: none;
+}
+
+.rangeStart .dayButton,
+.rangeEnd .dayButton {
+  background: var(--color-action-primary);
+  color: var(--color-action-primary-text);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (max-width: 40rem) {
+  .months,
+  .month,
+  .grid {
+    width: 100%;
+  }
+  .weekday,
+  .day {
+    width: auto;
+  }
+}

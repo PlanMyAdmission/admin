@@ -1,0 +1,14 @@
+.digest {
+  font-family: var(--font-family-mono);
+  color: var(--color-text-primary);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.support {
+  color: var(--color-accent-text);
+}
+
+.support:hover {
+  text-decoration: underline;
+}

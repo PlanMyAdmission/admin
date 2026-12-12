@@ -1,0 +1,118 @@
+:root {
+  --line-height-reading: 1.7;
+
+  --font-family-display: var(--font-sans), 'Manrope', system-ui, sans-serif;
+  --font-family-ui: var(--font-ui), 'Geist', system-ui, sans-serif;
+  --font-family-mono:
+    var(--font-mono), ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo,
+    Consolas, monospace;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --font-size-meta: 0.75rem;
+  --font-size-small: 0.8125rem;
+  --font-size-body: 0.9375rem;
+  --font-size-body-large: 0.9375rem;
+  --font-size-control: 0.875rem;
+  --font-size-input: var(--font-size-control);
+  --line-height-input: var(--line-height-control);
+  --font-size-heading-small: 1.125rem;
+  --font-size-heading-medium: 1.5rem;
+  --font-size-heading-large: 2rem;
+
+  --line-height-meta: calc(16 / 12);
+  --line-height-small: calc(20 / 13);
+  --line-height-body: calc(22 / 15);
+  --line-height-body-large: calc(24 / 15);
+  --line-height-control: calc(20 / 14);
+  --line-height-heading-small: calc(26 / 18);
+  --line-height-heading-medium: calc(32 / 24);
+  --line-height-heading-large: calc(40 / 32);
+
+  --tracking-meta: 0.08em;
+  --tracking-meta-wide: 0.2em;
+  --tracking-label: 0.04em;
+  --tracking-body: 0;
+  --tracking-heading: -0.02em;
+  --tracking-display: -0.045em;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --layout-gutter: var(--space-6);
+  --layout-content-max: 87.5rem;
+  --layout-shell-inset: var(--space-2);
+  --layout-sidebar-width: 14rem;
+  --layout-nav-row-height: 1.875rem;
+  --layout-sidebar-width-icon: 3rem;
+  --layout-sidebar-width-mobile: 18rem;
+  --layout-header-height: 2.75rem;
+  --layout-composer-min-height: 4rem;
+  --layout-modal-width: 28rem;
+  --layout-modal-wide-width: 54rem;
+  --layout-command-width: 40rem;
+  --layout-overlay-gutter: var(--layout-gutter);
+  --layout-drawer-narrow-width: 28rem;
+  --layout-drawer-width: 34rem;
+  --layout-drawer-wide-width: 42rem;
+  --layout-control-height: 2.75rem;
+  --layout-control-height-compact: 2.25rem;
+  --layout-control-height-small: 2rem;
+  --layout-prompt-width: 48rem;
+  --layout-settings-max: 64rem;
+  --layout-reading-max: 48rem;
+  --layout-section-gap: var(--space-5);
+  --layout-section-padding: var(--space-8);
+  --layout-measure: 66ch;
+  --layout-measure-narrow: 44ch;
+  --layout-list-max-height: min(30rem, 58dvh);
+  --layout-stage-inset: clamp(var(--space-8), 12dvh, var(--space-16) * 2);
+
+  --radius-ui: 0.375rem;
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+  --radius-shell: 0.75rem;
+  --radius-round: 999rem;
+
+  --border-hairline-width: 1px;
+  --border-emphasis-width: 2px;
+  --icon-stroke-width: 1.8;
+  --icon-stroke-width-dense: 2.5;
+  --opacity-inactive: 0.6;
+
+  --motion-duration-hover: 140ms;
+  --motion-duration-reveal: 180ms;
+  --motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --motion-delay-skeleton: 120ms;
+}
+
+@media (max-width: 48rem) {
+  :root {
+    --layout-gutter: var(--space-4);
+    --font-size-heading-medium: 1.25rem;
+    --line-height-heading-medium: 1.4;
+    --font-size-heading-large: 1.5rem;
+    --line-height-heading-large: calc(32 / 24);
+  }
+}
+
+@media (pointer: coarse) {
+  :root {
+    --layout-nav-row-height: 2.75rem;
+    --font-size-input: 1rem;
+    --line-height-input: calc(24 / 16);
+    --layout-control-height-compact: 2.75rem;
+    --layout-control-height-small: 2.75rem;
+  }
+}

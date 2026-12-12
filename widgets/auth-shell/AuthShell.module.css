@@ -1,0 +1,112 @@
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-10);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--space-8) var(--layout-gutter);
+  background: var(--color-bg-deep);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.column {
+  width: 100%;
+  max-width: 20rem;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.wordmark {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text-muted);
+}
+
+.title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-heading-medium);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-heading-medium);
+  letter-spacing: var(--tracking-display);
+  text-align: center;
+}
+
+.lede {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.alt {
+  margin-top: var(--space-6);
+  text-align: center;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-text-muted);
+}
+
+.alt a,
+.alt button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-accent-text);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.alt a:hover,
+.alt button:hover {
+  text-decoration: underline;
+}
+
+.alt button:disabled {
+  cursor: progress;
+  text-decoration: none;
+}
+
+.legal {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+  color: var(--color-text-subtle);
+}
+
+.legal > * + *::before {
+  content: '·' / '';
+  display: inline-block;
+  margin-right: var(--space-3);
+  color: var(--color-text-subtle);
+}
+
+.legal button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.legal a:hover,
+.legal button:hover {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+}

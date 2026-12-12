@@ -1,0 +1,26 @@
+name: pma-admin
+
+x-healthcheck: &healthcheck-defaults
+  interval: 10s
+  timeout: 5s
+  retries: 5
+  start_period: 40s
+
+services:
+  web:
+    restart: unless-stopped
+    image: ${REGISTRY_IMAGE:?Set REGISTRY_IMAGE}:latest
+    env_file:
+      - ./prod.env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    ports:
+      - '127.0.0.1:9701:3000'
+    healthcheck:
+      <<: *healthcheck-defaults
+      test:
+        - CMD
+        - node
+        - -e
+        - require('http').get('http://localhost:3000/healthz',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))

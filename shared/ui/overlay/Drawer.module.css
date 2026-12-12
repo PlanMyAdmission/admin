@@ -1,0 +1,199 @@
+.root {
+  position: fixed;
+  inset: var(--drawer-top, 0px) var(--drawer-right, 0px) auto auto;
+  z-index: 55;
+  width: var(--drawer-available-width, 100vw);
+  max-width: 100%;
+  height: var(--drawer-height, 100dvh);
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+}
+.root:focus {
+  outline: none;
+}
+.root::backdrop {
+  background: transparent;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: var(--color-overlay);
+  cursor: pointer;
+  animation: fade var(--motion-duration-reveal) var(--motion-ease-out);
+}
+
+.root[data-nested] .backdrop {
+  background: color-mix(in srgb, var(--color-overlay) 50%, transparent);
+}
+
+.panel {
+  position: relative;
+  z-index: 1;
+  container: overlay / inline-size;
+  height: 100%;
+  width: min(var(--layout-drawer-width), 100%);
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-plane);
+  box-shadow: var(--shadow-raised);
+  border-left: var(--border-hairline-width) solid var(--color-border);
+  border-radius: 0 var(--radius-shell) var(--radius-shell) 0;
+  overflow: hidden;
+  animation: slide var(--motion-duration-reveal) var(--motion-ease-standard);
+}
+
+.root[data-size='narrow'] .panel {
+  width: min(var(--layout-drawer-narrow-width), 100%);
+}
+
+.root[data-size='wide'] .panel {
+  width: min(var(--layout-drawer-wide-width), 100%);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(var(--space-3));
+  }
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  flex: none;
+  padding: var(--space-5) var(--layout-overlay-gutter) var(--space-4);
+  border-bottom: var(--border-hairline-width) solid var(--color-border-soft);
+}
+
+.headMain {
+  min-width: 0;
+}
+
+.headMain h2 {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-heading-small);
+  line-height: var(--line-height-heading-small);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+}
+
+.headMain p {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-text-muted);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-left: auto;
+  width: var(--layout-control-height-small);
+  height: var(--layout-control-height-small);
+  border: 0;
+  border-radius: var(--radius-ui);
+  background: none;
+  color: var(--color-text-subtle);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--color-text-primary);
+  background: var(--color-state-hover);
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow: clip auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+  padding: var(--space-5) var(--layout-overlay-gutter);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.body[data-flush] {
+  padding: 0;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+  padding: var(--space-4) var(--layout-overlay-gutter);
+  border-top: var(--border-hairline-width) solid var(--color-border-soft);
+}
+
+.foot > *:first-child {
+  margin-left: auto;
+}
+
+.foot > :first-child:not(button):not(a) {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+@media (max-width: 40rem) {
+  .head,
+  .body,
+  .foot {
+    padding-inline: var(--space-4);
+  }
+
+  .foot {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 48rem) {
+  .panel {
+    border-radius: 0;
+  }
+}
+
+.root[data-closing] {
+  pointer-events: none;
+}
+.root[data-closing] > .panel {
+  animation: exitPanel var(--motion-duration-hover) var(--motion-ease-out)
+    forwards;
+}
+.root[data-closing] > .backdrop {
+  animation: exitBackdrop var(--motion-duration-hover) var(--motion-ease-out)
+    forwards;
+}
+@keyframes exitPanel {
+  to {
+    opacity: 0;
+    transform: translateX(var(--space-3));
+  }
+}
+@keyframes exitBackdrop {
+  to {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,44 @@
+.address {
+  display: block;
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-hairline-width) solid var(--color-border-soft);
+  border-radius: var(--radius-ui);
+  background: var(--color-bg-raised);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.escape {
+  padding-top: var(--space-4);
+  border-top: var(--border-hairline-width) solid var(--color-border-soft);
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+  color: var(--color-text-subtle);
+  text-align: center;
+}
+
+.escape a,
+.escape button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--color-accent-text);
+  cursor: pointer;
+}
+
+.escape a:hover,
+.escape button:hover {
+  text-decoration: underline;
+}

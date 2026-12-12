@@ -1,0 +1,47 @@
+.form,
+.fields {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.fields {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.notice {
+  padding-block: var(--space-3);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-text-muted);
+}
+@container overlay (max-width: 22rem) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: var(--border-hairline-width) solid var(--color-border-soft);
+}
+
+@container overlay (min-width: 0) {
+  .actions {
+    position: sticky;
+    bottom: calc(var(--space-4) * -1);
+    z-index: 1;
+    margin-bottom: calc(var(--space-4) * -1);
+    padding-bottom: var(--space-4);
+    background: var(--color-bg-plane);
+  }
+}

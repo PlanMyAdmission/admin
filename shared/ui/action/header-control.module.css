@@ -1,0 +1,35 @@
+.control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--layout-control-height-compact);
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-hairline-width) solid var(--color-border-soft);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--motion-duration-hover) var(--motion-ease-out);
+}
+.control:hover:not(:disabled) {
+  background: var(--color-state-subtle);
+}
+.control:focus-visible {
+  outline: var(--border-emphasis-width) solid var(--color-focus-ring);
+  outline-offset: var(--border-emphasis-width);
+}
+.control:disabled {
+  cursor: progress;
+}
+.control > svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-text-muted);
+}

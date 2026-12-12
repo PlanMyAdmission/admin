@@ -1,0 +1,19 @@
+:root {
+  --color-site-light-ground: var(--color-canvas-muted);
+  --color-site-light-surface: var(--color-bone-100);
+  --color-site-light-block: color-mix(
+    in srgb,
+    var(--color-ink) 12%,
+    transparent
+  );
+  --color-site-light-block-strong: color-mix(
+    in srgb,
+    var(--color-ink) 20%,
+    transparent
+  );
+  --color-site-dark-ground: var(--color-carbon-900);
+  --color-site-dark-block: rgb(255 255 255 / 7%);
+  --color-site-dark-block-strong: rgb(255 255 255 / 12%);
+
+  --color-chip-light: var(--color-bone-25);
+}

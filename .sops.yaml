@@ -1,0 +1,3 @@
+creation_rules:
+  - path_regex: env/prod\.sops\.env$
+    gcp_kms: projects/planmyadmission/locations/global/keyRings/pma/cryptoKeys/prod

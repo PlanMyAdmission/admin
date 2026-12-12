@@ -1,0 +1,22 @@
+.button {
+  composes: control from './header-control.module.css';
+  justify-content: center;
+  min-width: var(--layout-control-height-compact);
+  padding: 0 var(--space-2);
+}
+.button[data-state='done'] {
+  border-color: var(--color-success-fill);
+  background: var(--color-success-wash-strong);
+  color: var(--color-success-text);
+}
+.button[data-state='done'] > svg {
+  color: var(--color-success-text);
+}
+.button[data-state='failed'] {
+  border-color: var(--color-danger-line);
+  background: var(--color-danger-wash);
+  color: var(--color-danger-text);
+}
+.button[data-state='failed'] > svg {
+  color: var(--color-danger-text);
+}

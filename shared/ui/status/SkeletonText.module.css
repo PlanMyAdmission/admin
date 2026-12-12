@@ -1,0 +1,25 @@
+.text {
+  display: flex;
+  align-items: center;
+  height: calc(var(--skeleton-font) * var(--skeleton-line));
+}
+
+.meta {
+  --skeleton-font: var(--font-size-meta);
+  --skeleton-line: var(--line-height-meta);
+}
+
+.small {
+  --skeleton-font: var(--font-size-small);
+  --skeleton-line: var(--line-height-small);
+}
+
+.body {
+  --skeleton-font: var(--font-size-body);
+  --skeleton-line: var(--line-height-body);
+}
+
+.heading {
+  --skeleton-font: var(--font-size-heading-small);
+  --skeleton-line: var(--line-height-heading-small);
+}

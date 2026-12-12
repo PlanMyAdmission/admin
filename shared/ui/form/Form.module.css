@@ -1,0 +1,74 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.input {
+  min-height: var(--layout-control-height);
+  height: var(--layout-control-height);
+}
+
+.error {
+  background: var(--color-danger-wash);
+  padding: var(--space-3);
+  border: var(--border-hairline-width) solid var(--color-danger-line);
+  border-radius: var(--radius-ui);
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+  color: var(--color-danger-text);
+}
+
+.aside {
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+  color: var(--color-accent-text);
+}
+
+.aside:hover {
+  text-decoration: underline;
+}
+
+.inputWrap {
+  position: relative;
+}
+
+.reveal {
+  position: absolute;
+  right: var(--space-2);
+  top: 50%;
+  translate: 0 -50%;
+  padding: var(--space-1);
+  border: 0;
+  background: none;
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+  color: var(--color-text-subtle);
+  cursor: pointer;
+}
+
+.reveal:hover {
+  color: var(--color-text-primary);
+}
+
+.hasReveal {
+  padding-right: 3rem;
+}
+
+.rowLabel {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.strengthWord {
+  flex: none;
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-subtle);
+}
+
+.strengthWord[data-complete] {
+  color: var(--color-success-text);
+}

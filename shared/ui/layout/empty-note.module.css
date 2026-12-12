@@ -1,0 +1,6 @@
+.note {
+  max-width: var(--layout-measure);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-text-muted);
+}

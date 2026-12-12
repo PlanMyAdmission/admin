@@ -1,0 +1,36 @@
+.avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-round);
+  background: var(--color-bg-high);
+  color: var(--color-text-muted);
+}
+
+.initials {
+  font-size: var(--font-size-small);
+  line-height: 1;
+  font-weight: var(--font-weight-medium);
+}
+
+.fallback {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.badge {
+  position: absolute;
+  inset-block-end: -0.125rem;
+  inset-inline-end: -0.125rem;
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: var(--radius-round);
+  background: var(--color-bg-plane);
+}

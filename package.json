@@ -1,43 +1,61 @@
 {
-  "name": "admin-bot",
+  "name": "pma-admin",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
-    "prepare": "husky install",
-    "dev": "next dev -p 3001",
     "build": "next build",
-    "start": "next start -p 3001",
-    "lint": "eslint",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "dev": "next dev",
     "format": "prettier --write .",
-    "precommit": "lint-staged",
-    "spellcheck": "cspell \"gateway/**/*.{js,ts,json,md}\" \"services/**/*.{js,ts,json,md}\" \"packages/**/*.{js,ts,json,md}\""
+    "format:check": "prettier --check .",
+    "lint": "eslint",
+    "prepare": "husky",
+    "spellcheck": "cspell \"**/*.{js,jsx,ts,tsx,json,md}\"",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "axios": "^1.6.0",
-    "d3-cloud": "^1.2.9",
-    "husky": "^8.0.3",
-    "lucide-react": "^0.577.0",
-    "next": "16.1.7",
-    "prettier": "^3.8.1",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "recharts": "^3.8.1",
-    "zod": "^3.22.4"
+    "@daypicker/react": "^10.0.2",
+    "@sentry/nextjs": "^11.0.0",
+    "jose": "^6.2.8",
+    "lucide-react": "^1.41.0",
+    "next": "16.3.6",
+    "next-intl": "^4.14.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-markdown": "^10.1.0",
+    "recharts": "^3.10.1",
+    "remark-breaks": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
-    "@commitlint/cli": "^20.3.1",
-    "@commitlint/config-conventional": "^20.3.1",
-    "@tailwindcss/postcss": "^4",
-    "cspell": "^9.6.0",
+    "@commitlint/cli": "^19.6.1",
+    "@commitlint/config-conventional": "^19.6.0",
+    "@types/hast": "^3.0.5",
+    "@types/node": "^26.1.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "cspell": "^8.17.1",
     "eslint": "^9",
-    "eslint-config-next": "16.1.7",
-    "tailwindcss": "^4"
+    "eslint-config-next": "16.3.6",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.3.0",
+    "postcss": "^8.5.23",
+    "prettier": "^3.4.2",
+    "typescript": "^6.0.3"
   },
   "lint-staged": {
-    "*.js": [
-      "eslint",
+    "*.{js,jsx,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css}": [
       "prettier --write",
-      "cspell --no-progress"
+      "cspell --no-progress --no-must-find-files"
     ]
   }
 }

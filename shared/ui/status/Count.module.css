@@ -1,0 +1,20 @@
+.count {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-round);
+  background: var(--color-bg-high);
+  font-size: var(--font-size-meta);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.count[data-highlight] {
+  background: var(--color-action-primary);
+  color: var(--color-action-primary-text);
+}

@@ -1,0 +1,138 @@
+.scroller {
+  --table-surface: var(--color-bg-plane);
+
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.capped {
+  max-height: var(--layout-list-max-height);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.capped thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-top: var(--space-2);
+  background: var(--table-surface);
+}
+
+.capped thead th:first-child {
+  z-index: 3;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4);
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.table th:first-child,
+.table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding-left: 0;
+  background: var(--table-surface);
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
+
+.table thead th {
+  padding-top: 0;
+  padding-bottom: var(--space-2);
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-label);
+  color: var(--color-text-subtle);
+  border-bottom: var(--border-hairline-width) solid var(--color-border-soft);
+}
+
+.table tbody tr + tr th,
+.table tbody tr + tr td {
+  border-top: var(--border-hairline-width) solid var(--color-border-soft);
+}
+
+.table .num {
+  text-align: right;
+}
+
+.table td.num {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.table td.num[data-muted] {
+  color: var(--color-text-faint);
+}
+
+.quietLink {
+  color: var(--color-text-subtle);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--motion-duration-hover) var(--motion-ease-out);
+}
+
+.quietLink:hover {
+  color: var(--color-text-primary);
+}
+
+.iconLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.rowHead {
+  font-weight: var(--font-weight-regular);
+}
+
+.rowName,
+.rowCode {
+  display: block;
+  overflow: hidden;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowName {
+  font-weight: var(--font-weight-medium);
+}
+
+.rowCode {
+  font-family: var(--font-family-mono);
+}
+
+@container admin (max-width: 48rem) {
+  .table th,
+  .table td {
+    padding-right: var(--space-3);
+  }
+}

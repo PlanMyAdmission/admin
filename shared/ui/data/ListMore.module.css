@@ -1,0 +1,15 @@
+.more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 1px;
+  padding-block: var(--space-3);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-text-subtle);
+}
+
+.error {
+  color: var(--color-danger-text);
+}

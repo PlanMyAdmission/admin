@@ -1,0 +1,203 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(var(--layout-modal-width), calc(100% - 2 * var(--space-5)));
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--space-5));
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  color: var(--color-text-primary);
+  background: transparent;
+  border: 0;
+}
+
+.dialog:focus {
+  outline: none;
+}
+
+.dialog[data-wide] {
+  width: min(var(--layout-modal-wide-width), calc(100% - 2 * var(--space-6)));
+}
+
+.dialog[data-flush] > .panel {
+  height: min(38rem, calc(100dvh - 2 * var(--space-5)));
+}
+
+.dialog::backdrop {
+  background: var(--color-overlay);
+  backdrop-filter: blur(8px);
+  animation: fade var(--motion-duration-reveal) var(--motion-ease-out);
+}
+
+.dialog[data-nested]::backdrop {
+  background: color-mix(in srgb, var(--color-bg-deep) 32%, transparent);
+}
+
+.panel {
+  container: overlay / inline-size;
+  display: flex;
+  max-height: calc(100dvh - 2 * var(--space-5));
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-bg-plane);
+  border: var(--border-hairline-width) solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-raised);
+  animation: reveal var(--motion-duration-reveal) var(--motion-ease-standard);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  flex: none;
+  padding: var(--space-2) var(--space-4);
+}
+
+.headMain {
+  min-width: 0;
+}
+
+.back {
+  display: grid;
+  width: var(--layout-control-height-small);
+  height: var(--layout-control-height-small);
+  flex: none;
+  place-items: center;
+  margin-left: calc(var(--space-1) * -1);
+  border: 0;
+  border-radius: var(--radius-ui);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    color var(--motion-duration-hover) var(--motion-ease-out),
+    background var(--motion-duration-hover) var(--motion-ease-out);
+}
+
+.back:hover {
+  color: var(--color-text-primary);
+  background: var(--color-state-hover);
+}
+
+.headMain h2 {
+  display: flex;
+  align-items: center;
+  min-height: var(--layout-control-height-small);
+  overflow-wrap: anywhere;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-heading);
+}
+
+.headMain p {
+  margin-top: var(--space-1);
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-text-muted);
+}
+
+.close {
+  display: grid;
+  width: var(--layout-control-height-small);
+  height: var(--layout-control-height-small);
+  flex: none;
+  place-items: center;
+  margin-left: auto;
+  border: 0;
+  border-radius: var(--radius-ui);
+  background: none;
+  color: var(--color-text-subtle);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--color-text-primary);
+  background: var(--color-state-hover);
+}
+
+.body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  overflow: clip auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.dialog[data-flush] > .panel > .body {
+  gap: 0;
+  overflow: hidden;
+  padding: 0;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2)) scale(0.99);
+  }
+}
+
+@media (max-width: 40rem) {
+  .dialog {
+    width: min(var(--layout-modal-width), calc(100% - 2 * var(--space-4)));
+    max-height: calc(100dvh - 2 * var(--space-4));
+  }
+
+  .dialog[data-wide] {
+    width: min(var(--layout-modal-wide-width), calc(100% - 2 * var(--space-4)));
+    max-height: calc(100dvh - 2 * var(--space-4));
+  }
+
+  .panel {
+    max-height: calc(100dvh - 2 * var(--space-4));
+  }
+
+  .dialog[data-flush] > .panel {
+    height: min(38rem, calc(100dvh - 2 * var(--space-4)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog::backdrop,
+  .panel {
+    animation: none;
+  }
+}
+
+.dialog[data-closing] {
+  pointer-events: none;
+}
+.dialog[data-closing] > .panel {
+  animation: exitPanel var(--motion-duration-hover) var(--motion-ease-out)
+    forwards;
+}
+.dialog[data-closing]::backdrop {
+  animation: exitBackdrop var(--motion-duration-hover) var(--motion-ease-out)
+    forwards;
+}
+@keyframes exitPanel {
+  to {
+    opacity: 0;
+    transform: translateY(var(--space-2)) scale(0.98);
+  }
+}
+@keyframes exitBackdrop {
+  to {
+    opacity: 0;
+  }
+}
