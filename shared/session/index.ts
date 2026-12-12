@@ -1,6 +1,12 @@
 export { completeSignIn } from './complete-sign-in';
-export { requireViewer, requireVerifiedViewer } from './guards';
-export { verifySession, displayName, initialsOf, type Viewer } from './dal';
+export { requireAdmin, requireViewer, requireVerifiedViewer } from './guards';
+export {
+  verifySession,
+  displayName,
+  initialsOf,
+  type StaffRole,
+  type Viewer,
+} from './dal';
 export {
   clearSession,
   freshSession,

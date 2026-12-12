@@ -1,0 +1,110 @@
+:root {
+  color-scheme: light;
+
+  --color-bg-deep: var(--color-mist-100);
+  --color-bg-sunken: var(--color-mist-50);
+  --color-bg-plane: var(--color-white);
+  --color-bg-raised: var(--color-white);
+  --color-bg-high: var(--color-white);
+
+  --color-state-subtle: color-mix(in srgb, var(--color-ink) 4.5%, transparent);
+  --color-state-hover: color-mix(in srgb, var(--color-ink) 8%, transparent);
+  --color-state-active: color-mix(in srgb, var(--color-ink) 15%, transparent);
+
+  --color-text-primary: var(--color-navy-900);
+  --color-text-muted: var(--color-slate-700);
+  --color-text-subtle: var(--color-slate-600);
+
+  --color-border-shell: color-mix(in srgb, var(--color-ink) 6.5%, transparent);
+  --color-border-soft: color-mix(in srgb, var(--color-ink) 9%, transparent);
+  --color-border: color-mix(in srgb, var(--color-ink) 19.5%, transparent);
+  --color-border-strong: color-mix(
+    in srgb,
+    var(--color-ink) 33.5%,
+    transparent
+  );
+
+  --color-accent: var(--color-navy-700);
+  --color-accent-text: var(--color-navy-700);
+  --color-accent-text-soft: var(--color-navy-500);
+
+  --color-danger-text: var(--color-danger-700);
+  --color-success-text: var(--color-success-700);
+  --color-warning-text: var(--color-amber-700);
+
+  --color-success-fill: var(--color-success-600);
+  --color-warning-fill: var(--color-amber-500);
+  --color-neutral-fill: var(--color-slate-200);
+
+  --color-focus-ring: var(--color-navy-700);
+  --color-selection-bg: var(--color-navy-200);
+
+  --color-overlay: color-mix(in srgb, var(--color-ink) 32%, transparent);
+  --shadow-raised: 0 1rem 3rem
+    color-mix(in srgb, var(--color-ink) 12%, transparent);
+
+  --color-danger: var(--color-danger-500);
+  --color-warning: var(--color-amber-500);
+  --color-selection-text: var(--color-navy-900);
+
+  --color-action-primary: var(--color-coral-500);
+  --color-action-primary-hover: var(--color-coral-600);
+  --color-action-primary-text: var(--color-white);
+  --color-action-positive: var(--color-success-600);
+  --color-action-positive-hover: var(--color-success-700);
+  --color-action-positive-text: var(--color-white);
+
+  --color-text-faint: color-mix(
+    in srgb,
+    var(--color-text-subtle) 50%,
+    transparent
+  );
+
+  --color-control-bg: var(--color-bg-raised);
+  --color-control-border: var(--color-border);
+
+  --color-warning-wash: color-mix(
+    in srgb,
+    var(--color-warning) 10%,
+    transparent
+  );
+  --color-warning-wash-strong: color-mix(
+    in srgb,
+    var(--color-warning) 15%,
+    transparent
+  );
+  --color-warning-line: color-mix(
+    in srgb,
+    var(--color-warning) 35%,
+    transparent
+  );
+
+  --color-accent-wash: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  --color-accent-wash-strong: color-mix(
+    in srgb,
+    var(--color-accent) 16%,
+    transparent
+  );
+  --color-accent-line: color-mix(in srgb, var(--color-accent) 35%, transparent);
+
+  --color-danger-wash: color-mix(in srgb, var(--color-danger) 10%, transparent);
+  --color-danger-wash-strong: color-mix(
+    in srgb,
+    var(--color-danger) 15%,
+    transparent
+  );
+  --color-danger-line: color-mix(in srgb, var(--color-danger) 35%, transparent);
+  --color-danger-line-strong: color-mix(
+    in srgb,
+    var(--color-danger) 55%,
+    transparent
+  );
+
+  --color-success-wash-strong: color-mix(
+    in srgb,
+    var(--color-success-300) 15%,
+    transparent
+  );
+
+  --shadow-control: 0 1px 2px rgb(0 0 0 / 14%);
+}

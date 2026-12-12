@@ -1,0 +1,24 @@
+.sections {
+  border-top: var(--border-hairline-width) solid var(--color-border-soft);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: var(--border-hairline-width) solid var(--color-border-soft);
+}
+
+.pair > * + * {
+  border-left: var(--border-hairline-width) solid var(--color-border-soft);
+}
+
+@container admin (max-width: 48rem) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pair > * + * {
+    border-top: var(--border-hairline-width) solid var(--color-border-soft);
+    border-left: 0;
+  }
+}

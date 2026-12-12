@@ -6,7 +6,13 @@ import { seal, unseal } from '@/shared/session/seal';
 import { cookieOptions, isExpiring, rotate } from '@/shared/session/session';
 import { SESSION_COOKIE } from '@/shared/session/session-types';
 
-const PROTECTED_PREFIXES = ['/account'];
+const PROTECTED_PREFIXES = [
+  '/account',
+  '/leads',
+  '/overview',
+  '/results',
+  '/team',
+];
 
 function isProtected(pathname: string): boolean {
   return PROTECTED_PREFIXES.some((prefix) => pathname.startsWith(prefix));

@@ -22,12 +22,9 @@
 
 .name {
   min-width: 0;
-  overflow: hidden;
   font-size: var(--font-size-small);
   line-height: var(--line-height-small);
   color: var(--color-text-primary);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .track {
@@ -49,11 +46,11 @@
 }
 
 .fill[data-tone='neutral'] {
-  background: var(--color-neutral-fill);
+  background: var(--color-warning-fill);
 }
 
 .fill[data-tone='negative'] {
-  background: var(--color-warning-fill);
+  background: var(--color-danger);
 }
 
 .value,

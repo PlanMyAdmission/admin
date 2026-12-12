@@ -5,7 +5,7 @@ export function Badge({
   tone = 'neutral',
 }: {
   children: string;
-  tone?: 'neutral' | 'success' | 'warning' | 'danger';
+  tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
 }) {
   return <span className={`${styles.badge} ${styles[tone]}`}>{children}</span>;
 }

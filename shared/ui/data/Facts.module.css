@@ -1,0 +1,26 @@
+.facts {
+  display: grid;
+  gap: var(--space-3);
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-control);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.fact dt {
+  color: var(--color-text-subtle);
+}
+
+.fact dd {
+  overflow-wrap: anywhere;
+}
+
+.fact a {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

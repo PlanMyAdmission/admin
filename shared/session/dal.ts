@@ -3,6 +3,8 @@ import { cache } from 'react';
 import { callUpstream, newRequestId } from '@/shared/api/upstream';
 import { readSession } from './session';
 
+export type StaffRole = 'admin' | 'counsellor';
+
 export type Viewer = {
   id: string;
   email: string;
@@ -11,6 +13,7 @@ export type Viewer = {
   first_name: string | null;
   last_name: string | null;
   image: string | null;
+  role: StaffRole;
   created_at: string;
 };
 

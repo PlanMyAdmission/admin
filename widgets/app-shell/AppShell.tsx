@@ -10,12 +10,14 @@ export function AppShell({
   name,
   email,
   initials,
+  admin,
   collapsed,
   children,
 }: {
   name: string;
   email: string;
   initials: string;
+  admin: boolean;
   collapsed: boolean;
   children: ReactNode;
 }) {
@@ -30,7 +32,7 @@ export function AppShell({
             name={name}
             email={email}
             initials={initials}
-            nav={<SidebarNav />}
+            nav={<SidebarNav admin={admin} />}
           />
           <div className={styles.workbench} id="admin-workbench">
             <Workspace className={styles.workspace}>

@@ -3,33 +3,26 @@
 import { usePathname } from 'next/navigation';
 
 import styles from './AppShell.module.css';
-import { isEntryPath, NAV_GROUPS } from './nav';
+import { isEntryPath, NAV_ENTRIES } from './nav';
 import { NavLink } from './NavLink';
 
-export function PrimaryNav() {
+export function PrimaryNav({ admin }: { admin: boolean }) {
   const pathname = usePathname();
 
-  return NAV_GROUPS.map((group) => (
-    <ul
-      key={group.entries[0].key}
-      className={styles.group}
-      aria-label={group.label ?? undefined}
-    >
-      {group.label && (
-        <li className={styles.groupLabel} aria-hidden="true">
-          {group.label}
-        </li>
+  return (
+    <ul className={styles.group}>
+      {NAV_ENTRIES.filter((entry) => admin || !entry.adminOnly).map(
+        ({ key, label, href, Icon }) => (
+          <li key={key}>
+            <NavLink
+              href={href}
+              label={label}
+              Icon={Icon}
+              active={isEntryPath(pathname, href)}
+            />
+          </li>
+        ),
       )}
-      {group.entries.map(({ key, label, href, Icon }) => (
-        <li key={key}>
-          <NavLink
-            href={href}
-            label={label}
-            Icon={Icon}
-            active={isEntryPath(pathname, href)}
-          />
-        </li>
-      ))}
     </ul>
-  ));
+  );
 }

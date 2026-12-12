@@ -29,9 +29,7 @@ export function Meter({
 
   return (
     <div className={styles.meter} data-faint={faint || undefined}>
-      <span className={styles.name} title={label}>
-        {label}
-      </span>
+      <span className={styles.name}>{label}</span>
       <span className={styles.track}>
         <span
           className={styles.fill}

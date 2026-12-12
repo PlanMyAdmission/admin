@@ -15,6 +15,11 @@
   color: var(--color-text-muted);
 }
 
+.accent {
+  background: var(--color-accent-wash);
+  color: var(--color-accent-text);
+}
+
 .success {
   background: var(--color-success-wash-strong);
   color: var(--color-success-text);

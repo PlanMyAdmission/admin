@@ -115,12 +115,6 @@ button {
   background: var(--color-selection-bg);
 }
 
-[data-theme-switching] *,
-[data-theme-switching] *::before,
-[data-theme-switching] *::after {
-  transition: none !important;
-}
-
 ::view-transition {
   pointer-events: none;
 }
