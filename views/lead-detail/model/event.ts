@@ -11,6 +11,7 @@ const CAPTURED: Record<LeadSource, string> = {
   contact_form: 'asked for a callback',
   essay_review: 'asked for a full document review',
   university_match: 'asked for a full university shortlist',
+  chatbot: 'shared their details with the chatbot',
 };
 
 const statusLabel = (value: string | null | undefined) =>

@@ -25,6 +25,7 @@ export const LEAD_SOURCES = [
   'contact_form',
   'essay_review',
   'university_match',
+  'chatbot',
 ] as const;
 
 export type LeadSource = (typeof LEAD_SOURCES)[number];
@@ -34,6 +35,7 @@ export const LEAD_SOURCE_LABELS: Record<LeadSource, string> = {
   contact_form: 'Contact form',
   essay_review: 'Document review',
   university_match: 'University match',
+  chatbot: 'Chatbot',
 };
 
 const STUDY_LEVEL_LABELS: Record<string, string> = {
