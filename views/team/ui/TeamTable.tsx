@@ -11,27 +11,24 @@ import { MemberActions } from '@/features/team-member-change';
 import { cursorQuery } from '@/shared/api/cursor';
 import { useCursorPage } from '@/shared/lib/use-cursor-page';
 import { DataTable } from '@/shared/ui/data/DataTable';
-import { DateTime } from '@/shared/ui/data/DateTime';
 import { ListMore } from '@/shared/ui/data/ListMore';
 import table from '@/shared/ui/data/data-table.module.css';
-import { Badge } from '@/shared/ui/status/Badge';
+import { NoValue } from '@/shared/ui/status/NoValue';
 import { TEAM_COLUMNS } from '../model/columns';
-import styles from './team.module.css';
 
-function StateBadge({ member }: { member: TeamMember }) {
-  if (member.disabled) return <Badge>Disabled</Badge>;
-  if (!member.verified) return <Badge tone="warning">Invited</Badge>;
-  return <Badge tone="success">Active</Badge>;
+function stateOf({ disabled, verified }: TeamMember): string | null {
+  if (disabled) return 'Disabled';
+  return verified ? null : 'Invited';
 }
 
 export function TeamTable({
   first,
-  params,
   viewerId,
+  openLeads,
 }: {
   first: TeamPage;
-  params: Record<string, string>;
   viewerId: string;
+  openLeads: Record<string, number>;
 }) {
   const { items, cursor, pending, error, loadMore } = useCursorPage<
     TeamMember,
@@ -40,45 +37,42 @@ export function TeamTable({
     first,
     select: (page) => page.users,
     identify: (member) => member.id,
-    path: (offset) =>
-      `/api/main${TEAM_PATH}${cursorQuery({ cursor: offset, params })}`,
+    path: (offset) => `/api/main${TEAM_PATH}${cursorQuery({ cursor: offset })}`,
     fallbackError: 'Could not load more people. Please retry.',
   });
 
   return (
     <>
-      <div className={`${table.scroller} ${styles.table}`}>
-        <DataTable columns={TEAM_COLUMNS} caption="Team">
-          <tbody>
-            {items.map((member) => (
+      <DataTable columns={TEAM_COLUMNS} caption="Team">
+        <tbody>
+          {items.map((member) => {
+            const state = stateOf(member);
+            const open = openLeads[member.id] ?? 0;
+            return (
               <tr key={member.id}>
-                <th scope="row" className={table.rowHead}>
-                  <span className={styles.name}>{staffName(member)}</span>
-                  <span className={styles.email}>{member.email}</span>
+                <th scope="row">
+                  <span className={table.name}>{staffName(member)}</span>
                 </th>
-                <td>{STAFF_ROLE_LABELS[member.role]}</td>
+                <td className={table.narrow}>{member.email}</td>
                 <td>
-                  <StateBadge member={member} />
+                  {STAFF_ROLE_LABELS[member.role]}
+                  {state && <span className={table.detail}>{state}</span>}
                 </td>
-                <td>
-                  {member.last_active_at ? (
-                    <DateTime value={member.last_active_at} recent />
-                  ) : (
-                    'Never'
-                  )}
+                <td className={`${table.num} ${table.narrow}`}>
+                  {open || member.role === 'counsellor' ? open : <NoValue />}
                 </td>
-                <td>
+                <td className={table.num}>
                   {member.id === viewerId ? (
-                    'You'
+                    <span className={table.quiet}>You</span>
                   ) : (
                     <MemberActions member={member} />
                   )}
                 </td>
               </tr>
-            ))}
-          </tbody>
-        </DataTable>
-      </div>
+            );
+          })}
+        </tbody>
+      </DataTable>
       <ListMore
         more={cursor !== null}
         pending={pending}

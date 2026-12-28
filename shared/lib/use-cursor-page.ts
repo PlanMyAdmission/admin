@@ -35,9 +35,9 @@ export function useCursorPage<Item, Page extends CursorPage>({
   const [cursor, setCursor] = useState(() => nextCursor(first));
   const { pending, error, run, clear } = useRequest();
 
-  const latest = useRef({ select, path });
+  const latest = useRef({ first, select, path });
   useEffect(() => {
-    latest.current = { select, path };
+    latest.current = { first, select, path };
   });
 
   if (seed !== first) {
@@ -51,7 +51,7 @@ export function useCursorPage<Item, Page extends CursorPage>({
     if (!cursor) return;
 
     const page = await run(() => apiFetch<Page>(path(cursor)), fallbackError);
-    if (!page.ok) return;
+    if (!page.ok || latest.current.first !== first) return;
 
     setItems((current) =>
       unique([...current, ...select(page.value)], identify),

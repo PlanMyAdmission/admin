@@ -11,11 +11,13 @@ export function ParamSelect({
   name,
   label,
   any,
+  initial = '',
   options,
 }: {
   name: string;
   label: string;
-  any: string;
+  any?: string;
+  initial?: string;
   options: readonly ParamOption[];
 }) {
   const router = useRouter();
@@ -24,7 +26,7 @@ export function ParamSelect({
 
   function pick(value: string) {
     const query = new URLSearchParams(params.toString());
-    if (value) query.set(name, value);
+    if (value && value !== initial) query.set(name, value);
     else query.delete(name);
     start(() => router.replace(`?${query.toString()}`, { scroll: false }));
   }
@@ -34,10 +36,10 @@ export function ParamSelect({
       boxed
       aria-label={label}
       aria-busy={pending || undefined}
-      value={params.get(name) ?? ''}
+      value={params.get(name) ?? initial}
       onChange={(event) => pick(event.target.value)}
     >
-      <option value="">{any}</option>
+      {any && <option value="">{any}</option>}
       {options.map((option) => (
         <option key={option.value} value={option.value}>
           {option.label}

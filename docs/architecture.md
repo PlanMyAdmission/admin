@@ -82,8 +82,7 @@ which made repeated sections loud. The interior grammar now settles them at 18 /
 
 None of the references uses uppercase in product UI, and all-caps text reads 10 to 20% slower.
 Labels, group labels, and table headers are sentence case, and monospace is for code, keys,
-and IDs, never labels. The uppercase eyebrows that remain (`Stat` labels, table headers
-field labels) predate this rule and are removed page by page.
+and IDs, never labels. The uppercase eyebrows that remain (field labels) predate this rule and are removed page by page.
 
 ### Controls: one height per density
 
@@ -183,11 +182,11 @@ whenever it differs from what the server saw, and `requestClock()` reads it back
 two-snapshot pattern, so a date renders on the server from the cookie zone and hydrates
 without a change. Only the very first workspace load in a browser has no cookie.
 
-`useDisplayTimeZone()` returns the viewer's zone, or UTC for
+`useDisplayTimeZone()` returns the viewer's zone, or `Asia/Kolkata` for
 that first cookieless render, and `shared/lib/calendar.ts` turns an instant into the parts of a
-date in that zone through one cached `Intl.DateTimeFormat` per zone. `DateTime` and the date
-range helpers read those parts through `calendarDay()`, so every `DateTime` format and the date
-range picker agree on which day an instant belongs to.
+date in that zone through one cached `Intl.DateTimeFormat` per zone. `DateTime` and the
+follow-up labels read those parts through `calendarDay()`, so they agree on which day an instant
+belongs to.
 
 `DateTime` has four formats, all in the viewer's zone. `recent` is a
 relative label within the viewer's today, then `Yesterday, 18:40`, then the date and time, so a
@@ -203,7 +202,8 @@ as the data does.
 
 ### Overlays
 
-Every overlay is a `Modal`, a native `<dialog>` opened with `useDialog`.
+Every overlay is a native `<dialog>` opened with `useDialog`: `Modal`, the command menu, and the
+chat on a phone.
 
 ## Response contract
 
@@ -304,7 +304,7 @@ from `CF-Connecting-IP`. Without that every
 user would share one edge address and one rate limit upstream.
 
 Authorization is not read from the token. The JWT carries identity, and the signed-in user comes
-from `GET /user/get-info`. The server's roles today are `admin` and `user`; there are no
+from `GET /user/get-info`. The server's roles for staff are `admin` and `counsellor`; there are no
 organizations, capabilities or tenants. A 403 from the gateway is the truth and must be surfaced,
 never swallowed.
 
@@ -312,6 +312,18 @@ Guarding follows the Next 16 split. `middleware.ts` is deprecated in favour of `
 and the docs are explicit that proxy runs on every request including prefetches, so it does
 optimistic cookie checks and redirects only. Real authorization lives in a cached Data Access
 Layer (`verifySession()` in `shared/session/`) called from the segments that need it.
+
+### Ask PMA
+
+The chat talks to Duvi from the browser, so it needs to prove who is asking without holding a backend
+token. `GET /api/duvi-identity` checks the session, then signs a short token with
+`DUVI_IDENTITY_SECRET`. Duvi verifies it and swaps it for a PMA token at the server's
+`POST /auth/exchange` before each tool call, so the assistant can never do more than the person asking.
+With `CERONICA_AGENT_ID` unset the footer, the panel and the shortcut are all absent.
+
+Like Duvi Studio, the panel also answers Duvi's page tools through `use-page-control`: the assistant can
+read the open page, scroll, click, type and choose, with whatever the signed-in person may do there.
+Its instructions tell it not to change anything; the client doesn't block it.
 
 ### Strategies
 
@@ -344,16 +356,16 @@ signed in.** The rule that prevents it is that exactly one authority decides.
 `verifySession()` is that authority. `proxy.ts` is only a cheap negative guard. It can send
 you _out_ of the app, never _into_ it.
 
-| Actor             | May decide                                   | Never decides          |
-| ----------------- | -------------------------------------------- | ---------------------- |
-| `proxy.ts`        | there is no usable cookie → leave `/account` | that you are signed in |
-| `verifySession()` | signed in / not, via `GET /user/get-info`    |                        |
-| views + layouts   | where to go, using `verifySession()` only    |                        |
+| Actor             | May decide                                    | Never decides          |
+| ----------------- | --------------------------------------------- | ---------------------- |
+| `proxy.ts`        | there is no usable cookie → leave `/overview` | that you are signed in |
+| `verifySession()` | signed in / not, via `GET /user/get-info`     |                        |
+| views + layouts   | where to go, using `verifySession()` only     |                        |
 
 Concretely, `proxy.ts` unseals the cookie and does three things: clears an unusable cookie,
 redirects off protected routes when there is no session, and rotates inline when the access
 token is inside the 60s skew window, sealing the result onto both the request and the response.
-It never redirects anyone _to_ `/account` (`HOME_PATH`). That bounce lives in the login view,
+It never redirects anyone _to_ `/overview` (`HOME_PATH`). That bounce lives in the login view,
 which uses `verifySession()`, the same authority the workspace layout uses, so the two ends
 cannot disagree.
 
@@ -429,8 +441,7 @@ Neither primitive generates business data or infers success from an empty result
 
 Saving semantics belong to the feature that owns the mutation. Immediate changes
 must identify themselves as immediately applied. A Save/Discard surface can only
-promise to discard staged changes. The shared controls expose pending states and
-`BandFoot` announces status text without changing any backend mutation behavior.
+promise to discard staged changes. The shared controls expose pending states.
 
 There is no in-app component reference route. A development-only `/design-system` page existed
 for one review cycle and was removed: it was a second place to keep in step with the tokens, and

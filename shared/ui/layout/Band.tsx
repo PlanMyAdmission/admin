@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { FormEventHandler, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { SkeletonControl } from '../status/SkeletonControl';
 import { SkeletonText } from '../status/SkeletonText';
@@ -42,41 +42,8 @@ export function BandHead({
   );
 }
 
-export function BandForm({
-  onSubmit,
-  children,
-}: {
-  onSubmit: FormEventHandler<HTMLFormElement>;
-  children: ReactNode;
-}) {
-  return (
-    <form className={styles.form} onSubmit={onSubmit}>
-      {children}
-    </form>
-  );
-}
-
 export function BandFields({ children }: { children: ReactNode }) {
   return <div className={styles.form}>{children}</div>;
-}
-
-export function BandFoot({
-  hint,
-  children,
-}: {
-  hint?: string;
-  children?: ReactNode;
-}) {
-  return (
-    <div className={styles.foot}>
-      {hint && (
-        <span className={styles.hint} role="status" aria-live="polite">
-          {hint}
-        </span>
-      )}
-      <span className={styles.footEnd}>{children}</span>
-    </div>
-  );
 }
 
 export function BandFootSkeleton({

@@ -15,7 +15,6 @@ import { useCursorPage } from '@/shared/lib/use-cursor-page';
 import { PanelButton } from '@/shared/ui/action/PanelButton';
 import { DateTime } from '@/shared/ui/data/DateTime';
 import { SettingRow, SettingsCard } from '@/shared/ui/layout/SettingsSection';
-import { Badge } from '@/shared/ui/status/Badge';
 import { Callout } from '@/shared/ui/status/Callout';
 import styles from './account.module.css';
 
@@ -54,7 +53,9 @@ export function SessionList({ first }: { first: DeviceSessionPage }) {
                     )}
                   </span>
                   {deviceLabel(session)}
-                  {session.is_current && <Badge>This device</Badge>}
+                  {session.is_current && (
+                    <span className={styles.thisDevice}>This device</span>
+                  )}
                 </span>
               }
               description={

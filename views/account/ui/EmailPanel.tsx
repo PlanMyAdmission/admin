@@ -1,6 +1,5 @@
 import { ResendButton } from '@/features/auth-resend';
 import { SUPPORT_EMAIL } from '@/shared/config/site';
-import { Badge } from '@/shared/ui/status/Badge';
 import { PanelButton } from '@/shared/ui/action/PanelButton';
 import {
   SettingRow,
@@ -23,17 +22,12 @@ export function EmailPanel({
         <SettingRow
           label={<span className={styles.address}>{email}</span>}
           description={
-            verified ? 'Used to sign in.' : 'Confirm this address to continue.'
+            verified
+              ? 'Used to sign in. Verified.'
+              : 'Confirm this address to continue.'
           }
         >
-          {verified ? (
-            <Badge tone="success">Verified</Badge>
-          ) : (
-            <>
-              <Badge tone="warning">Unverified</Badge>
-              <ResendButton compact />
-            </>
-          )}
+          {!verified && <ResendButton compact />}
         </SettingRow>
         {SUPPORT_EMAIL && (
           <SettingRow

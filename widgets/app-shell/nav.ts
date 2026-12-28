@@ -1,11 +1,14 @@
 import {
+  ChartColumn,
   FileText,
-  House,
+  LayoutGrid,
   Users,
   UsersRound,
   type LucideIcon,
 } from 'lucide-react';
 
+import { LEADS_HREF } from '@/entities/lead';
+import { RESULTS_HREF } from '@/entities/tool-run';
 import { HOME_PATH } from '@/shared/config/site';
 
 export type NavEntry = {
@@ -16,10 +19,22 @@ export type NavEntry = {
   adminOnly?: boolean;
 };
 
-export const NAV_ENTRIES: readonly NavEntry[] = [
-  { key: 'overview', label: 'Overview', href: HOME_PATH, Icon: House },
-  { key: 'leads', label: 'Leads', href: '/leads', Icon: Users },
-  { key: 'results', label: 'AI results', href: '/results', Icon: FileText },
+export const LEADS_KEY = 'leads';
+
+const DAILY: readonly NavEntry[] = [
+  { key: 'overview', label: 'Overview', href: HOME_PATH, Icon: LayoutGrid },
+  { key: LEADS_KEY, label: 'Leads', href: LEADS_HREF, Icon: Users },
+  {
+    key: 'reports',
+    label: 'Reports',
+    href: '/reports',
+    Icon: ChartColumn,
+    adminOnly: true,
+  },
+  { key: 'results', label: 'AI results', href: RESULTS_HREF, Icon: FileText },
+];
+
+const MANAGE: readonly NavEntry[] = [
   {
     key: 'team',
     label: 'Team',
@@ -28,6 +43,18 @@ export const NAV_ENTRIES: readonly NavEntry[] = [
     adminOnly: true,
   },
 ];
+
+export function navGroups(admin: boolean) {
+  return [
+    { label: null, entries: DAILY },
+    { label: 'Manage', entries: MANAGE },
+  ]
+    .map(({ label, entries }) => ({
+      label,
+      entries: entries.filter((entry) => admin || !entry.adminOnly),
+    }))
+    .filter(({ entries }) => entries.length > 0);
+}
 
 export function isEntryPath(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);

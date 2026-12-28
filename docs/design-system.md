@@ -113,9 +113,9 @@ hide a failure, pending state, or primary action to make a row fit.
 ### Timestamps
 
 Every timestamp renders through `DateTime` in `shared/ui/data`, in the viewer's time zone.
-Tables of records and history, such as the Leads and AI results tables, show the full
-date and time (`DateTime withTime`), so rows line up with the page's date range and with exports;
-hovering one shows how long ago it was. Live lists, such as the account's sessions, use
+Tables of records and history show either the
+full date and time (`DateTime withTime`) or, for leads, the day alone. A next step reads as `Today 16:00`,
+`Tomorrow, 10:00` or `Thu, 31 Dec, 10:00` (`whenLabel`). Live lists, such as the account's sessions, use
 `DateTime recent`: `5 minutes ago` within today, then `Yesterday, 18:40`, then `28 Nov, 14:32`,
 and `28 Nov 2025` in an earlier year. Plain relative labels stay only for future dates.
 
@@ -170,13 +170,14 @@ of wrapping labels into an ambiguous grid.
 Route tabs are the shared `Tabs` primitive, and their loading geometry is `TabsSkeleton`. The
 `page` placement sits in a page's flow under its title. The `pane` placement is the header of a
 split-view pane: it takes the pane header height, so its rule lines up
-with the header of the pane beside it. Both draw the active underline over the rule rather than
+with the header of the pane beside it. The `bar` placement runs edge to
+edge under the route header. All three draw the active underline over the rule rather than
 above it. Every tab row in the workspace is a set of route segments, never a search parameter, so a
 click shows the tab's own `loading.tsx` at once. A section's layout renders `SegmentTabs`, which
 reads the open tab with `useSelectedLayoutSegment()`: the first tab is the section's own path and
 the others are segments under it, and `keep` carries search parameters that outlive a tab, such
-as a date range. `views/account` is the working example, and the lead detail route does
-carry its runs and notes tabs the same way.
+as a date range. `views/account`, `views/leads` and
+`views/reports` are the working examples.
 
 ### Empty, loading, error, and success states
 
@@ -205,9 +206,11 @@ role; warnings and informational callouts use a status role. Recovery copy names
 user can take.
 
 Success is normally visible in the changed interface. Use a temporary live message only when
-the result would otherwise be ambiguous. Badges describe durable record state. They are not
-used as transient notifications. A number of waiting items on a tab is a `Count`: a small pill shown only above zero, capped at 99+,
-that can stand out (`highlight`) when it asks for attention.
+the result would otherwise be ambiguous. Every change
+to a lead shows a toast (`showToast`) that says what was saved and offers Undo. States such as a stage or
+Invited are plain words in the text colour, never a badge, pill or coloured dot. A number of waiting items on a tab
+is a `Count`: the plain number, shown only above zero. Only show a count someone will act on. Late work uses the
+warning text colour on the time itself.
 
 ### Tables and filters
 
@@ -216,21 +219,16 @@ have one dominant identity and heterogeneous supporting information. Table heade
 case, align with their column values, and remain visible when the table owns a tall scroll area.
 Numbers align to the end and use tabular numerals. Names and descriptions align to the start.
 
-Every data table renders through `DataTable` in `shared/ui/data`, from a list of columns that
-each carry a type: name, number, date, code, label, status, text or link. The type sets a fixed
-width, and a column is never narrower than its header, so a user-defined label such as an
-action or record column always reads in full. The name column takes the remaining space, at
-least 12rem, and stays pinned when the table scrolls sideways. The table is fixed-layout, so
-loading more rows never moves a column. A value longer than its column ends in an ellipsis and
-shows in full on hover through `title`. Headers stay on one line: give the admin's own headers a
-short name and put the full name in the column's `title`. An empty cell shows a faint dash
-(`NoValue`, or `data-muted` on a number), drawn in `--color-text-faint`. A loading skeleton
-renders the same columns as its table, so the swap keeps every width.
+Every data table renders through `DataTable` in `shared/ui/data`, from a list of columns. A column may set a
+`width`, a `narrowWidth` for phones, `numeric`, and `drop`, which hides it on a medium or a narrow container; give
+its cells the same class. The first column names the record and takes the remaining space. The table is
+fixed-layout, so loading more rows never moves a column. Names wrap; other long values end in an ellipsis.
+A missing value says so in words where that helps ("No one yet") and is a faint dash (`NoValue`) elsewhere. A
+loading skeleton renders the same columns as its table.
 
-The whole table receives one outer boundary. Rows use separators and a shared hover state. A row
-is clickable only when it has one destination; otherwise the final column contains explicit
-actions. Give icon-only action columns an accessible header even when the visible label is
-omitted.
+Tables fill the page from edge to edge without a box. Rows use separators and a shared hover state. When a row has
+one main destination the name's link covers the whole row (`linked` and `name`), and a second link sits above it
+(`above`).
 
 Filters belong beside the collection title or directly above the results. Route-level filters
 live in the URL so refresh, back, and shared links preserve them. Apply changes immediately only
@@ -261,14 +259,16 @@ tier, and no new component introduces an unrelated touch height.
 | ---------------------------- | --------------------------------------------- |
 | Contextual route header      | `WorkspaceHeader` through `SiteHeader`        |
 | Bounded page title           | `SettingsTitle`                               |
-| Full-width section           | `Band`, `BandHead`, `BandFoot`                |
+| Full-width section           | `Band`, `BandHead`                            |
 | Bounded settings group       | `SettingsGroup`, `SettingsCard`, `SettingRow` |
 | Primary and secondary action | `Button` or the compatible `PanelButton`      |
 | Icon-only action             | `IconButton`                                  |
 | Empty collection or panel    | `EmptyState`                                  |
 | Route tabs                   | `Tabs`, `TabsSkeleton`                        |
 | Split-view pane header       | `head` in `pane.module.css`                   |
-| Durable state label          | `Badge`                                       |
+| Dashboard block              | `Panel`, `PanelEmpty`                         |
+| Ranked amounts               | `Bars`, `BarsSkeleton`                        |
+| Saved, with undo             | `showToast`                                   |
 | Number of waiting items      | `Count`                                       |
 | Timestamp                    | `DateTime`                                    |
 | Scoped message               | `Callout`                                     |
@@ -287,7 +287,7 @@ There is no component reference route. `app/tokens/` and this document are the f
 
 ## Structural consistency
 
-`WorkspaceHeader` owns title alignment, sticky positioning, action placement, and mobile wrapping for every workspace page. Actions follow the title. On an object route, such as a lead, the header carries only the object's name and the section's own actions, such as a range picker.
+`WorkspaceHeader` owns title alignment, sticky positioning, action placement, and mobile wrapping for every workspace page. Actions follow the title. On an object route, such as a lead, the header carries a back link, the object's name, its state in words, and the page's actions.
 
 Sidebar groups are separated with space. Only the active destination has a raised state.
 
@@ -297,7 +297,7 @@ The neutral carbon ramp removes the previous green-blue cast while preserving si
 
 ## Page width ownership
 
-The Account pages (Profile, Security) use the settings page width. The whole section owns the width constraint, not individual forms. Headers, fields, status, and actions consequently share an alignment boundary. Lists and analytics, such as Leads, AI results and Overview, use the available workspace width. Long prose keeps its reading measure. Every page starts from the shared gutter. Modals use the overlay gutter and an overlay size container so their internal layouts respond to the panel, not the browser.
+The Account pages (Profile, Security) use the settings page width. The whole section owns the width constraint, not individual forms. Headers, fields, status, and actions consequently share an alignment boundary. Lists and reports use the available workspace width. Overview stops at `--layout-dashboard-max`, because a chart stretched wider is harder to read. Long prose keeps its reading measure. Every page starts from the shared gutter. Modals use the overlay gutter and an overlay size container so their internal layouts respond to the panel, not the browser.
 
 ## Applied reference findings
 

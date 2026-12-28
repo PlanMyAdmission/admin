@@ -38,6 +38,24 @@ export const LEAD_SOURCE_LABELS: Record<LeadSource, string> = {
   chatbot: 'Chatbot',
 };
 
+export const LOST_REASON_LABELS: Record<string, string> = {
+  stopped_replying: 'Stopped replying',
+  budget_too_low: 'Budget too low',
+  chose_another_consultant: 'Chose another consultant',
+  postponed_plans: 'Postponed plans',
+  marks_too_low: 'Marks too low',
+  other: 'Other',
+};
+
+export function lostReasonLabel(reason: string | null): string {
+  if (!reason) return 'No reason given';
+  return LOST_REASON_LABELS[reason] ?? reason;
+}
+
+export const LEAD_VIEWS = ['to_call', 'follow_ups', 'no_next_step'] as const;
+
+export type LeadView = (typeof LEAD_VIEWS)[number];
+
 const STUDY_LEVEL_LABELS: Record<string, string> = {
   undergraduate: 'Undergraduate',
   postgraduate: 'Postgraduate',
@@ -61,6 +79,7 @@ export type Lead = {
   status: LeadStatus;
   lost_reason: string | null;
   assigned_to: string | null;
+  follow_up_at: string | null;
   first_contacted_at: string | null;
   last_seen_at: string;
   created_at: string;
@@ -69,7 +88,7 @@ export type Lead = {
 export type LeadEvent = {
   id: string;
   actor_id: string | null;
-  type: 'captured' | 'note' | 'status' | 'assigned';
+  type: 'captured' | 'note' | 'status' | 'assigned' | 'call' | 'follow_up';
   body: string | null;
   meta: Record<string, string | null>;
   created_at: string;
@@ -88,13 +107,42 @@ export type LeadDetail = Lead & {
 
 export type LeadPage = CursorPage & { leads: Lead[] };
 
-export type LeadStats = {
-  days: number;
+export type LeadFigures = {
   total: number;
-  last_24h: number;
+  median_minutes_to_contact: number | null;
+  booked: number;
+  enrolled: number;
+};
+
+export type LeadStats = LeadFigures & {
+  days: number;
+  previous: LeadFigures;
+  series: (LeadFigures & { from: string; to: string })[];
   by_status: Partial<Record<LeadStatus, number>>;
   by_source: Partial<Record<LeadSource, number>>;
-  median_minutes_to_contact: number | null;
+};
+
+export type CounsellorQueue = {
+  assigned_to: string | null;
+  to_call: number;
+  overdue: number;
+  open: number;
+};
+
+export type LeadQueue = {
+  to_call: number;
+  follow_ups_due: number;
+  no_next_step: number;
+  counsellors: CounsellorQueue[];
+};
+
+export type ReportRow = LeadFigures & { key: string | null; called: number };
+
+export type LeadReport = {
+  by_source: ReportRow[];
+  by_country: ReportRow[];
+  by_counsellor: ReportRow[];
+  lost_reasons: { key: string | null; count: number }[];
 };
 
 export const LEADS_PATH = '/lead';
@@ -107,9 +155,10 @@ export function studyLevelLabel(level: string | null): string | null {
   return level ? (STUDY_LEVEL_LABELS[level] ?? level) : null;
 }
 
-export function studyPlan(lead: Lead): string | null {
-  const parts = [studyLevelLabel(lead.study_level), lead.intake].filter(
-    Boolean,
-  );
-  return parts.join(', ') || null;
+export function studyPlan(lead: Lead): string {
+  return [lead.country, lead.topic, lead.intake].filter(Boolean).join(', ');
+}
+
+export function isClosed({ status }: Pick<Lead, 'status'>): boolean {
+  return status === 'enrolled' || status === 'lost';
 }

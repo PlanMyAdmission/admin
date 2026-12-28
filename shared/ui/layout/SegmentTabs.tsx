@@ -2,7 +2,7 @@
 
 import { useSearchParams, useSelectedLayoutSegment } from 'next/navigation';
 
-import { Tabs, type Tab } from './Tabs';
+import { Tabs, type Tab, type TabsPlacement } from './Tabs';
 
 export type SegmentTab = Omit<Tab, 'key' | 'href'> & {
   segment: string | null;
@@ -13,11 +13,13 @@ export function SegmentTabs({
   base,
   tabs,
   keep = [],
+  placement,
 }: {
   label: string;
   base: string;
   tabs: SegmentTab[];
   keep?: readonly string[];
+  placement?: TabsPlacement;
 }) {
   const selected = useSelectedLayoutSegment();
   const segment = selected?.startsWith('(') ? null : selected;
@@ -30,6 +32,7 @@ export function SegmentTabs({
   return (
     <Tabs
       label={label}
+      placement={placement}
       current={current?.segment ?? ''}
       tabs={tabs.map(({ segment: path, ...tab }) => ({
         ...tab,

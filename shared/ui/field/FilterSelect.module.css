@@ -50,8 +50,22 @@
 }
 
 .root[data-boxed] select {
-  height: var(--layout-control-height-compact);
-  border: var(--border-hairline-width) solid var(--color-border-soft);
+  padding-left: var(--space-3);
+  border: var(--border-hairline-width) solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-bg-sunken);
+  background: var(--color-control-bg);
+  color: var(--color-text-primary);
+}
+
+.root[data-wide],
+.root[data-wide] select {
+  width: 100%;
+  max-width: none;
+}
+
+@media (pointer: coarse) {
+  .root select {
+    font-size: var(--font-size-input);
+    line-height: var(--line-height-input);
+  }
 }

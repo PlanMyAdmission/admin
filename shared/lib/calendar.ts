@@ -69,6 +69,11 @@ export function zonedTime(date: Date, timeZone: string): ZonedTime {
   };
 }
 
+export function addDays(key: string, days: number): string {
+  const [year, month, day] = key.split('-').map(Number);
+  return dayKey(year, month, day + days);
+}
+
 function dayKey(year: number, month: number, day: number) {
   return new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10);
 }
@@ -113,8 +118,33 @@ export function dayLabel(time: ZonedTime, today: ZonedTime | null): string {
   if (dayOf(time) === dayKey(today.year, today.month, today.day - 1)) {
     return 'Yesterday';
   }
+  if (dayOf(time) === dayKey(today.year, today.month, today.day + 1)) {
+    return 'Tomorrow';
+  }
   if (time.year === today.year) {
-    return `${time.weekday} ${time.day} ${MONTHS[time.month - 1]}`;
+    return `${time.weekday}, ${time.day} ${MONTHS[time.month - 1]}`;
   }
   return dateLabel(time);
+}
+
+export function startOfTomorrow(now: Date, timeZone: string): Date {
+  return startOfDay(addDays(calendarDay(now, timeZone), 1), timeZone);
+}
+
+export function whenLabel(date: Date, now: number, timeZone: string): string {
+  const time = zonedTime(date, timeZone);
+  const day = dayLabel(time, zonedTime(new Date(now), timeZone));
+  return `${day}${day === 'Today' ? ' ' : ', '}${clockLabel(time)}`;
+}
+
+export function whenInText(date: Date, now: number, timeZone: string): string {
+  return whenLabel(date, now, timeZone).replace(
+    /^(Today|Tomorrow|Yesterday)/,
+    (day) => day.toLowerCase(),
+  );
+}
+
+export function shortDate(key: string): string {
+  const [, month, day] = key.split('-').map(Number);
+  return `${day} ${MONTHS[month - 1]}`;
 }

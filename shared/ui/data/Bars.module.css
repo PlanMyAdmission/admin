@@ -1,0 +1,29 @@
+.bars {
+  padding: 0 var(--space-5) var(--space-3);
+  list-style: none;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: minmax(7rem, 34%) minmax(0, 1fr) 2.75rem;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: 2.25rem;
+}
+
+.bar {
+  height: 0.375rem;
+  border-radius: 0 0.1875rem 0.1875rem 0;
+  background: var(--color-accent);
+}
+
+.bar[data-good] {
+  background: var(--color-success-fill);
+}
+
+.value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

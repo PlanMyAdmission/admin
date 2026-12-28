@@ -1,4 +1,5 @@
 export const SIDEBAR_COOKIE = 'pma_sidebar_state';
+export const CERONICA_COOKIE = 'pma_assistant_open';
 
 const MAX_AGE = 604800;
 
