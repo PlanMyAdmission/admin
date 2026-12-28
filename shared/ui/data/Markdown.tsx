@@ -11,6 +11,11 @@ const COMPONENTS: Components = {
       {children}
     </a>
   ),
+  table: ({ children }) => (
+    <div className={styles.table}>
+      <table>{children}</table>
+    </div>
+  ),
 };
 
 const PLUGINS = [remarkGfm];

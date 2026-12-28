@@ -14,11 +14,16 @@
 }
 
 .main > * + *,
-.aside > * + * {
+.pinned > * + * {
   border-top: var(--border-hairline-width) solid var(--color-border-soft);
 }
 
-@container admin (max-width: 60rem) {
+.pinned {
+  position: sticky;
+  top: var(--layout-header-height);
+}
+
+@container admin (max-width: 52rem) {
   .split {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -26,5 +31,15 @@
   .aside {
     border-top: var(--border-hairline-width) solid var(--color-border-soft);
     border-left: 0;
+  }
+
+  .pinned {
+    position: static;
+  }
+
+  .split[data-aside-first] .aside {
+    order: -1;
+    border-top: 0;
+    border-bottom: var(--border-hairline-width) solid var(--color-border-soft);
   }
 }

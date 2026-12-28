@@ -24,8 +24,12 @@
 .matches {
   display: grid;
   gap: var(--space-4);
-  max-width: var(--layout-measure);
   list-style: none;
+}
+
+.matches,
+.note {
+  max-width: var(--layout-measure);
 }
 
 .notes li,
@@ -41,8 +45,25 @@
   border-top: var(--border-hairline-width) solid var(--color-border-soft);
 }
 
+.notes li:has(.term) {
+  grid-template-columns: 12.5rem minmax(0, 1fr);
+  gap: var(--space-1) var(--space-8);
+}
+
+.note {
+  display: grid;
+  gap: var(--space-1);
+}
+
 .notes q {
   color: var(--color-text-muted);
+}
+
+.detail {
+  display: block;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-text-subtle);
 }
 
 .term {
@@ -121,4 +142,10 @@
   line-height: var(--line-height-reading);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+}
+
+@container admin (max-width: 40rem) {
+  .notes li:has(.term) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

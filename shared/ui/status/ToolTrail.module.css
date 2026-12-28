@@ -8,6 +8,51 @@
 .trail {
   display: flex;
   flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin-bottom: var(--space-2);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--color-text-primary);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-ui);
+}
+
+.caret {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  transition: transform var(--motion-duration-hover) var(--motion-ease-out);
+}
+
+.toggle[aria-expanded='true'] .caret {
+  transform: rotate(90deg);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-1);
   min-width: 0;
   padding-left: var(--space-3);
@@ -25,6 +70,7 @@
   color: var(--color-text-subtle);
 }
 
+.toggle[data-state='error'],
 .step[data-state='error'] {
   color: var(--color-warning-text);
 }
@@ -36,7 +82,7 @@
   stroke-width: var(--icon-stroke-width-dense);
 }
 
-.step[data-state='ok'] .stepMark {
+[data-state='ok'] > .stepMark {
   color: var(--color-success-text);
 }
 
@@ -47,4 +93,10 @@
   font-family: var(--font-family-mono);
   color: var(--color-text-subtle);
   opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    transition: none;
+  }
 }

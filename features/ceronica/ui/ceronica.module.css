@@ -33,6 +33,7 @@
 }
 
 .headTitle {
+  flex: 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -44,7 +45,7 @@
 }
 
 .status {
-  margin-left: auto;
+  flex: none;
   font-size: var(--font-size-meta);
   line-height: var(--line-height-meta);
   color: var(--color-text-subtle);
@@ -151,13 +152,13 @@
   align-items: flex-end;
   gap: var(--space-1);
   padding: var(--space-1);
-  border: var(--border-hairline-width) solid var(--color-border-soft);
-  border-radius: var(--radius-control);
+  border: var(--border-hairline-width) solid var(--color-border);
+  border-radius: var(--radius-panel);
   background: var(--color-bg-plane);
 }
 
 .composerSurface:focus-within {
-  border-color: var(--color-border);
+  border-color: var(--color-accent);
 }
 
 .input {
@@ -165,10 +166,9 @@
   flex: 1;
   width: 100%;
   min-width: 0;
-  min-height: 6rem;
   max-height: 8rem;
   overflow-y: auto;
-  padding: var(--space-2);
+  padding: var(--space-1) var(--space-2);
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -244,6 +244,10 @@
   .close {
     width: 2.75rem;
     height: 2.75rem;
+  }
+
+  .input {
+    padding-block: var(--space-3);
   }
 }
 

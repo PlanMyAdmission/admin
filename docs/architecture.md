@@ -319,11 +319,12 @@ The chat talks to Duvi from the browser, so it needs to prove who is asking with
 token. `GET /api/duvi-identity` checks the session, then signs a short token with
 `DUVI_IDENTITY_SECRET`. Duvi verifies it and swaps it for a PMA token at the server's
 `POST /auth/exchange` before each tool call, so the assistant can never do more than the person asking.
-With `CERONICA_AGENT_ID` unset the footer, the panel and the shortcut are all absent.
+The footer holds the button that opens the chat, so it's hidden while the chat is open. With
+`CERONICA_AGENT_ID` unset the footer, the panel and the shortcut are all absent.
 
 Like Duvi Studio, the panel also answers Duvi's page tools through `use-page-control`: the assistant can
-read the open page, scroll, click, type and choose, with whatever the signed-in person may do there.
-Its instructions tell it not to change anything; the client doesn't block it.
+read the open page and scroll it. Unlike Studio, `use-page-control` refuses to click, type or choose,
+because the assistant reads text that visitors wrote and could be tricked into changing a lead.
 
 ### Strategies
 

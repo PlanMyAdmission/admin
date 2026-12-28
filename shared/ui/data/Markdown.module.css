@@ -91,22 +91,38 @@
   color: var(--color-text-muted);
 }
 
-.markdown table {
-  display: block;
+.table {
   max-width: 100%;
   overflow-x: auto;
-  border-collapse: collapse;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
 }
-.markdown th,
-.markdown td {
-  padding: var(--space-2) var(--space-3);
+
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-wrap: normal;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
   border-bottom: var(--border-hairline-width) solid var(--color-border-soft);
   text-align: left;
 }
-.markdown th {
+
+.table :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.table th {
   color: var(--color-text-muted);
   font-weight: var(--font-weight-medium);
+  white-space: nowrap;
 }
+
 .markdown h1,
 .markdown h2,
 .markdown h3 {
