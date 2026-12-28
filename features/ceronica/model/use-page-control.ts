@@ -7,6 +7,8 @@ import type { CeronicaAction } from './types';
 
 type PageSurfaceModule = typeof import('@duvi/page-surface');
 
+const ALLOWED = ['read_page', 'scroll_page'];
+
 export function usePageControl() {
   const moduleRef = useRef<PageSurfaceModule | null>(null);
   const surfaceRef = useRef<PageSurface | null>(null);
@@ -22,6 +24,14 @@ export function usePageControl() {
 
   return useCallback(
     async (action: CeronicaAction): Promise<PageActionResult> => {
+      if (!ALLOWED.includes(action.name)) {
+        return {
+          ok: false,
+          message:
+            'You can read this page but not change it. Tell the person what to do instead.',
+        };
+      }
+
       try {
         moduleRef.current ??= await import('@duvi/page-surface');
         const { createPageSurface, runPageAction } = moduleRef.current;

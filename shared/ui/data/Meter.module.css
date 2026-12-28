@@ -1,34 +1,34 @@
 .list {
   display: grid;
-  max-height: var(--layout-list-max-height);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-gutter: stable;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-border) transparent;
-  grid-template-columns:
-    fit-content(clamp(9rem, 35%, 16rem)) minmax(0, 1fr)
-    auto auto;
-  column-gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: var(--space-4) var(--space-8);
 }
 
 .meter {
   display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: center;
-  padding: var(--space-2) 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-3);
+}
+
+.name,
+.value {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
 }
 
 .name {
   min-width: 0;
-  font-size: var(--font-size-small);
-  line-height: var(--line-height-small);
   color: var(--color-text-primary);
 }
 
+.value {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-subtle);
+}
+
 .track {
-  height: 0.375rem;
+  grid-column: 1 / -1;
+  height: 0.25rem;
   border-radius: var(--radius-round);
   background: var(--color-bg-deep);
   overflow: hidden;
@@ -38,7 +38,6 @@
   display: block;
   height: 100%;
   border-radius: var(--radius-round);
-  background: var(--color-accent);
 }
 
 .fill[data-tone='positive'] {
@@ -46,49 +45,9 @@
 }
 
 .fill[data-tone='neutral'] {
-  background: var(--color-warning-fill);
+  background: var(--color-neutral-fill);
 }
 
 .fill[data-tone='negative'] {
-  background: var(--color-danger);
-}
-
-.value,
-.detail {
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-meta);
-  line-height: var(--line-height-meta);
-  white-space: nowrap;
-}
-
-.value {
-  justify-self: end;
-  color: var(--color-text-muted);
-}
-
-.detail {
-  color: var(--color-text-subtle);
-}
-
-@container admin (max-width: 48rem) {
-  .list {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-  }
-
-  .meter {
-    row-gap: var(--space-2);
-  }
-
-  .track {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-}
-
-.meter[data-faint] .fill {
-  opacity: 0.4;
-}
-
-.meter[data-faint] .value {
-  color: var(--color-text-subtle);
+  background: var(--color-warning-fill);
 }

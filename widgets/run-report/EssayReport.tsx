@@ -23,6 +23,7 @@ export function EssayReport({
 }) {
   return (
     <Split
+      asideFirst
       aside={
         <>
           <Band>
@@ -72,7 +73,8 @@ export function EssayReport({
       <Notes
         title="Why each score"
         items={result.criteria.map((item) => ({
-          title: `${item.label}, ${item.score} of ${MAX_SCORE}`,
+          title: item.label,
+          detail: `${item.score} of ${MAX_SCORE}`,
           text: item.reason,
         }))}
       />

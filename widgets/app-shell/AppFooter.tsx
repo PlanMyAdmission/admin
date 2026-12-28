@@ -10,6 +10,8 @@ export function AppFooter() {
   const { open, toggle } = useCeronica();
   const modifier = useModifierKey();
 
+  if (open) return null;
+
   return (
     <footer className={styles.footer}>
       <button
@@ -17,7 +19,7 @@ export function AppFooter() {
         className={styles.ceronicaTab}
         type="button"
         onClick={toggle}
-        aria-expanded={open}
+        aria-expanded="false"
         aria-controls="admin-assistant-panel"
         title={`${ASSISTANT_NAME} (${modifier}J)`}
       >
