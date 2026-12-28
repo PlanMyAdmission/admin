@@ -36,8 +36,23 @@
   padding-bottom: var(--space-3);
 }
 
+.bar {
+  flex: none;
+  padding-inline: var(--layout-gutter);
+  scrollbar-width: none;
+}
+
+.bar > * {
+  padding-block: var(--space-3) 0.625rem;
+}
+
+.bar > a:focus-visible {
+  outline-offset: -2px;
+}
+
 @media (pointer: coarse) {
-  .page > * {
+  .page > *,
+  .bar > * {
     min-height: var(--layout-control-height);
   }
 }

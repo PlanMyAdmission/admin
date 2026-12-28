@@ -1,5 +1,6 @@
 'use client';
 
+import { Plus } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 
 import { STAFF_ROLES, STAFF_ROLE_LABELS, TEAM_PATH } from '@/entities/user';
@@ -46,7 +47,8 @@ export function InviteButton() {
   return (
     <>
       <PanelButton variant="primary" size="small" onClick={() => setOpen(true)}>
-        Invite someone
+        <Plus aria-hidden="true" />
+        Invite
       </PanelButton>
       <Modal
         open={open}

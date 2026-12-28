@@ -4,11 +4,6 @@ export const TOOLS = ['essay_review', 'university_match'] as const;
 
 export type Tool = (typeof TOOLS)[number];
 
-export const TOOL_LABELS: Record<Tool, string> = {
-  essay_review: 'Document review',
-  university_match: 'University match',
-};
-
 export const RUN_STATUSES = ['ready', 'running', 'failed', 'expired'] as const;
 
 export type RunStatus = (typeof RUN_STATUSES)[number];
@@ -30,6 +25,7 @@ export type ToolRun = {
   overall: number | null;
   unlocked: boolean;
   lead_id: string | null;
+  lead_name?: string | null;
   error_code: string | null;
   created_at: string;
   expires_at: string;
@@ -123,6 +119,11 @@ export const RESULTS_HREF = '/results';
 
 export function runHref(runId: string): string {
   return `${RESULTS_HREF}/${runId}`;
+}
+
+export function runOutcome({ status, overall }: ToolRun): string {
+  if (status !== 'ready') return RUN_STATUS_LABELS[status];
+  return overall === null ? 'Shortlist' : `${overall} / ${MAX_TOTAL}`;
 }
 
 export function documentHref(runId: string, download = false): string {

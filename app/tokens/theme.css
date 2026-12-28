@@ -79,7 +79,6 @@
     transparent
   );
 
-  --color-accent-wash: color-mix(in srgb, var(--color-accent) 10%, transparent);
   --color-accent-wash-strong: color-mix(
     in srgb,
     var(--color-accent) 16%,

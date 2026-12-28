@@ -4,8 +4,9 @@ RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
 FROM base AS deps
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY package.json package-lock.json .npmrc ./
+RUN --mount=type=secret,id=gitlab_npm_token \
+    GITLAB_NPM_TOKEN="$(cat /run/secrets/gitlab_npm_token)" npm ci
 
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules

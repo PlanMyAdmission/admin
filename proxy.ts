@@ -10,6 +10,7 @@ const PROTECTED_PREFIXES = [
   '/account',
   '/leads',
   '/overview',
+  '/reports',
   '/results',
   '/team',
 ];

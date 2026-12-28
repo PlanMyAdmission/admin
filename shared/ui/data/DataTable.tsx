@@ -1,35 +1,28 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 import { TableCaption } from './TableCaption';
 import styles from './data-table.module.css';
 
-export type TableColumnType =
-  'name' | 'number' | 'date' | 'code' | 'label' | 'status' | 'text' | 'link';
-
 export type TableColumn = {
   key: string;
   label: string;
-  type: TableColumnType;
-  title?: string;
-  icon?: ReactNode;
+  width?: string;
+  narrowWidth?: string;
+  numeric?: boolean;
+  drop?: 'medium' | 'narrow';
 };
 
-const WIDTHS: Record<Exclude<TableColumnType, 'name'>, string> = {
-  number: '7.5rem',
-  date: '11rem',
-  code: '10.5rem',
-  label: '9rem',
-  status: '7.5rem',
-  text: '14rem',
-  link: '7.5rem',
-};
+export function columnClass({ numeric, drop }: TableColumn): string {
+  return [numeric && styles.num, drop && styles[drop]]
+    .filter(Boolean)
+    .join(' ');
+}
 
-const NAME_MIN_WIDTH = '12rem';
-const HEADER_INSET = '2rem';
-
-function widthOf({ type, label }: TableColumn): string | null {
-  if (type === 'name') return null;
-  return `max(${WIDTHS[type]}, calc(${label.length}ch + ${HEADER_INSET}))`;
+function columnWidth({ width, narrowWidth }: TableColumn): CSSProperties {
+  return {
+    '--column-width': width,
+    '--column-width-narrow': narrowWidth,
+  } as CSSProperties;
 }
 
 export function DataTable({
@@ -41,41 +34,23 @@ export function DataTable({
   caption?: string;
   children: ReactNode;
 }) {
-  const widths = columns.map(widthOf);
-  const fixed = widths.filter((width) => width !== null);
-  const minWidth = `calc(${[
-    ...(fixed.length < widths.length ? [NAME_MIN_WIDTH] : []),
-    ...fixed,
-  ].join(' + ')})`;
-
   return (
-    <table className={styles.table} style={{ minWidth }}>
+    <table className={styles.table}>
       {caption && <TableCaption>{caption}</TableCaption>}
       <colgroup>
-        {columns.map((column, index) => (
+        {columns.map((column) => (
           <col
             key={column.key}
-            style={widths[index] ? { width: widths[index] } : undefined}
+            className={column.drop && styles[column.drop]}
+            style={columnWidth(column)}
           />
         ))}
       </colgroup>
       <thead>
         <tr>
           {columns.map((column) => (
-            <th
-              key={column.key}
-              scope="col"
-              className={column.type === 'number' ? styles.num : undefined}
-              title={column.title}
-            >
-              {column.icon ? (
-                <span className={styles.iconLabel}>
-                  {column.label}
-                  {column.icon}
-                </span>
-              ) : (
-                column.label
-              )}
+            <th key={column.key} scope="col" className={columnClass(column)}>
+              {column.label}
             </th>
           ))}
         </tr>

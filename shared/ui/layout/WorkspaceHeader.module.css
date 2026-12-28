@@ -7,7 +7,7 @@
   gap: var(--space-3);
   flex: none;
   min-height: var(--layout-header-height);
-  padding: var(--space-1) var(--space-4);
+  padding: var(--space-1) var(--layout-gutter);
   background: var(--color-bg-plane);
   border-bottom: var(--border-hairline-width) solid var(--color-border-soft);
   view-transition-name: app-header;
@@ -21,6 +21,14 @@
   font-size: var(--font-size-control);
   line-height: var(--line-height-control);
   font-weight: var(--font-weight-medium);
+}
+.note {
+  margin-left: var(--space-1);
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
+  color: var(--color-text-subtle);
 }
 .actions {
   display: flex;

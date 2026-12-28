@@ -1,0 +1,29 @@
+.section {
+  padding: var(--space-6) 0 var(--space-2);
+}
+
+.section > h2,
+.section > p,
+.heading {
+  padding-inline: var(--layout-gutter);
+}
+
+.section > h2 {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.section > p,
+.heading {
+  max-width: calc(var(--layout-measure) + 2 * var(--layout-gutter));
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-text-subtle);
+}
+
+.reasons {
+  max-width: var(--layout-reading-max);
+  padding-left: calc(var(--layout-gutter) - var(--space-5));
+}

@@ -145,8 +145,9 @@ entire URL surface instead of forty files of mixed JSX and data fetching.
 The rule above is one slice per route, and the exception is a set of segments that share a
 layout and a stylesheet. `views/account/` is the case: one `AccountLayout` with its
 `SegmentTabs`, two section pages (Profile, Security), their loading states, and one
-`account.module.css` they all draw from. The lead detail route follows the same shape:
-one layout naming the lead, with tabs for its history and its AI results.
+`account.module.css` they all draw from. `views/leads/` is another: one `LeadsLayout` with
+the filters, and four lists under it that differ only in which leads they ask for. `views/reports/` and
+`views/results/` follow the same shape.
 Splitting it into a slice per segment would either duplicate that stylesheet or push it into
 `shared/`, where a single route's styling does not belong.
 
@@ -155,22 +156,23 @@ prefix, they are not.
 
 ## Where new code goes
 
-| You are adding…                     | It goes in                                                |
-| ----------------------------------- | --------------------------------------------------------- |
-| A new URL                           | `app/…/page.tsx` re-exporting a new `views/<route>/`      |
-| A tab of a tabbed route             | a segment folder and a tab in the slice's `SegmentTabs`   |
-| A top-level workspace page          | its route, a `NAV_GROUPS` entry, and `PROTECTED_PREFIXES` |
-| A page's layout and composition     | `views/<route>/`                                          |
-| A block two or more views share     | `widgets/<name>/`                                         |
-| A form, a mutation, a user action   | `features/<scenario>/`                                    |
-| A type or query for a domain object | `entities/<domain>/`                                      |
-| A button, input, formatter, client  | `shared/`                                                 |
-| A call to a backend                 | the slice's own `api/`, using a client from `shared/api/` |
+| You are adding…                     | It goes in                                                         |
+| ----------------------------------- | ------------------------------------------------------------------ |
+| A new URL                           | `app/…/page.tsx` re-exporting a new `views/<route>/`               |
+| A tab of a tabbed route             | a segment folder and a tab in the slice's `SegmentTabs`            |
+| A top-level workspace page          | its route, an entry in `nav.ts`, `PROTECTED_PREFIXES`, `robots.ts` |
+| A page's layout and composition     | `views/<route>/`                                                   |
+| A block two or more views share     | `widgets/<name>/`                                                  |
+| A form, a mutation, a user action   | `features/<scenario>/`                                             |
+| A type or query for a domain object | `entities/<domain>/`                                               |
+| A button, input, formatter, client  | `shared/`                                                          |
+| A call to a backend                 | the slice's own `api/`, using a client from `shared/api/`          |
 
 If something is used by exactly one view, it belongs to that view. Promote it to `widgets/`
 or `features/` on the second consumer, not in anticipation of one.
 
-`NAV_GROUPS` lives in `widgets/app-shell/nav.ts` and today holds one entry, Account.
+The sidebar and the search menu both read `navGroups()` in `widgets/app-shell/nav.ts`; an entry with
+`adminOnly` is hidden from counsellors in both.
 `PROTECTED_PREFIXES` in `proxy.ts` lists the prefixes the proxy sends signed-out visitors away
 from.
 

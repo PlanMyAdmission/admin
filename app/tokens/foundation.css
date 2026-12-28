@@ -33,7 +33,6 @@
 
   --tracking-meta: 0.08em;
   --tracking-meta-wide: 0.2em;
-  --tracking-label: 0.04em;
   --tracking-body: 0;
   --tracking-heading: -0.02em;
   --tracking-display: -0.045em;
@@ -61,6 +60,9 @@
   --layout-modal-width: 28rem;
   --layout-modal-wide-width: 54rem;
   --layout-command-width: 40rem;
+  --layout-ceronica-width: 26rem;
+  --layout-aside-width: 20rem;
+  --layout-dashboard-max: 75rem;
   --layout-overlay-gutter: var(--layout-gutter);
   --layout-drawer-narrow-width: 28rem;
   --layout-drawer-width: 34rem;

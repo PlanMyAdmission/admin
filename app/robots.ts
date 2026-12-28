@@ -7,6 +7,7 @@ const disallow = [
   '/account',
   '/leads',
   '/overview',
+  '/reports',
   '/results',
   '/team',
   '/auth/',

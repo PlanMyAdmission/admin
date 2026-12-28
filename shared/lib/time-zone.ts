@@ -1,6 +1,6 @@
 export const TIME_ZONE_COOKIE = 'tz';
 
-export const FALLBACK_TIME_ZONE = 'UTC';
+export const FALLBACK_TIME_ZONE = 'Asia/Kolkata';
 
 export function localTimeZone(): string {
   return Intl.DateTimeFormat().resolvedOptions().timeZone;

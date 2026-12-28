@@ -1,7 +1,7 @@
 .split {
   display: grid;
   flex: 1;
-  grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+  grid-template-columns: minmax(0, 1fr) var(--layout-aside-width);
 }
 
 .main,

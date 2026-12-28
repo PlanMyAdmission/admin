@@ -1,4 +1,9 @@
+export { resultMetadata } from './model/metadata';
 export { ResultPage } from './ui/ResultPage';
 export { ResultsLoading } from './ui/ResultsLoading';
-export { ResultsPage } from './ui/ResultsPage';
-export { resultMetadata } from './model/metadata';
+export {
+  AllResultsPage,
+  DocumentReviewsPage,
+  UniversityMatchesPage,
+} from './ui/ResultsPage';
+export { ResultsLayout } from './ui/ResultsLayout';

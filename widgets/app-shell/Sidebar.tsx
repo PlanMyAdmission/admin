@@ -11,12 +11,12 @@ import { useSidebar } from './sidebar-context';
 
 export function Sidebar({
   name,
-  email,
+  role,
   initials,
   nav,
 }: {
   name: string;
-  email: string;
+  role: string;
   initials: string;
   nav: ReactNode;
 }) {
@@ -97,7 +97,7 @@ export function Sidebar({
           </span>
           <span className={styles.identity}>
             <span className={styles.name}>{name}</span>
-            <span className={styles.email}>{email}</span>
+            <span className={styles.role}>{role}</span>
           </span>
         </Link>
       </aside>

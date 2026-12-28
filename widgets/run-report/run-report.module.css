@@ -72,6 +72,11 @@
   text-underline-offset: 0.2em;
 }
 
+.band {
+  flex: none;
+  color: var(--color-text-subtle);
+}
+
 .place {
   font-size: var(--font-size-small);
   line-height: var(--line-height-small);

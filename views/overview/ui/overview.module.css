@@ -1,24 +1,298 @@
-.sections {
-  border-top: var(--border-hairline-width) solid var(--color-border-soft);
+.overview {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--layout-dashboard-max);
+  margin-inline: auto;
+  padding: var(--space-6) var(--layout-gutter) var(--space-8);
 }
 
-.pair {
+.summary {
+  max-width: var(--layout-measure-narrow);
+  padding-bottom: var(--space-1);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-heading-medium);
+  line-height: var(--line-height-heading-medium);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+
+.two {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: var(--border-hairline-width) solid var(--color-border-soft);
+  gap: var(--space-4);
 }
 
-.pair > * + * {
+.figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+  border-bottom: var(--border-hairline-width) solid var(--color-border-soft);
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+}
+
+.figures > * {
+  padding: var(--space-4) var(--space-5) var(--space-3);
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-text-muted);
+}
+
+.figures > * + * {
   border-left: var(--border-hairline-width) solid var(--color-border-soft);
 }
 
-@container admin (max-width: 48rem) {
-  .pair {
+.figures > button {
+  cursor: pointer;
+}
+
+.figures > button:hover {
+  background: var(--color-state-subtle);
+}
+
+.figures > button:focus-visible {
+  outline-offset: -2px;
+}
+
+.figures > [aria-pressed='true'] {
+  box-shadow: inset 0 calc(-1 * var(--border-emphasis-width)) 0
+    var(--color-accent);
+  color: var(--color-text-primary);
+}
+
+.figures strong {
+  display: block;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-heading-medium);
+  line-height: var(--line-height-heading-medium);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-heading);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.figures span {
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+  color: var(--color-text-subtle);
+}
+
+.chart {
+  padding: var(--space-4) var(--space-5) var(--space-3);
+}
+
+.frame {
+  position: relative;
+  height: 12.5rem;
+}
+
+.frame svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.frame svg:focus-visible {
+  outline-offset: var(--space-1);
+  border-radius: var(--radius-ui);
+}
+
+.frame text {
+  font-size: var(--font-size-meta);
+  fill: var(--color-text-subtle);
+}
+
+.grid {
+  stroke: var(--color-border-soft);
+}
+
+.mark {
+  fill: var(--color-accent);
+}
+
+.mark[data-active] {
+  fill: color-mix(in srgb, var(--color-accent) 72%, var(--color-bg-plane));
+}
+
+.tip {
+  position: absolute;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-ui);
+  background: var(--color-text-primary);
+  color: var(--color-bg-plane);
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+}
+
+.tip strong {
+  display: block;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  font-weight: var(--font-weight-semibold);
+}
+
+.nothing {
+  display: grid;
+  height: 100%;
+  place-content: center;
+  text-align: center;
+}
+
+.calls {
+  list-style: none;
+}
+
+.calls li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: var(--space-1) var(--space-4);
+  align-items: center;
+  padding: 0.625rem var(--space-5);
+}
+
+.calls li + li {
+  border-top: var(--border-hairline-width) solid var(--color-border-soft);
+}
+
+.person a {
+  display: block;
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-control);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.person a:hover,
+.load a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.person span {
+  display: block;
+  overflow: hidden;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-text-subtle);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wait {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.wait[data-late],
+.load [data-late] {
+  color: var(--color-warning-text);
+}
+
+.outcome {
+  grid-column: 1 / -1;
+}
+
+.calls li:has(> .outcome) .wait {
+  grid-column: 2 / -1;
+}
+
+.load {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-control);
+}
+
+.load th,
+.load td {
+  height: 3.25rem;
+  padding: var(--space-1) var(--space-3);
+  font-weight: var(--font-weight-regular);
+}
+
+.load th:first-child {
+  padding-left: var(--space-5);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.load th:last-child,
+.load td:last-child {
+  padding-right: var(--space-5);
+}
+
+.load th:not(:first-child),
+.load td {
+  width: 6rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.load thead th {
+  height: 1.75rem;
+  font-size: var(--font-size-meta);
+  color: var(--color-text-subtle);
+}
+
+.load tbody tr {
+  border-top: var(--border-hairline-width) solid var(--color-border-soft);
+}
+
+.load a {
+  font-weight: var(--font-weight-medium);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@container admin (max-width: 54rem) {
+  .two {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .pair > * + * {
-    border-top: var(--border-hairline-width) solid var(--color-border-soft);
+  .figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .figures > :nth-child(3) {
     border-left: 0;
+  }
+
+  .figures > :nth-child(n + 3) {
+    border-top: var(--border-hairline-width) solid var(--color-border-soft);
+  }
+}
+
+@container admin (max-width: 35rem) {
+  .calls li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .wait {
+    grid-row: 2;
+    text-align: left;
+  }
+
+  .calls li > a {
+    grid-row: 1 / 3;
+    grid-column: 2;
   }
 }

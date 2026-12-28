@@ -2,6 +2,7 @@
 
 import type { LucideIcon } from 'lucide-react';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 import styles from './AppShell.module.css';
 import { useSidebar } from './sidebar-context';
@@ -11,11 +12,13 @@ export function NavLink({
   label,
   Icon,
   active,
+  children,
 }: {
   href: string;
   label: string;
   Icon: LucideIcon;
   active?: boolean;
+  children?: ReactNode;
 }) {
   const { collapsed, setOpenMobile } = useSidebar();
 
@@ -30,6 +33,7 @@ export function NavLink({
     >
       <Icon className={styles.icon} size={18} />
       <span className={styles.label}>{label}</span>
+      {children}
     </Link>
   );
 }

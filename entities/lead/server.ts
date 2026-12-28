@@ -1,1 +1,8 @@
-export { getLead, getLeadStats, listLeads } from './api/leads';
+export {
+  getLead,
+  getLeadQueue,
+  getLeadReport,
+  getLeadStats,
+  listLeadCountries,
+  listLeads,
+} from './api/leads';

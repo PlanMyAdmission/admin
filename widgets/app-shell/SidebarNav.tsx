@@ -2,13 +2,21 @@
 
 import { X } from 'lucide-react';
 import Image from 'next/image';
+import type { ReactNode } from 'react';
 
 import styles from './AppShell.module.css';
+import { CommandTrigger } from './CommandTrigger';
 import { PrimaryNav } from './PrimaryNav';
 import { SidebarTrigger } from './SidebarTrigger';
 import { useSidebar } from './sidebar-context';
 
-export function SidebarNav({ admin }: { admin: boolean }) {
+export function SidebarNav({
+  admin,
+  waiting,
+}: {
+  admin: boolean;
+  waiting: ReactNode;
+}) {
   const { setOpenMobile } = useSidebar();
 
   return (
@@ -34,8 +42,10 @@ export function SidebarNav({ admin }: { admin: boolean }) {
         </button>
       </div>
 
+      <CommandTrigger />
+
       <nav className={styles.nav} aria-label="Primary">
-        <PrimaryNav admin={admin} />
+        <PrimaryNav admin={admin} waiting={waiting} />
       </nav>
     </>
   );

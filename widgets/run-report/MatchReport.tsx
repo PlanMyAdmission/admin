@@ -4,15 +4,14 @@ import { MARKETING_URL } from '@/shared/config/site';
 import { Facts } from '@/shared/ui/data/Facts';
 import { Band, BandHead } from '@/shared/ui/layout/Band';
 import { Split } from '@/shared/ui/layout/Split';
-import { Badge } from '@/shared/ui/status/Badge';
 import { RunFile } from './RunFile';
 import styles from './run-report.module.css';
 
 const BANDS = {
-  reach: { label: 'Reach', tone: 'danger' },
-  target: { label: 'Target', tone: 'accent' },
-  safe: { label: 'Safe', tone: 'success' },
-} as const satisfies Record<MatchBand, object>;
+  reach: 'Reach',
+  target: 'Target',
+  safe: 'Safe',
+} as const satisfies Record<MatchBand, string>;
 
 const BUDGET_LABELS: Record<string, string> = {
   up_to_20: 'Up to ₹20 lakh a year',
@@ -81,9 +80,7 @@ export function MatchReport({
                 >
                   {match.university.name}
                 </a>
-                <Badge tone={BANDS[match.band].tone}>
-                  {BANDS[match.band].label}
-                </Badge>
+                <span className={styles.band}>{BANDS[match.band]}</span>
               </div>
               <span className={styles.place}>
                 {[match.university.city, match.university.country]

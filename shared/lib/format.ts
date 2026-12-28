@@ -50,18 +50,6 @@ type NumberFormatter = {
   ) => string;
 };
 
-export type DeltaKind = 'change' | 'points';
-
-export function formatDelta(
-  formatter: NumberFormatter,
-  delta: number,
-  kind: DeltaKind,
-): string {
-  return kind === 'points'
-    ? `${formatter.number(delta * 100, 'points')} pts`
-    : formatter.number(delta, 'percentChange');
-}
-
 const SMALL_RATE = 0.1;
 
 export function formatRate(

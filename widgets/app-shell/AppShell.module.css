@@ -137,6 +137,112 @@
   white-space: nowrap;
 }
 
+.waiting {
+  margin-left: auto;
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.commandRow {
+  flex: none;
+  margin-bottom: var(--space-3);
+  padding: 0 var(--space-2);
+}
+
+.commandTrigger {
+  width: 100%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.commandKeys {
+  margin-left: auto;
+  padding: 0 var(--space-1);
+  border: var(--border-hairline-width) solid var(--color-border);
+  border-radius: var(--radius-ui);
+  font-family: inherit;
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-subtle);
+}
+
+@media (pointer: coarse) {
+  .commandKeys {
+    display: none;
+  }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: none;
+  min-height: 2rem;
+  padding: var(--space-1) var(--space-2) 0;
+}
+
+.ceronicaTab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+  min-height: 1.5rem;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-ui);
+  background: none;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: background var(--motion-duration-hover) var(--motion-ease-out);
+}
+
+.ceronicaTab:hover {
+  background: var(--color-state-hover);
+}
+
+@media (pointer: coarse) {
+  .ceronicaTab {
+    min-height: var(--layout-control-height);
+  }
+}
+
+.back {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-left: -0.375rem;
+  border-radius: var(--radius-ui);
+  color: var(--color-text-subtle);
+}
+
+.back:hover {
+  background: var(--color-state-hover);
+  color: var(--color-text-primary);
+}
+
+@media (pointer: coarse) {
+  .back {
+    width: var(--layout-control-height);
+    height: var(--layout-control-height);
+  }
+}
+
 .account {
   display: flex;
   align-items: center;
@@ -182,7 +288,7 @@
 }
 
 .name,
-.email {
+.role {
   display: block;
   min-width: 0;
   overflow: hidden;
@@ -196,13 +302,15 @@
   color: var(--color-text-primary);
 }
 
-.email {
+.role {
   font-size: var(--font-size-meta);
   line-height: var(--line-height-meta);
   color: var(--color-text-subtle);
 }
 
 .sidebar[data-collapsed] .label,
+.sidebar[data-collapsed] .waiting,
+.sidebar[data-collapsed] .commandKeys,
 .sidebar[data-collapsed] .identity,
 .sidebar[data-collapsed] .nav .groupLabel {
   display: none;
@@ -326,6 +434,7 @@
 }
 
 .body[data-flush] {
+  flex: 1 0 auto;
   max-width: none;
   padding: 0;
   gap: 0;
@@ -397,6 +506,7 @@
   }
 
   .sidebar[data-collapsed] .label,
+  .sidebar[data-collapsed] .waiting,
   .sidebar[data-collapsed] .wordmark,
   .sidebar[data-collapsed] .nav .groupLabel {
     display: block;

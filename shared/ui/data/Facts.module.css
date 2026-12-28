@@ -1,13 +1,14 @@
 .facts {
   display: grid;
-  gap: var(--space-3);
-  font-size: var(--font-size-control);
-  line-height: var(--line-height-control);
+  gap: var(--space-2);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
 }
 
 .fact {
   display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
+  grid-template-columns: 5.75rem minmax(0, 1fr);
+  align-items: center;
   gap: var(--space-3);
 }
 
@@ -20,7 +21,7 @@
 }
 
 .fact a {
-  color: var(--color-accent-text);
   text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
   text-underline-offset: 0.2em;
 }

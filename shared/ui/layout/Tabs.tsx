@@ -5,14 +5,13 @@ import { Count } from '../status/Count';
 import { SkeletonText } from '../status/SkeletonText';
 import styles from './Tabs.module.css';
 
-type TabsPlacement = 'page' | 'pane';
+export type TabsPlacement = 'page' | 'pane' | 'bar';
 
 export type Tab = {
   key: string;
   label: string;
   href: string;
   count?: number;
-  highlight?: boolean;
   icon?: ReactNode;
 };
 
@@ -41,9 +40,7 @@ export function Tabs({
           data-icon={tab.icon ? '' : undefined}
         >
           {tab.icon ?? tab.label}
-          {tab.count !== undefined && (
-            <Count value={tab.count} highlight={tab.highlight} />
-          )}
+          {tab.count !== undefined && <Count value={tab.count} />}
         </Link>
       ))}
     </nav>
